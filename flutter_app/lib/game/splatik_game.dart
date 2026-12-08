@@ -6,6 +6,9 @@ import 'package:flame/game.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
+import '../core/errors/user_messages.dart';
+import '../core/logging/app_logger.dart';
+import '../core/logging/diagnostic_journal.dart';
 import '../core/platform/platform_info.dart';
 import '../core/platform/window_service.dart';
 import '../data/game_content.dart';
@@ -70,6 +73,9 @@ class SplatikGame extends FlameGame {
   bool _suspended = false;
   bool _lanLostFired = false;
 
+  /// Non-PII message when match boot/warm fails (Phase 23).
+  String? loadError;
+
   double _fps = 0;
   int _frames = 0;
   double _fpsWindow = 0;
@@ -110,7 +116,18 @@ class SplatikGame extends FlameGame {
   @override
   Future<void> onLoad() async {
     await super.onLoad();
-    await _boot();
+    try {
+      loadError = null;
+      await _boot();
+    } catch (e, st) {
+      loadError = UserMessages.matchLoadFailed;
+      DiagnosticJournal.instance.crumb('match_load_failed');
+      appLog.e('Match boot failed', e, st);
+      try {
+        _tearDownLan();
+        controls.releaseAllHeld();
+      } catch (_) {}
+    }
   }
 
   List<RosterEntry> _rosterFromMatch(MatchStart match) {
@@ -274,13 +291,24 @@ class SplatikGame extends FlameGame {
 
   /// Fresh match without recreating the FlameGame widget tree.
   Future<void> restart() async {
-    // Recycle paint into the outgoing pool before abandoning GameState (Phase 15).
-    if (!_disposed) {
-      renderer.recycleBakedInto(state.pools);
-      renderer.trimLabelCache();
+    try {
+      // Recycle paint into the outgoing pool before abandoning GameState (Phase 15).
+      if (!_disposed) {
+        renderer.recycleBakedInto(state.pools);
+        renderer.trimLabelCache();
+      }
+      renderer.dispose();
+      loadError = null;
+      await _boot();
+    } catch (e, st) {
+      loadError = UserMessages.matchLoadFailed;
+      DiagnosticJournal.instance.crumb('match_restart_failed');
+      appLog.e('Match restart failed', e, st);
+      try {
+        _tearDownLan();
+        controls.releaseAllHeld();
+      } catch (_) {}
     }
-    renderer.dispose();
-    await _boot();
   }
 
   /// Trim transient caches under memory pressure (keeps atlases warm).

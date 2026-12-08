@@ -1,17 +1,14 @@
-# Test results — Phase 22 device acceptance
+# Test results — Phase 23 fault tolerance
 
 **Date:** 2026-12-08  
-**Candidate:** `1.0.0+21`  
-**Phase 22 overall:** **FAIL** (incomplete physical acceptance)  
-**Release ready:** **NO**
+**Candidate:** `1.0.0+22`  
+**Phase 23 overall:** **PASS**  
+**Release ready:** **NO** (Phase 22 device acceptance still FAIL; Phase 19 cert NOT READY)
 
 | Suite | Result |
 |-------|--------|
-| Automated extended gameplay / maps / modes / perf13 | **PASS** (batched file; see `docs/logs/phase22_automated.log`) |
-| Windows release launch + main menu + choose-how-to-play | **PASS** (screenshot evidence) |
-| Windows full scenario matrix | **FAIL** / incomplete |
-| Android APK on device | **NOT RUN** |
-| 4P LAN / hotspot | **NOT RUN** |
-| Device FPS / input latency | **NOT MEASURED** |
+| `test/core/phase23_fault_test.dart` | **PASS** |
+| Full `flutter test` | See Phase 23 packaging run |
+| Phase 22 device acceptance | Still **FAIL** (unchanged) |
 
-Full matrix: [PHASE22_DEVICE_ACCEPTANCE.md](PHASE22_DEVICE_ACCEPTANCE.md).
+Fault map: [PHASE23_FAULT_TOLERANCE.md](PHASE23_FAULT_TOLERANCE.md).

@@ -10,6 +10,7 @@ import 'package:window_manager/window_manager.dart';
 import '../controls/controls.dart';
 import '../core/design/design_scale.dart';
 import '../core/design/splat_tones.dart';
+import '../core/errors/user_messages.dart';
 import '../core/platform/display_config.dart';
 import '../core/platform/platform_info.dart';
 import '../core/routing/routes.dart';
@@ -90,7 +91,7 @@ class _GameplayScreenState extends State<GameplayScreen>
         t.cancel();
         return;
       }
-      if (_game.isRendererReady) {
+      if (_game.loadError != null || _game.isRendererReady) {
         t.cancel();
         _readyPoll = null;
         setState(() {});
@@ -114,9 +115,16 @@ class _GameplayScreenState extends State<GameplayScreen>
       session.setResult(null);
       if (guestLostHost(room) && room.status != NetStatus.open) {
         unawaited(
-          AppServices.leaveLanFully(route: SplatikRoutes.chooseHowToPlay),
+          AppServices.leaveLanFully(
+            route: SplatikRoutes.chooseHowToPlay,
+            reason: UserMessages.hostLeft,
+          ),
         );
       } else {
+        // Soft lobby return — keep a clear reason without PII.
+        if (room.error.trim().isEmpty) {
+          room.error = UserMessages.connectionLost;
+        }
         session.go(SplatikRoutes.lobby);
       }
     }
@@ -226,7 +234,10 @@ class _GameplayScreenState extends State<GameplayScreen>
         _lanExitQueued = true;
         _session.setResult(null);
         unawaited(
-          AppServices.leaveLanFully(route: SplatikRoutes.chooseHowToPlay),
+          AppServices.leaveLanFully(
+            route: SplatikRoutes.chooseHowToPlay,
+            reason: UserMessages.connectionLost,
+          ),
         );
       },
       onTogglePause: () {
@@ -270,6 +281,10 @@ class _GameplayScreenState extends State<GameplayScreen>
   void dispose() {
     _readyPoll?.cancel();
     _readyPoll = null;
+    try {
+      _game.controls.releaseAllHeld();
+      _game.onFocusLost();
+    } catch (_) {}
     if (PlatformInfo.isWindows) {
       windowManager.removeListener(this);
     }
@@ -384,7 +399,43 @@ class _GameplayScreenState extends State<GameplayScreen>
                       return Stack(
                         fit: StackFit.expand,
                         children: [
-                          if (!_game.isRendererReady)
+                          if (_game.loadError != null)
+                            ColoredBox(
+                              color: const Color(0xEE21182E),
+                              child: Center(
+                                child: ConstrainedBox(
+                                  constraints:
+                                      const BoxConstraints(maxWidth: 420),
+                                  child: Padding(
+                                    padding: EdgeInsets.all(scale.s(20)),
+                                    child: Column(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        Text(
+                                          _game.loadError!,
+                                          textAlign: TextAlign.center,
+                                          style: TextStyle(
+                                            color: SplatikColors.cream,
+                                            fontWeight: FontWeight.w800,
+                                            fontSize: scale.s(18),
+                                          ),
+                                        ),
+                                        SizedBox(height: scale.s(16)),
+                                        FilledButton(
+                                          onPressed: () {
+                                            _game.controls.releaseAllHeld();
+                                            widget.onLeave?.call();
+                                            _session.endMatchToMenu();
+                                          },
+                                          child: const Text('Back to menu'),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            )
+                          else if (!_game.isRendererReady)
                             const ColoredBox(
                               color: Color(0xCC21182E),
                               child: Center(

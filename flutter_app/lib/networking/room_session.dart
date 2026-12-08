@@ -7,6 +7,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
 
+import '../core/logging/diagnostic_journal.dart';
 import '../data/characters.dart';
 import '../data/ids.dart';
 import 'lan_constants.dart';
@@ -159,6 +160,10 @@ class RoomSession extends ChangeNotifier {
       port = await _server!.bind(port: 0);
     }
     final ip = await pickLanIPv4() ?? '127.0.0.1';
+    if (ip == '127.0.0.1') {
+      // Soft signal only — hosting still works on loopback for local smoke tests.
+      DiagnosticJournal.instance.crumb('lan_no_ipv4_fallback_loopback');
+    }
     _hostEndpoint = HostEndpoint(ip: ip, port: port);
 
     _beacon = LanBeaconHost(udpPort: udpPort);
@@ -412,7 +417,11 @@ class RoomSession extends ChangeNotifier {
     }
   }
 
-  Future<void> leaveRoom() async {
+  /// Last non-PII disconnect reason retained after [leaveRoom] clears live [error].
+  String lastDisconnectReason = '';
+  bool _closing = false;
+
+  Future<void> leaveRoom({String? reason}) async {
     _joinGeneration++;
     _joinTimer?.cancel();
     _joinTimer = null;
@@ -431,17 +440,28 @@ class RoomSession extends ChangeNotifier {
     _gameHandlers.clear();
     _peerDropHandlers.clear();
     _hostEndpoint = null;
-    if (role != null) {
+    final sticky = (reason != null && reason.trim().isNotEmpty)
+        ? reason.trim()
+        : (error.trim().isNotEmpty ? error.trim() : '');
+    if (sticky.isNotEmpty) {
+      lastDisconnectReason = sticky;
+    }
+    // Always clear live error after capturing sticky reason.
+    error = '';
+    final hadRole = role != null;
+    if (hadRole) {
       role = null;
       code = '';
       status = NetStatus.idle;
-      error = '';
       players = [];
       rules = RoomRules.defaults;
       me = '';
       match = null;
       lobbyAt = 0;
       ping = 0;
+    }
+    // Avoid notify after [dispose] (async leave from dispose must not wake listeners).
+    if (!_closing && hadRole) {
       notifyListeners();
     }
   }
@@ -595,6 +615,7 @@ class RoomSession extends ChangeNotifier {
 
   @override
   void dispose() {
+    _closing = true;
     unawaited(leaveRoom());
     super.dispose();
   }

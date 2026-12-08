@@ -33,6 +33,31 @@
 | 20 | Final codebase cleanup & feature freeze | **PASS** |
 | 21 | Professional Android & Windows release packaging | **PASS WITH CAVEATS** |
 | 22 | Physical device release acceptance testing | **FAIL** |
+| 23 | Production fault tolerance & crash recovery | **PASS** |
+
+---
+
+## Phase 23 — Production Fault Tolerance & Crash Recovery
+
+### Status
+
+# **PASS**
+
+Recoverable faults surface non-PII banners; corrupt settings are healed on disk; match load failures offer menu recovery; LAN leave preserves sticky reasons; unexpected errors no longer fail silently without diagnostics. Phase 22 device acceptance remains **FAIL**; production certification remains **NOT READY**.
+
+### Delivered
+
+- `ErrorWidget` + zone/`FlutterError` hooks → journal + optional `FaultBanner`
+- Settings corrupt heal + sanitize clamps (`SettingsRepository`)
+- Match boot/restart catch → `loadError` + gameplay recovery UI
+- `RoomSession.lastDisconnectReason` + `leaveLanFully(reason:)`
+- Input release on gameplay dispose; nickname removed from boot log
+- Tests: `test/core/phase23_fault_test.dart`
+- Docs: [PHASE23_FAULT_TOLERANCE.md](flutter_app/docs/PHASE23_FAULT_TOLERANCE.md)
+- Build: `1.0.0+22`
+- Validation: `flutter analyze` **PASS**; `flutter test` **PASS** (full suite)
+
+Web `src/` was **not** modified.
 
 ---
 

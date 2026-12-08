@@ -1,4 +1,5 @@
 import '../assets/asset_manager.dart';
+import '../core/errors/fault_banner.dart';
 import '../core/logging/app_logger.dart';
 import '../data/settings_store.dart';
 import '../networking/networking.dart';
@@ -67,17 +68,26 @@ class AppServices {
       room: room,
     );
     _instance = services;
+    // Privacy: never log nickname (Phase 18/23).
     appLog.i(
-      'AppServices ready (nickname=${store.settings.nickname}, '
-      'assetsCached=${assets.cachedCount}, missing=${assets.missing.length})',
+      'AppServices ready (assetsCached=${assets.cachedCount}, '
+      'missing=${assets.missing.length})',
     );
     return services;
   }
 
   /// Leave LAN transport then reset session context (Phase 15 — no leaked ping timers).
-  static Future<void> leaveLanFully({String? route}) async {
+  ///
+  /// [reason] is a non-PII user message shown via [FaultBanner] when leaving due to faults.
+  static Future<void> leaveLanFully({String? route, String? reason}) async {
     final services = instance;
-    await services.room.leaveRoom();
+    await services.room.leaveRoom(reason: reason);
+    final banner = (reason != null && reason.trim().isNotEmpty)
+        ? reason.trim()
+        : services.room.lastDisconnectReason;
+    if (banner.isNotEmpty) {
+      FaultBanner.instance.show(banner);
+    }
     services.session.leaveLan(route: route);
   }
 

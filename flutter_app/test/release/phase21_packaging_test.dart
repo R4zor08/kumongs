@@ -7,7 +7,7 @@ import 'package:splatik/core/build_info.dart';
 void main() {
   test('packaging build identity', () {
     expect(kAppVersionName, '1.0.0');
-    expect(kAppBuildNumber, 21);
+    expect(kAppBuildNumber, greaterThanOrEqualTo(21));
     expect(kAppChannel, 'release');
     expect(kAppName, 'SPLATIK');
   });

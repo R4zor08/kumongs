@@ -21,6 +21,7 @@ import '../../data/ids.dart';
 import '../../networking/lan_guest_bridge.dart';
 import '../../services/app_services.dart';
 import '../../state/splatik_session.dart';
+import '../errors/user_messages.dart';
 import 'page_transitions.dart';
 import 'routes.dart';
 
@@ -310,7 +311,10 @@ class _LanResultsHostState extends State<_LanResultsHost> {
 
     if (guestLostHost(room)) {
       unawaited(
-        AppServices.leaveLanFully(route: SplatikRoutes.chooseHowToPlay),
+        AppServices.leaveLanFully(
+          route: SplatikRoutes.chooseHowToPlay,
+          reason: UserMessages.hostLeft,
+        ),
       );
       return;
     }
