@@ -1,9 +1,10 @@
 # SPLATIK Official Production Release — v1.0.0 (Phase 25)
 
-**Candidate:** `1.0.0+25`  
+**Candidate:** `1.0.0+26` (E2E audit refresh; Phase 25 packaging was `+25`)  
 **Channel:** `release`  
 **Certification date:** 2026-12-08  
-**Git tip:** `release/1.0.0`
+**Git tip:** `release/1.0.0`  
+**Validation:** [FINAL_VALIDATION.md](FINAL_VALIDATION.md)
 
 ---
 
