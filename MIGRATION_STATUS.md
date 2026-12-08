@@ -54,7 +54,7 @@ v1.0.0 feature set frozen (`1.0.0+20`, channel `release`). Cleanup was conservat
 | Version freeze | `pubspec` + `build_info.dart` → `1.0.0+20` / `release` |
 | Feature freeze doc | [FEATURE_FREEZE.md](flutter_app/docs/FEATURE_FREEZE.md) |
 | Source backup | `backups/SPLATIK-1.0.0-source-20261208-164948.zip` (~105 MB; excludes secrets/build) |
-| Git | Initialized; branch **`release/1.0.0`** @ `b24e048` (also `main`) |
+| Git | Initialized; branch **`release/1.0.0`** @ `bfce026` (also `main`) |
 
 ### Intentionally not changed
 
