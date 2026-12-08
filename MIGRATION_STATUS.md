@@ -34,6 +34,37 @@
 | 21 | Professional Android & Windows release packaging | **PASS WITH CAVEATS** |
 | 22 | Physical device release acceptance testing | **FAIL** |
 | 23 | Production fault tolerance & crash recovery | **PASS** |
+| 24 | Automated testing & continuous integration | **PASS** |
+
+---
+
+## Phase 24 — Automated Testing & Continuous Integration
+
+### Status
+
+# **PASS**
+
+Version-controlled git + GitHub Actions CI + local `ci_gate.ps1`. Format/analyze/tests/builds are gated; release-gate fails if any upstream job fails. Signing credentials stay outside source (gitignore + secret scan + optional GitHub Secrets).
+
+### Delivered
+
+- `.github/workflows/ci.yml` (quality → android → windows → release-gate)
+- `scripts/ci_gate.ps1`, `secret_scan.ps1` / `.sh`
+- `integration_test/app_boot_smoke_test.dart`
+- Catalog test + docs: [PHASE24_CI.md](flutter_app/docs/PHASE24_CI.md)
+- Build: `1.0.0+23`
+
+### Validation
+
+| Check | Result |
+|-------|--------|
+| Controlled failure blocks gate | **PASS** (exit ≠ 0; intentional) |
+| Restored pipeline passes | **PASS** (145 tests) |
+| Integration smoke | **PASS** |
+| Secret scan | **PASS** |
+| Android/Windows CI artifacts | **PASS** `dist/SPLATIK-*-ci-local.*` |
+
+Web `src/` was **not** modified. Phase 19 cert / Phase 22 device acceptance remain open.
 
 ---
 

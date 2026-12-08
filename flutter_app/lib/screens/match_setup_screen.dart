@@ -56,14 +56,23 @@ class MatchSetupScreen extends StatelessWidget {
                 ),
                 Expanded(
                   child: SingleChildScrollView(
-                    padding: scale.insets(left: 12, top: 12, right: 12, bottom: 12),
+                    padding: scale.insets(
+                      left: 12,
+                      top: 12,
+                      right: 12,
+                      bottom: 12,
+                    ),
                     child: wide
                         ? Row(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Expanded(
                                 flex: 5,
-                                child: _MatchupPanel(char: char, map: map, session: session),
+                                child: _MatchupPanel(
+                                  char: char,
+                                  map: map,
+                                  session: session,
+                                ),
                               ),
                               SizedBox(width: scale.s(16)),
                               Expanded(
@@ -81,7 +90,11 @@ class MatchSetupScreen extends StatelessWidget {
                           )
                         : Column(
                             children: [
-                              _MatchupPanel(char: char, map: map, session: session),
+                              _MatchupPanel(
+                                char: char,
+                                map: map,
+                                session: session,
+                              ),
                               const SizedBox(height: 16),
                               _RulesPanel(
                                 session: session,
@@ -180,8 +193,14 @@ class _MatchupPanel extends StatelessWidget {
                       borderRadius: BorderRadius.circular(12),
                       border: Border.all(color: SplatikColors.ink, width: 3),
                       boxShadow: [
-                        BoxShadow(color: map.frame.main, offset: const Offset(0, -3)),
-                        const BoxShadow(color: SplatikColors.ink, offset: Offset(0, 3)),
+                        BoxShadow(
+                          color: map.frame.main,
+                          offset: const Offset(0, -3),
+                        ),
+                        const BoxShadow(
+                          color: SplatikColors.ink,
+                          offset: Offset(0, 3),
+                        ),
                       ],
                     ),
                     child: Row(
@@ -228,11 +247,17 @@ class _MatchupPanel extends StatelessWidget {
                             decoration: BoxDecoration(
                               color: SplatikColors.cream,
                               borderRadius: BorderRadius.circular(8),
-                              border: Border.all(color: SplatikColors.ink, width: 3),
+                              border: Border.all(
+                                color: SplatikColors.ink,
+                                width: 3,
+                              ),
                             ),
                             child: Text(
                               'SWAP',
-                              style: splatikDisplay(fontSize: 11, color: SplatikColors.ink),
+                              style: splatikDisplay(
+                                fontSize: 11,
+                                color: SplatikColors.ink,
+                              ),
                             ),
                           ),
                         ),
@@ -277,7 +302,9 @@ class _MatchupPanel extends StatelessWidget {
                             style: splatikBody(
                               fontSize: 12,
                               fontWeight: FontWeight.w700,
-                              color: SplatikColors.cream.withValues(alpha: 0.85),
+                              color: SplatikColors.cream.withValues(
+                                alpha: 0.85,
+                              ),
                             ),
                           ),
                       ],
@@ -703,7 +730,9 @@ class _FormatTile extends StatelessWidget {
                       title,
                       style: splatikDisplay(
                         fontSize: 16,
-                        color: selected ? SplatikColors.ink : SplatikColors.cream,
+                        color: selected
+                            ? SplatikColors.ink
+                            : SplatikColors.cream,
                       ),
                     ),
                     if (!scale.isShort)

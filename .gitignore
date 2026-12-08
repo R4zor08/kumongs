@@ -35,6 +35,11 @@ flutter_app/dist/
 backups/*.zip
 !backups/.gitkeep
 
+# Local CI gate logs (keep folder via .gitkeep)
+flutter_app/docs/ci/*.log
+!flutter_app/docs/ci/.gitkeep
+
+
 # OS / editor
 .history/
 .atom/

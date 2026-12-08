@@ -83,7 +83,9 @@ void main() {
     expect(find.textContaining('JOIN ROOM'), findsWidgets);
   });
 
-  testWidgets('landscape aspect ratios do not throw on main menu', (tester) async {
+  testWidgets('landscape aspect ratios do not throw on main menu', (
+    tester,
+  ) async {
     for (final size in const [
       Size(1280, 720), // 16:9
       Size(1440, 720), // 18:9

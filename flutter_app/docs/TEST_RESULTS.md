@@ -1,14 +1,18 @@
-# Test results — Phase 23 fault tolerance
+# Test results — Phase 24 CI
 
 **Date:** 2026-12-08  
-**Candidate:** `1.0.0+22`  
-**Phase 23 overall:** **PASS**  
-**Release ready:** **NO** (Phase 22 device acceptance still FAIL; Phase 19 cert NOT READY)
+**Candidate:** `1.0.0+23`  
+**Phase 24 overall:** **PASS**  
+**Release ready:** **NO** (Phase 19/22 still open)
 
-| Suite | Result |
+| Check | Result |
 |-------|--------|
-| `test/core/phase23_fault_test.dart` | **PASS** |
-| Full `flutter test` | See Phase 23 packaging run |
-| Phase 22 device acceptance | Still **FAIL** (unchanged) |
+| Secret scan | **PASS** |
+| Controlled failure (`ci_gate -WithControlledFailure`) | **FAIL as expected** — release blocked |
+| Restored gate (`ci_gate -SkipBuilds`) | **PASS** (145 tests) |
+| `flutter test integration_test` | **PASS** |
+| Android CI local APK | **PASS** `dist/SPLATIK-android-ci-local.apk` |
+| Windows CI local ZIP | **PASS** `dist/SPLATIK-windows-ci-local.zip` |
+| Credentials in git / gate logs | **PASS** (not tracked; scan clean) |
 
-Fault map: [PHASE23_FAULT_TOLERANCE.md](PHASE23_FAULT_TOLERANCE.md).
+Workflow: [PHASE24_CI.md](PHASE24_CI.md) · `.github/workflows/ci.yml`

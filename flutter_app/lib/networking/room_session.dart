@@ -306,8 +306,8 @@ class RoomSession extends ChangeNotifier {
       onMessage: _onGuestMessage,
       onDropped: () {
         final wasGuest = role == NetRole.guest;
-        final wasLive = status == NetStatus.connected ||
-            status == NetStatus.connecting;
+        final wasLive =
+            status == NetStatus.connected || status == NetStatus.connecting;
         // Stop ping / socket immediately so long-session guests do not leak timers.
         _stopGuestTransport();
         if (wasGuest && wasLive) {

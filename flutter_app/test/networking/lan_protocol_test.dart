@@ -119,11 +119,7 @@ void main() {
     final sync = GuestSync(guestGame);
     sync.apply(snap, (_) {});
     expect(() {
-      sync.frame(
-        1 / 60,
-        guestGame.fighters.first,
-        Input.idle,
-      );
+      sync.frame(1 / 60, guestGame.fighters.first, Input.idle);
     }, returnsNormally);
   });
 }

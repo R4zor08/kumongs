@@ -6,11 +6,7 @@ import '../data/models.dart';
 
 /// Top-down arena postcard — `src/shared/splatik/ui.tsx` ArenaPreview.
 class ArenaPreview extends StatelessWidget {
-  const ArenaPreview({
-    super.key,
-    required this.map,
-    this.rotation = 0,
-  });
+  const ArenaPreview({super.key, required this.map, this.rotation = 0});
 
   final ArenaMap map;
   final double rotation;
@@ -41,10 +37,7 @@ class ArenaPreview extends StatelessWidget {
               blurRadius: 0,
               spreadRadius: 0,
             ),
-            const BoxShadow(
-              color: SplatikColors.ink,
-              offset: Offset(0, 5),
-            ),
+            const BoxShadow(color: SplatikColors.ink, offset: Offset(0, 5)),
           ],
         ),
         foregroundDecoration: BoxDecoration(
@@ -80,7 +73,10 @@ class ArenaPreview extends StatelessWidget {
       ),
     );
     if (rotation != 0) {
-      child = Transform.rotate(angle: rotation * 3.14159265 / 180, child: child);
+      child = Transform.rotate(
+        angle: rotation * 3.14159265 / 180,
+        child: child,
+      );
     }
     return child;
   }

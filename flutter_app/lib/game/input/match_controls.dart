@@ -85,15 +85,15 @@ class MatchControls {
     required double playerY,
     required bool live,
   }) {
-    final kx = (_down(LogicalKeyboardKey.keyD) ||
-                _down(LogicalKeyboardKey.arrowRight)
+    final kx =
+        (_down(LogicalKeyboardKey.keyD) || _down(LogicalKeyboardKey.arrowRight)
             ? 1.0
             : 0.0) -
         (_down(LogicalKeyboardKey.keyA) || _down(LogicalKeyboardKey.arrowLeft)
             ? 1.0
             : 0.0);
-    final ky = (_down(LogicalKeyboardKey.keyS) ||
-                _down(LogicalKeyboardKey.arrowDown)
+    final ky =
+        (_down(LogicalKeyboardKey.keyS) || _down(LogicalKeyboardKey.arrowDown)
             ? 1.0
             : 0.0) -
         (_down(LogicalKeyboardKey.keyW) || _down(LogicalKeyboardKey.arrowUp)

@@ -9,8 +9,7 @@ abstract final class AssetPaths {
 
   static String mapArt(MapId id) => 'assets/images/maps/${id.wire}_art.jpg';
 
-  static String mapArena(MapId id) =>
-      'assets/images/maps/${id.wire}_arena.jpg';
+  static String mapArena(MapId id) => 'assets/images/maps/${id.wire}_arena.jpg';
 
   static String sheetFront(CharId id) =>
       'assets/images/sheets/${id.name}_front.png';

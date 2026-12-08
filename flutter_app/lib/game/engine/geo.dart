@@ -21,8 +21,6 @@ bool clearLine(
   double x1,
   double y1,
   Terrain terrain,
-) =>
-    paintLine(terrain, x0, y0, x1, y1);
+) => paintLine(terrain, x0, y0, x1, y1);
 
-double clampV(double v, double a, double b) =>
-    v < a ? a : (v > b ? b : v);
+double clampV(double v, double a, double b) => v < a ? a : (v > b ? b : v);

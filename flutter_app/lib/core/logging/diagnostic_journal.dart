@@ -48,8 +48,7 @@ class DiagnosticJournal {
     required String difficulty,
     required String playContext,
   }) {
-    _lastMatchSummary =
-        'mode=$mode map=$map diff=$difficulty ctx=$playContext';
+    _lastMatchSummary = 'mode=$mode map=$map diff=$difficulty ctx=$playContext';
     crumb('match $_lastMatchSummary');
   }
 
@@ -105,7 +104,10 @@ class DiagnosticJournal {
     );
     s = s.replaceAll(RegExp(r'\b\d{1,3}(\.\d{1,3}){3}\b'), '[redacted-ip]');
     s = s.replaceAll(
-      RegExp(r'(code|join|room)\s*[=:]\s*[A-Za-z0-9]{3,8}', caseSensitive: false),
+      RegExp(
+        r'(code|join|room)\s*[=:]\s*[A-Za-z0-9]{3,8}',
+        caseSensitive: false,
+      ),
       r'$1=[redacted]',
     );
     if (s.length > 240) s = '${s.substring(0, 237)}...';

@@ -57,7 +57,8 @@ class CupScreen extends StatelessWidget {
     final champion = _championOf(rounds, wins);
     final next = rounds.length + 1;
 
-    String nameOf(CharId id) => id == me.id ? settings.nickname : charById(id).name;
+    String nameOf(CharId id) =>
+        id == me.id ? settings.nickname : charById(id).name;
 
     final onPoint = characters
         .where((c) => (wins[c.id] ?? 0) == _winsToTakeCup - 1)
@@ -65,8 +66,8 @@ class CupScreen extends StatelessWidget {
     final stakes = next == _cupRoundsTotal
         ? 'THE DECIDER'
         : onPoint.isNotEmpty
-            ? 'MATCH POINT · ${onPoint.map((c) => nameOf(c.id)).join(', ')}'
-            : "ANYONE'S CUP";
+        ? 'MATCH POINT · ${onPoint.map((c) => nameOf(c.id)).join(', ')}'
+        : "ANYONE'S CUP";
 
     return TropicalBackground(
       image: AssetPaths.menuBg,
@@ -146,11 +147,7 @@ class CupScreen extends StatelessWidget {
                     ],
                   );
 
-                  final padding = scale.insets(
-                    left: 12,
-                    right: 12,
-                    bottom: 12,
-                  );
+                  final padding = scale.insets(left: 12, right: 12, bottom: 12);
 
                   if (wide) {
                     return Padding(
@@ -260,7 +257,10 @@ class _NextRoundCard extends StatelessWidget {
                       borderRadius: BorderRadius.circular(12),
                       border: Border.all(color: SplatikColors.ink, width: 3),
                       boxShadow: const [
-                        BoxShadow(color: SplatikColors.ink, offset: Offset(0, 3)),
+                        BoxShadow(
+                          color: SplatikColors.ink,
+                          offset: Offset(0, 3),
+                        ),
                       ],
                     ),
                     child: Text(
@@ -314,7 +314,9 @@ class _NextRoundCard extends StatelessWidget {
           Container(
             padding: const EdgeInsets.all(16),
             decoration: const BoxDecoration(
-              border: Border(top: BorderSide(color: SplatikColors.ink, width: 4)),
+              border: Border(
+                top: BorderSide(color: SplatikColors.ink, width: 4),
+              ),
             ),
             child: Row(
               children: [
@@ -325,11 +327,7 @@ class _NextRoundCard extends StatelessWidget {
                     children: [
                       _Fact(label: 'MODE', value: mode.name, color: mode.color),
                       _Fact(label: 'BOTS', value: diff.name),
-                      _Fact(
-                        label: 'YOU PLAY',
-                        value: me.name,
-                        color: me.color,
-                      ),
+                      _Fact(label: 'YOU PLAY', value: me.name, color: me.color),
                     ],
                   ),
                 ),
@@ -437,7 +435,9 @@ class _ChampionCard extends StatelessWidget {
             padding: const EdgeInsets.all(12),
             decoration: const BoxDecoration(
               color: SplatikColors.ink2,
-              border: Border(top: BorderSide(color: SplatikColors.ink, width: 4)),
+              border: Border(
+                top: BorderSide(color: SplatikColors.ink, width: 4),
+              ),
             ),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.end,
@@ -480,8 +480,8 @@ class _RoundsTrack extends StatelessWidget {
     final progress = rounds.isEmpty
         ? 0.0
         : (rounds.length.clamp(0, _cupRoundsTotal - 1) /
-                (_cupRoundsTotal - 1)) *
-            0.668;
+                  (_cupRoundsTotal - 1)) *
+              0.668;
 
     return Container(
       padding: const EdgeInsets.all(12),
@@ -536,7 +536,9 @@ class _RoundsTrack extends StatelessWidget {
                         alignment: Alignment.center,
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
-                          color: isNext ? SplatikColors.gold : SplatikColors.ink3,
+                          color: isNext
+                              ? SplatikColors.gold
+                              : SplatikColors.ink3,
                           border: Border.all(
                             color: SplatikColors.ink,
                             width: 3,
@@ -774,11 +776,7 @@ class _StandingsPanel extends StatelessWidget {
 }
 
 class _Fact extends StatelessWidget {
-  const _Fact({
-    required this.label,
-    required this.value,
-    this.color,
-  });
+  const _Fact({required this.label, required this.value, this.color});
 
   final String label;
   final String value;

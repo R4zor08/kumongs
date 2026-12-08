@@ -5,15 +5,15 @@ import 'package:splatik/game/engine/engine.dart';
 import 'package:splatik/game/terrain/terrain.dart';
 
 GameState _seasideGame({int? seed}) => createGame(
-      CreateGameOptions(
-        charId: CharId.mango,
-        mapId: MapId.seasideMarket,
-        mode: ModeId.tagRush,
-        difficulty: Difficulty.standard,
-        nickname: 'Test',
-        seed: seed,
-      ),
-    );
+  CreateGameOptions(
+    charId: CharId.mango,
+    mapId: MapId.seasideMarket,
+    mode: ModeId.tagRush,
+    difficulty: Difficulty.standard,
+    nickname: 'Test',
+    seed: seed,
+  ),
+);
 
 void main() {
   setUp(() => clearTerrainCache());

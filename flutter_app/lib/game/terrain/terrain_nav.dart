@@ -25,16 +25,14 @@ int _navCell(double x, double y) {
   return cy * nw + cx;
 }
 
-TerrainPoint _navPoint(int i) => TerrainPoint(
-  (i % nw) * nav + nav / 2,
-  (i ~/ nw) * nav + nav / 2 - feetOff,
-);
+TerrainPoint _navPoint(int i) =>
+    TerrainPoint((i % nw) * nav + nav / 2, (i ~/ nw) * nav + nav / 2 - feetOff);
 
 void fillNavGrid(Terrain t) {
   for (var cy = 0; cy < nh; cy++) {
     for (var cx = 0; cx < nw; cx++) {
-      t.nav[cy * nw + cx] =
-          feetFit(t, cx * nav + nav / 2, cy * nav + nav / 2 - feetOff, 3)
+      t.nav[cy * nw +
+          cx] = feetFit(t, cx * nav + nav / 2, cy * nav + nav / 2 - feetOff, 3)
           ? 1
           : 0;
     }
@@ -55,7 +53,11 @@ TerrainPoint nearestFree(Terrain t, double x, double y) {
         if (math.max(dx.abs(), dy.abs()) != r) continue;
         final cx = sx + dx;
         final cy = sy + dy;
-        if (cx < 0 || cy < 0 || cx >= nw || cy >= nh || t.nav[cy * nw + cx] == 0) {
+        if (cx < 0 ||
+            cy < 0 ||
+            cx >= nw ||
+            cy >= nh ||
+            t.nav[cy * nw + cx] == 0) {
           continue;
         }
         final d = dx * dx + dy * dy;
@@ -73,12 +75,12 @@ TerrainPoint nearestFree(Terrain t, double x, double y) {
 /// Reused A* scratch buffers — avoids ~16KB heap churn per [findPath].
 class _PathWorkspace {
   _PathWorkspace()
-      : gScore = Float32List(nw * nh),
-        fScore = Float32List(nw * nh),
-        from = Int32List(nw * nh),
-        closed = Int32List(nw * nh),
-        open = <int>[],
-        visit = Int32List(nw * nh);
+    : gScore = Float32List(nw * nh),
+      fScore = Float32List(nw * nh),
+      from = Int32List(nw * nh),
+      closed = Int32List(nw * nh),
+      open = <int>[],
+      visit = Int32List(nw * nh);
 
   final Float32List gScore;
   final Float32List fScore;
@@ -133,8 +135,9 @@ List<TerrainPoint>? findPath(
   final stamp = ws.stamp;
   final gx = goal % nw;
   final gy = goal ~/ nw;
-  double h(int i) =>
-      math.sqrt(((i % nw) - gx) * ((i % nw) - gx) + ((i ~/ nw) - gy) * ((i ~/ nw) - gy));
+  double h(int i) => math.sqrt(
+    ((i % nw) - gx) * ((i % nw) - gx) + ((i ~/ nw) - gy) * ((i ~/ nw) - gy),
+  );
 
   ws.touch(s);
   g[s] = 0;

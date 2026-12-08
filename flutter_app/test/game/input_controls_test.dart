@@ -14,13 +14,8 @@ void main() {
 
   setUp(() => c = MatchControls());
 
-  Input sample({bool live = true}) => c.sample(
-        cam: cam,
-        view: view,
-        playerX: 800,
-        playerY: 500,
-        live: live,
-      );
+  Input sample({bool live = true}) =>
+      c.sample(cam: cam, view: view, playerX: 800, playerY: 500, live: live);
 
   test('keyboard axes produce normalized diagonal movement', () {
     c.keys.addAll([LogicalKeyboardKey.keyD, LogicalKeyboardKey.keyW]);

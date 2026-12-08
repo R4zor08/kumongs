@@ -78,29 +78,32 @@ void main() {
     expect(me.y, closeTo(y0, 1e-6));
   });
 
-  test('match timer reaches over via duration for tag rush when time expires', () {
-    final g = createGame(
-      CreateGameOptions(
-        charId: CharId.mango,
-        mapId: MapId.seasideMarket,
-        mode: ModeId.tagRush,
-        difficulty: Difficulty.standard,
-        nickname: 'Clock',
-        seed: 3,
-        lite: true,
-      ),
-    );
-    // Force near end of match
-    g.time = g.duration - 0.05;
-    g.phase = Phase.play;
-    for (var i = 0; i < 10; i++) {
-      step(g, 1 / 60, Input.idle);
-      if (g.phase == Phase.over) break;
-    }
-    expect(g.phase, Phase.over);
-    expect(g.winner, isNotNull);
-    final result = buildResult(g);
-    expect(result.winnerIds, isNotEmpty);
-    expect(result.mapId, MapId.seasideMarket);
-  });
+  test(
+    'match timer reaches over via duration for tag rush when time expires',
+    () {
+      final g = createGame(
+        CreateGameOptions(
+          charId: CharId.mango,
+          mapId: MapId.seasideMarket,
+          mode: ModeId.tagRush,
+          difficulty: Difficulty.standard,
+          nickname: 'Clock',
+          seed: 3,
+          lite: true,
+        ),
+      );
+      // Force near end of match
+      g.time = g.duration - 0.05;
+      g.phase = Phase.play;
+      for (var i = 0; i < 10; i++) {
+        step(g, 1 / 60, Input.idle);
+        if (g.phase == Phase.over) break;
+      }
+      expect(g.phase, Phase.over);
+      expect(g.winner, isNotNull);
+      final result = buildResult(g);
+      expect(result.winnerIds, isNotEmpty);
+      expect(result.mapId, MapId.seasideMarket);
+    },
+  );
 }

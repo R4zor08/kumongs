@@ -90,8 +90,7 @@ class TouchControls extends StatelessWidget {
                     size: stick,
                     tone: const Color(0xFF42E0B1),
                     onChange: (x, y, active) {
-                      controls.touchMove =
-                          active ? Offset(x, y) : Offset.zero;
+                      controls.touchMove = active ? Offset(x, y) : Offset.zero;
                     },
                   ),
                   Row(
@@ -227,12 +226,7 @@ class _VirtualStickState extends State<_VirtualStick> {
             shape: BoxShape.circle,
             color: const Color(0xFF2E2140).withValues(alpha: 0.7),
             border: Border.all(color: SplatikColors.ink, width: 3),
-            boxShadow: [
-              BoxShadow(
-                color: insetRing,
-                spreadRadius: 4,
-              ),
-            ],
+            boxShadow: [BoxShadow(color: insetRing, spreadRadius: 4)],
           ),
           child: Stack(
             alignment: Alignment.center,
@@ -251,10 +245,7 @@ class _VirtualStickState extends State<_VirtualStick> {
                         blurRadius: 0,
                         spreadRadius: -4,
                       ),
-                      BoxShadow(
-                        color: SplatikColors.ink,
-                        offset: Offset(0, 3),
-                      ),
+                      BoxShadow(color: SplatikColors.ink, offset: Offset(0, 3)),
                     ],
                   ),
                   child: SizedBox(

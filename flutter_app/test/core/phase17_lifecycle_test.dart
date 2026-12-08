@@ -11,7 +11,8 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   test('AutoGraphics forceDown steps toward battery', () {
-    final c = AutoGraphicsController(enabled: true)..reset(GraphicsQuality.high);
+    final c = AutoGraphicsController(enabled: true)
+      ..reset(GraphicsQuality.high);
     expect(c.forceDown().rank, GraphicsQuality.balanced.rank);
     expect(c.forceDown().rank, GraphicsQuality.battery.rank);
     expect(c.forceDown().rank, GraphicsQuality.battery.rank);

@@ -8,11 +8,7 @@ import 'splat.dart';
 const Color _ink = SplatikColors.ink;
 
 class SplatikIcon extends StatelessWidget {
-  const SplatikIcon({
-    super.key,
-    required this.painter,
-    this.size = 32,
-  });
+  const SplatikIcon({super.key, required this.painter, this.size = 32});
 
   final CustomPainter painter;
   final double size;
@@ -134,10 +130,14 @@ String _gearPath(double cx, double cy, double r1, double r2, int teeth) {
     final r = i.isEven ? r2 : r1;
     final a0 = (i / (teeth * 2)) * math.pi * 2 - 0.18;
     final a1 = (i / (teeth * 2)) * math.pi * 2 + 0.18;
-    pts.add('${(cx + math.cos(a0) * r).toStringAsFixed(1)},'
-        '${(cy + math.sin(a0) * r).toStringAsFixed(1)}');
-    pts.add('${(cx + math.cos(a1) * r).toStringAsFixed(1)},'
-        '${(cy + math.sin(a1) * r).toStringAsFixed(1)}');
+    pts.add(
+      '${(cx + math.cos(a0) * r).toStringAsFixed(1)},'
+      '${(cy + math.sin(a0) * r).toStringAsFixed(1)}',
+    );
+    pts.add(
+      '${(cx + math.cos(a1) * r).toStringAsFixed(1)},'
+      '${(cy + math.sin(a1) * r).toStringAsFixed(1)}',
+    );
   }
   return 'M${pts.join('L')}Z';
 }
@@ -153,7 +153,11 @@ class IconTrophy extends StatelessWidget {
 class _IconTrophyPainter extends _ViewBoxPainter {
   @override
   void paintIcon(Canvas canvas) {
-    fillPath(canvas, 'M14 9h20v9c0 7-4.5 12-10 12S14 25 14 18V9Z', SplatikColors.gold);
+    fillPath(
+      canvas,
+      'M14 9h20v9c0 7-4.5 12-10 12S14 25 14 18V9Z',
+      SplatikColors.gold,
+    );
     strokePath(canvas, 'M14 13H8c0 6 3 9 7 9M34 13h6c0 6-3 9-7 9');
     fillPath(canvas, 'M21 30h6v6h-6z', SplatikColors.orange);
     fillPath(canvas, 'M14 36h20v6H14z', SplatikColors.crystal);
@@ -207,7 +211,11 @@ class IconMap extends StatelessWidget {
 class _IconMapPainter extends _ViewBoxPainter {
   @override
   void paintIcon(Canvas canvas) {
-    fillPath(canvas, 'M5 11l12-4 14 4 12-4v30l-12 4-14-4-12 4V11Z', SplatikColors.cream);
+    fillPath(
+      canvas,
+      'M5 11l12-4 14 4 12-4v30l-12 4-14-4-12 4V11Z',
+      SplatikColors.cream,
+    );
     strokePath(canvas, 'M5 11l12-4 14 4 12-4v30l-12 4-14-4-12 4V11Z');
     strokePath(canvas, 'M17 7v30M31 11v30');
     strokePath(
@@ -284,8 +292,10 @@ class IconSpeaker extends StatelessWidget {
   final double size;
   final bool muted;
   @override
-  Widget build(BuildContext context) =>
-      SplatikIcon(size: size, painter: _IconSpeakerPainter(muted: muted));
+  Widget build(BuildContext context) => SplatikIcon(
+    size: size,
+    painter: _IconSpeakerPainter(muted: muted),
+  );
 }
 
 class _IconSpeakerPainter extends _ViewBoxPainter {
@@ -367,9 +377,9 @@ class IconChevron extends StatelessWidget {
   final ChevronDir dir;
   @override
   Widget build(BuildContext context) => SplatikIcon(
-        size: size,
-        painter: _IconChevronPainter(dir: dir),
-      );
+    size: size,
+    painter: _IconChevronPainter(dir: dir),
+  );
 }
 
 class _IconChevronPainter extends _ViewBoxPainter {
@@ -400,7 +410,11 @@ class IconCrown extends StatelessWidget {
 class _IconCrownPainter extends _ViewBoxPainter {
   @override
   void paintIcon(Canvas canvas) {
-    fillPath(canvas, 'M6 16l9 8 9-13 9 13 9-8-4 22H10L6 16Z', SplatikColors.gold);
+    fillPath(
+      canvas,
+      'M6 16l9 8 9-13 9 13 9-8-4 22H10L6 16Z',
+      SplatikColors.gold,
+    );
     strokePath(canvas, 'M6 16l9 8 9-13 9 13 9-8-4 22H10L6 16Z');
     strokePath(canvas, 'M10 38h28');
     fillCircle(canvas, 24, 29, 3, SplatikColors.pink);
@@ -412,8 +426,10 @@ class IconHeart extends StatelessWidget {
   final double size;
   final bool empty;
   @override
-  Widget build(BuildContext context) =>
-      SplatikIcon(size: size, painter: _IconHeartPainter(empty: empty));
+  Widget build(BuildContext context) => SplatikIcon(
+    size: size,
+    painter: _IconHeartPainter(empty: empty),
+  );
 }
 
 class _IconHeartPainter extends _ViewBoxPainter {
@@ -423,11 +439,7 @@ class _IconHeartPainter extends _ViewBoxPainter {
   void paintIcon(Canvas canvas) {
     const d =
         'M24 41S6 30 6 18c0-6 4-10 9-10 4 0 7 2 9 6 2-4 5-6 9-6 5 0 9 4 9 10 0 12-18 23-18 23Z';
-    fillPath(
-      canvas,
-      d,
-      empty ? SplatikColors.ink3 : SplatikColors.pink,
-    );
+    fillPath(canvas, d, empty ? SplatikColors.ink3 : SplatikColors.pink);
     strokePath(canvas, d);
     if (!empty) {
       strokePath(
@@ -449,8 +461,10 @@ class IconDrop extends StatelessWidget {
   final double size;
   final Color color;
   @override
-  Widget build(BuildContext context) =>
-      SplatikIcon(size: size, painter: _IconDropPainter(color: color));
+  Widget build(BuildContext context) => SplatikIcon(
+    size: size,
+    painter: _IconDropPainter(color: color),
+  );
 }
 
 class _IconDropPainter extends _ViewBoxPainter {
@@ -458,7 +472,11 @@ class _IconDropPainter extends _ViewBoxPainter {
   final Color color;
   @override
   void paintIcon(Canvas canvas) {
-    fillPath(canvas, 'M24 5s13 15 13 25a13 13 0 0 1-26 0C11 20 24 5 24 5Z', color);
+    fillPath(
+      canvas,
+      'M24 5s13 15 13 25a13 13 0 0 1-26 0C11 20 24 5 24 5Z',
+      color,
+    );
     strokePath(canvas, 'M24 5s13 15 13 25a13 13 0 0 1-26 0C11 20 24 5 24 5Z');
     strokePath(
       canvas,
@@ -506,7 +524,12 @@ class IconLob extends StatelessWidget {
       SplatikIcon(size: size, painter: _IconLobPainter());
 }
 
-void _drawDashedPath(Canvas canvas, Path path, Paint paint, List<double> pattern) {
+void _drawDashedPath(
+  Canvas canvas,
+  Path path,
+  Paint paint,
+  List<double> pattern,
+) {
   for (final metric in path.computeMetrics()) {
     var distance = 0.0;
     var draw = true;
@@ -515,7 +538,10 @@ void _drawDashedPath(Canvas canvas, Path path, Paint paint, List<double> pattern
       final len = pattern[index % pattern.length];
       if (draw) {
         canvas.drawPath(
-          metric.extractPath(distance, (distance + len).clamp(0, metric.length)),
+          metric.extractPath(
+            distance,
+            (distance + len).clamp(0, metric.length),
+          ),
           paint,
         );
       }
@@ -643,9 +669,9 @@ class IconSignal extends StatelessWidget {
   final int strength;
   @override
   Widget build(BuildContext context) => SplatikIcon(
-        size: size,
-        painter: _IconSignalPainter(strength: strength),
-      );
+    size: size,
+    painter: _IconSignalPainter(strength: strength),
+  );
 }
 
 class _IconSignalPainter extends _ViewBoxPainter {

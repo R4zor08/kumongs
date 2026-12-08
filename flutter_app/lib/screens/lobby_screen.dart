@@ -42,8 +42,7 @@ class _LobbyScreenState extends State<LobbyScreen> {
   SplatikSession get _session => AppServices.instance.session;
   RoomSession get _room => AppServices.instance.room;
 
-  bool get _isHost =>
-      (widget.role ?? _session.context) != PlayContext.guest;
+  bool get _isHost => (widget.role ?? _session.context) != PlayContext.guest;
 
   @override
   void initState() {
@@ -104,13 +103,15 @@ class _LobbyScreenState extends State<LobbyScreen> {
         final taken = players.map((p) => p.charId).toSet();
         final bots = fill
             ? characters
-                .where((c) => !taken.contains(c.id))
-                .take(maxRoomPlayers - players.length)
-                .toList()
+                  .where((c) => !taken.contains(c.id))
+                  .take(maxRoomPlayers - players.length)
+                  .toList()
             : <Character>[];
         final waiting = maxRoomPlayers - players.length - bots.length;
         final canStart =
-            _isHost && players.length + bots.length >= 2 && room.status == NetStatus.open;
+            _isHost &&
+            players.length + bots.length >= 2 &&
+            room.status == NetStatus.open;
         final mePeer = _isHost ? 'host' : room.me;
 
         return TropicalBackground(
@@ -200,7 +201,10 @@ class _LobbyScreenState extends State<LobbyScreen> {
                       borderRadius: BorderRadius.circular(24),
                       border: Border.all(color: SplatikColors.ink, width: 3),
                       boxShadow: const [
-                        BoxShadow(color: SplatikColors.ink, offset: Offset(0, 6)),
+                        BoxShadow(
+                          color: SplatikColors.ink,
+                          offset: Offset(0, 6),
+                        ),
                       ],
                     ),
                     child: Row(
@@ -251,7 +255,9 @@ class _LobbyScreenState extends State<LobbyScreen> {
                                 style: splatikBody(
                                   fontSize: 12,
                                   fontWeight: FontWeight.w800,
-                                  color: SplatikColors.cream.withValues(alpha: 0.7),
+                                  color: SplatikColors.cream.withValues(
+                                    alpha: 0.7,
+                                  ),
                                 ),
                               ),
                             ],
@@ -713,7 +719,11 @@ class _PlayerSlot extends StatelessWidget {
                   border: Border.all(color: SplatikColors.ink, width: 2),
                 ),
                 child: Text(
-                  '${isMe ? 'YOU' : isHost ? 'HOST' : 'PLAYER'} · ${c.name}',
+                  '${isMe
+                      ? 'YOU'
+                      : isHost
+                      ? 'HOST'
+                      : 'PLAYER'} · ${c.name}',
                   style: splatikDisplay(
                     fontSize: 10,
                     color: SplatikColors.ink,
@@ -765,9 +775,7 @@ class _SlotCard extends StatelessWidget {
         ),
         boxShadow: empty
             ? null
-            : const [
-                BoxShadow(color: SplatikColors.ink, offset: Offset(0, 5)),
-              ],
+            : const [BoxShadow(color: SplatikColors.ink, offset: Offset(0, 5))],
       ),
       foregroundDecoration: empty
           ? BoxDecoration(

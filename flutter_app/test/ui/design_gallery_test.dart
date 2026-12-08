@@ -12,8 +12,7 @@ void main() {
 
   setUp(() async {
     SharedPreferences.setMockInitialValues({
-      'splatik.settings.v1':
-          'nickname=IslandAce&favoriteChar=mango&graphics=auto&showFps=false&master=0.8&music=0.5&sfx=0.8&muted=false&joystickSize=1&buttonSize=1&controlOpacity=0.85&leftHanded=false&reducedMotion=true&readableText=false&highContrast=false&shapeMarkers=true',
+      'splatik.settings.v1': 'nickname=IslandAce&favoriteChar=mango&graphics=auto&showFps=false&master=0.8&music=0.5&sfx=0.8&muted=false&joystickSize=1&buttonSize=1&controlOpacity=0.85&leftHanded=false&reducedMotion=true&readableText=false&highContrast=false&shapeMarkers=true',
     });
     AppServices.debugReset();
     await AppServices.initialize(force: true, preloadAssets: false);

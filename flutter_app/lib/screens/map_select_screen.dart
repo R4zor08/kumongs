@@ -39,20 +39,21 @@ class _MapSelectScreenState extends State<MapSelectScreen> {
               children: [
                 ScreenHeader(
                   title: 'MAPS',
-                  subtitle:
-                      'Ten arenas across the islands. What you see is where you play.',
+                  subtitle: 'Ten arenas across the islands. What you see is where you play.',
                   onBack: () => session.go(session.returnTo),
                 ),
                 Expanded(
                   child: Padding(
-                    padding: scale.insets(left: 12, top: 8, right: 12, bottom: 12),
+                    padding: scale.insets(
+                      left: 12,
+                      top: 8,
+                      right: 12,
+                      bottom: 12,
+                    ),
                     child: wide
                         ? Row(
                             children: [
-                              Expanded(
-                                flex: 7,
-                                child: _FeaturedMap(map: map),
-                              ),
+                              Expanded(flex: 7, child: _FeaturedMap(map: map)),
                               SizedBox(width: scale.s(16)),
                               Expanded(
                                 flex: 5,
@@ -138,15 +139,24 @@ class _FeaturedMap extends StatelessWidget {
                     Transform.translate(
                       offset: const Offset(0, -12),
                       child: Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 8,
+                          vertical: 2,
+                        ),
                         decoration: BoxDecoration(
                           color: SplatikColors.cream,
                           borderRadius: BorderRadius.circular(8),
-                          border: Border.all(color: SplatikColors.ink, width: 3),
+                          border: Border.all(
+                            color: SplatikColors.ink,
+                            width: 3,
+                          ),
                         ),
                         child: Text(
                           'ARENA LAYOUT',
-                          style: splatikDisplay(fontSize: 11, color: SplatikColors.ink),
+                          style: splatikDisplay(
+                            fontSize: 11,
+                            color: SplatikColors.ink,
+                          ),
                         ),
                       ),
                     ),
@@ -213,27 +223,43 @@ class _FeaturedMap extends StatelessWidget {
                       children: [
                         for (final l in map.landmarks)
                           Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 8,
+                              vertical: 2,
+                            ),
                             decoration: BoxDecoration(
                               color: map.frame.trim,
                               borderRadius: BorderRadius.circular(8),
-                              border: Border.all(color: SplatikColors.ink, width: 2),
+                              border: Border.all(
+                                color: SplatikColors.ink,
+                                width: 2,
+                              ),
                             ),
                             child: Text(
                               l,
-                              style: splatikDisplay(fontSize: 11, color: SplatikColors.ink),
+                              style: splatikDisplay(
+                                fontSize: 11,
+                                color: SplatikColors.ink,
+                              ),
                             ),
                           ),
                         Container(
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(6),
-                            border: Border.all(color: SplatikColors.ink, width: 2),
+                            border: Border.all(
+                              color: SplatikColors.ink,
+                              width: 2,
+                            ),
                           ),
                           child: Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [
                               for (final c in map.palette)
-                                SizedBox(width: 16, height: 16, child: ColoredBox(color: c)),
+                                SizedBox(
+                                  width: 16,
+                                  height: 16,
+                                  child: ColoredBox(color: c),
+                                ),
                             ],
                           ),
                         ),
@@ -324,10 +350,26 @@ class _MapGrid extends StatelessWidget {
                                           BlendMode.multiply,
                                         )
                                       : const ColorFilter.matrix([
-                                          0.75, 0, 0, 0, 0,
-                                          0, 0.75, 0, 0, 0,
-                                          0, 0, 0.7, 0, 0,
-                                          0, 0, 0, 1, 0,
+                                          0.75,
+                                          0,
+                                          0,
+                                          0,
+                                          0,
+                                          0,
+                                          0.75,
+                                          0,
+                                          0,
+                                          0,
+                                          0,
+                                          0,
+                                          0.7,
+                                          0,
+                                          0,
+                                          0,
+                                          0,
+                                          0,
+                                          1,
+                                          0,
                                         ]),
                                   child: Image.asset(
                                     m.artAsset,
@@ -345,7 +387,10 @@ class _MapGrid extends StatelessWidget {
                                       color: SplatikColors.cream,
                                       shape: BoxShape.circle,
                                       border: Border.fromBorderSide(
-                                        BorderSide(color: SplatikColors.ink, width: 2),
+                                        BorderSide(
+                                          color: SplatikColors.ink,
+                                          width: 2,
+                                        ),
                                       ),
                                     ),
                                     child: Padding(
@@ -364,7 +409,10 @@ class _MapGrid extends StatelessWidget {
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             textAlign: TextAlign.center,
-                            style: splatikDisplay(fontSize: 12, color: Colors.white),
+                            style: splatikDisplay(
+                              fontSize: 12,
+                              color: Colors.white,
+                            ),
                           ),
                         ),
                       ],

@@ -313,63 +313,396 @@ class _GameplayScreenState extends State<GameplayScreen>
       backgroundColor: SplatikColors.ink,
       // Edge-to-edge arena; HUD/touch respect cutouts via viewPadding (Phase 17).
       body: LayoutBuilder(
-          builder: (context, constraints) {
-            final scale = DesignScale.of(context);
-            final pad = MediaQuery.viewPaddingOf(context);
-            final showTouch =
-                _touchMode || scale.isShort || _game.controls.preferTouchUi;
-            return Focus(
-              focusNode: _focus,
-              autofocus: true,
-              onKeyEvent: (node, event) => _game.handleKeyEvent(event),
-              child: Stack(
-                fit: StackFit.expand,
-                children: [
-                  Positioned.fill(
-                    child: Listener(
-                      behavior: HitTestBehavior.opaque,
-                      onPointerHover: (e) {
-                        if (e.kind == PointerDeviceKind.mouse) {
-                          _game.onPointerHover(e.localPosition);
+        builder: (context, constraints) {
+          final scale = DesignScale.of(context);
+          final pad = MediaQuery.viewPaddingOf(context);
+          final showTouch =
+              _touchMode || scale.isShort || _game.controls.preferTouchUi;
+          return Focus(
+            focusNode: _focus,
+            autofocus: true,
+            onKeyEvent: (node, event) => _game.handleKeyEvent(event),
+            child: Stack(
+              fit: StackFit.expand,
+              children: [
+                Positioned.fill(
+                  child: Listener(
+                    behavior: HitTestBehavior.opaque,
+                    onPointerHover: (e) {
+                      if (e.kind == PointerDeviceKind.mouse) {
+                        _game.onPointerHover(e.localPosition);
+                      }
+                    },
+                    onPointerDown: (e) {
+                      _focus.requestFocus();
+                      if (e.kind != PointerDeviceKind.mouse) {
+                        if (!_touchMode) {
+                          setState(() => _touchMode = true);
                         }
-                      },
-                      onPointerDown: (e) {
-                        _focus.requestFocus();
-                        if (e.kind != PointerDeviceKind.mouse) {
-                          if (!_touchMode) {
-                            setState(() => _touchMode = true);
-                          }
-                          _game.controls.preferTouchUi = true;
-                          return;
-                        }
-                        _game.onArenaPointerDown(
-                          local: e.localPosition,
-                          pointerId: e.pointer,
-                          kind: e.kind,
-                          buttons: e.buttons,
-                        );
-                      },
-                      onPointerMove: (e) => _game.onArenaPointerMove(
+                        _game.controls.preferTouchUi = true;
+                        return;
+                      }
+                      _game.onArenaPointerDown(
                         local: e.localPosition,
-                        kind: e.kind,
-                      ),
-                      onPointerUp: (e) => _game.onArenaPointerUp(
                         pointerId: e.pointer,
                         kind: e.kind,
                         buttons: e.buttons,
-                      ),
-                      onPointerCancel: (e) => _game.onArenaPointerUp(
-                        pointerId: e.pointer,
-                        kind: e.kind,
-                        buttons: 0,
-                      ),
-                      child: MouseRegion(
-                        onExit: (_) => _game.onPointerExit(),
-                        child: GameWidget(game: _game),
-                      ),
+                      );
+                    },
+                    onPointerMove: (e) => _game.onArenaPointerMove(
+                      local: e.localPosition,
+                      kind: e.kind,
+                    ),
+                    onPointerUp: (e) => _game.onArenaPointerUp(
+                      pointerId: e.pointer,
+                      kind: e.kind,
+                      buttons: e.buttons,
+                    ),
+                    onPointerCancel: (e) => _game.onArenaPointerUp(
+                      pointerId: e.pointer,
+                      kind: e.kind,
+                      buttons: 0,
+                    ),
+                    child: MouseRegion(
+                      onExit: (_) => _game.onPointerExit(),
+                      child: GameWidget(game: _game),
                     ),
                   ),
+                ),
 
+                Positioned.fill(
+                  child: Padding(
+                    padding: EdgeInsets.only(
+                      left: pad.left,
+                      right: pad.right,
+                      top: pad.top,
+                      bottom: pad.bottom,
+                    ),
+                    child: ValueListenableBuilder<MatchHudSnapshot?>(
+                      valueListenable: _hudN,
+                      builder: (context, hud, _) {
+                        final timerText = hud?.timerLabel ?? '0:00';
+                        final fpsText = hud != null
+                            ? '${hud.fps.round()} FPS'
+                            : '— FPS';
+                        final hp = hud?.playerHp ?? player.stats.health;
+                        final maxHp = hud?.playerMaxHp ?? player.stats.health;
+                        final slots = heartSlotsFor(maxHp);
+                        final bigText = settings.readableText;
+                        final timerSize = bigText ? 24.0 : 20.0;
+                        final modeChip = _modeChipLabel(
+                          mode,
+                          hud?.modeTarget ?? modeInfo.target,
+                        );
+                        // Keep HP strip below pause + timer + fighter row.
+                        final touchHpTop = scale.s(scale.isShort ? 92 : 110);
+                        return Stack(
+                          fit: StackFit.expand,
+                          children: [
+                            if (_game.loadError != null)
+                              ColoredBox(
+                                color: const Color(0xEE21182E),
+                                child: Center(
+                                  child: ConstrainedBox(
+                                    constraints: const BoxConstraints(
+                                      maxWidth: 420,
+                                    ),
+                                    child: Padding(
+                                      padding: EdgeInsets.all(scale.s(20)),
+                                      child: Column(
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          Text(
+                                            _game.loadError!,
+                                            textAlign: TextAlign.center,
+                                            style: TextStyle(
+                                              color: SplatikColors.cream,
+                                              fontWeight: FontWeight.w800,
+                                              fontSize: scale.s(18),
+                                            ),
+                                          ),
+                                          SizedBox(height: scale.s(16)),
+                                          FilledButton(
+                                            onPressed: () {
+                                              _game.controls.releaseAllHeld();
+                                              widget.onLeave?.call();
+                                              _session.endMatchToMenu();
+                                            },
+                                            child: const Text('Back to menu'),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              )
+                            else if (!_game.isRendererReady)
+                              const ColoredBox(
+                                color: Color(0xCC21182E),
+                                child: Center(
+                                  child: SizedBox(
+                                    width: 36,
+                                    height: 36,
+                                    child: CircularProgressIndicator(
+                                      strokeWidth: 3,
+                                      color: SplatikColors.gold,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            Positioned(
+                              left: scale.s(8),
+                              right: scale.s(8),
+                              top: scale.s(8),
+                              child: Row(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  RoundButton(
+                                    label: 'Pause',
+                                    size: 44,
+                                    onPressed: () => _setPaused(true),
+                                    child: const IconPause(size: 22),
+                                  ),
+                                  SizedBox(width: scale.s(8)),
+                                  if (net != PlayContext.solo)
+                                    ListenableBuilder(
+                                      listenable: room,
+                                      builder: (context, _) {
+                                        final code = room.code;
+                                        final ping =
+                                            net == PlayContext.guest &&
+                                                room.ping > 0
+                                            ? ' · ${room.ping}MS'
+                                            : '';
+                                        return _HudChip(
+                                          label:
+                                              'LAN · ${code.isNotEmpty ? code : '····'}'
+                                              '$ping',
+                                        );
+                                      },
+                                    ),
+                                  if (roundLabel.isNotEmpty) ...[
+                                    SizedBox(width: scale.s(8)),
+                                    _HudChip(label: roundLabel, gold: true),
+                                  ],
+                                  Expanded(
+                                    child: Column(
+                                      children: [
+                                        Row(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.center,
+                                          children: [
+                                            _TimerChip(
+                                              time: timerText,
+                                              fontSize: timerSize,
+                                            ),
+                                            SizedBox(width: scale.s(8)),
+                                            if (!scale.isShort)
+                                              Container(
+                                                padding:
+                                                    const EdgeInsets.symmetric(
+                                                      horizontal: 8,
+                                                      vertical: 4,
+                                                    ),
+                                                decoration: BoxDecoration(
+                                                  color: modeInfo.color,
+                                                  borderRadius:
+                                                      BorderRadius.circular(8),
+                                                  border: Border.all(
+                                                    color: SplatikColors.ink,
+                                                    width: 3,
+                                                  ),
+                                                ),
+                                                child: Text(
+                                                  modeChip,
+                                                  style: splatikDisplay(
+                                                    fontSize: bigText ? 13 : 11,
+                                                    color: SplatikColors.ink,
+                                                    fontStyle: FontStyle.normal,
+                                                  ),
+                                                ),
+                                              ),
+                                          ],
+                                        ),
+                                        SizedBox(height: scale.s(6)),
+                                        if (mode == ModeId.duoDash)
+                                          _DuoDashHud(
+                                            scale: scale,
+                                            sun: hud?.teamSun ?? 0,
+                                            surf: hud?.teamSurf ?? 0,
+                                            readable: bigText,
+                                          )
+                                        else
+                                          _FighterStrip(
+                                            charId: charId,
+                                            scale: scale,
+                                            tags: hud?.tagsByChar ?? const {},
+                                            alive: hud?.aliveByChar ?? const {},
+                                            eliminated:
+                                                hud?.eliminatedByChar ??
+                                                const {},
+                                            mode: mode,
+                                          ),
+                                      ],
+                                    ),
+                                  ),
+                                  SizedBox(
+                                    width: scale.s(scale.isShort ? 88 : 140),
+                                    child: Align(
+                                      alignment: Alignment.topRight,
+                                      child: settings.showFps
+                                          ? _HudChip(label: fpsText)
+                                          : const SizedBox.shrink(),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+
+                            // Desktop health + key hints (hidden in touch mode — hearts live on TouchControls).
+                            if (!showTouch)
+                              Positioned(
+                                left: scale.s(12),
+                                bottom: scale.s(12),
+                                child: Row(
+                                  crossAxisAlignment: CrossAxisAlignment.end,
+                                  children: [
+                                    Panel(
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 8,
+                                        vertical: 8,
+                                      ),
+                                      child: Row(
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          CharacterFrame(
+                                            char: player,
+                                            size: 52,
+                                          ),
+                                          const SizedBox(width: 12),
+                                          Column(
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.start,
+                                            mainAxisSize: MainAxisSize.min,
+                                            children: [
+                                              Text(
+                                                'HEALTH',
+                                                style: splatikDisplay(
+                                                  fontSize: 11,
+                                                  color: SplatikColors.cream
+                                                      .withValues(alpha: 0.7),
+                                                  fontStyle: FontStyle.normal,
+                                                  letterSpacing: 1,
+                                                ),
+                                              ),
+                                              Row(
+                                                children: List.generate(slots, (
+                                                  i,
+                                                ) {
+                                                  return Padding(
+                                                    padding:
+                                                        const EdgeInsets.only(
+                                                          right: 2,
+                                                        ),
+                                                    child: IconHeart(
+                                                      size: bigText ? 26 : 22,
+                                                      empty: heartSlotEmpty(
+                                                        hp,
+                                                        i,
+                                                      ),
+                                                    ),
+                                                  );
+                                                }),
+                                              ),
+                                            ],
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                    if (!scale.isShort) ...[
+                                      SizedBox(width: scale.s(10)),
+                                      _KeyHint(
+                                        keyLabel: 'SPACE',
+                                        action: 'ROLL',
+                                        ready: hud?.rollReady ?? true,
+                                      ),
+                                      SizedBox(width: scale.s(6)),
+                                      _KeyHint(
+                                        keyLabel: 'Q',
+                                        action: 'LOB',
+                                        ready: hud?.lobReady ?? true,
+                                      ),
+                                    ],
+                                  ],
+                                ),
+                              ),
+
+                            if (showTouch && !_paused)
+                              Positioned.fill(
+                                child: TouchControls(
+                                  key: ValueKey('touch-$_touchResetToken'),
+                                  controls: _game.controls,
+                                  hp: hp,
+                                  maxHp: maxHp,
+                                  rollReady: hud?.rollReady ?? true,
+                                  lobReady: hud?.lobReady ?? true,
+                                  size:
+                                      settings.joystickSize *
+                                      (scale.isShort ? 0.92 : 1),
+                                  buttonSize: settings.buttonSize,
+                                  opacity: settings.controlOpacity,
+                                  leftHanded: settings.leftHanded,
+                                  hpTop: touchHpTop,
+                                  heartScale: bigText ? 1.2 : 1,
+                                ),
+                              ),
+
+                            if (hud != null)
+                              _MatchAnnounce(
+                                hud: hud,
+                                reducedMotion:
+                                    settings.reducedMotion ||
+                                    MediaQuery.disableAnimationsOf(context),
+                                readable: bigText,
+                              ),
+
+                            // Web: map postcard during countdown.
+                            if (hud != null && hud.countdown > 0)
+                              _MapTitleCard(
+                                mapId: hud.mapId,
+                                scale: scale,
+                                reducedMotion:
+                                    settings.reducedMotion ||
+                                    MediaQuery.disableAnimationsOf(context),
+                              ),
+
+                            // Web: knockdown / spectate copy while waiting to respawn.
+                            if (hud != null &&
+                                hud.phase == Phase.play &&
+                                !hud.playerAlive)
+                              Positioned(
+                                left: 0,
+                                right: 0,
+                                bottom: scale.size.height * 0.28,
+                                child: IgnorePointer(
+                                  child: _KnockdownCopy(
+                                    eliminated: hud.playerEliminated,
+                                    respawnIn: hud.respawnIn,
+                                    reducedMotion:
+                                        settings.reducedMotion ||
+                                        MediaQuery.disableAnimationsOf(context),
+                                    readable: bigText,
+                                  ),
+                                ),
+                              ),
+                          ],
+                        );
+                      },
+                    ),
+                  ),
+                ),
+
+                if (_paused)
                   Positioned.fill(
                     child: Padding(
                       padding: EdgeInsets.only(
@@ -378,346 +711,22 @@ class _GameplayScreenState extends State<GameplayScreen>
                         top: pad.top,
                         bottom: pad.bottom,
                       ),
-                      child: ValueListenableBuilder<MatchHudSnapshot?>(
-                    valueListenable: _hudN,
-                    builder: (context, hud, _) {
-                      final timerText = hud?.timerLabel ?? '0:00';
-                      final fpsText = hud != null
-                          ? '${hud.fps.round()} FPS'
-                          : '— FPS';
-                      final hp = hud?.playerHp ?? player.stats.health;
-                      final maxHp = hud?.playerMaxHp ?? player.stats.health;
-                      final slots = heartSlotsFor(maxHp);
-                      final bigText = settings.readableText;
-                      final timerSize = bigText ? 24.0 : 20.0;
-                      final modeChip = _modeChipLabel(
-                        mode,
-                        hud?.modeTarget ?? modeInfo.target,
-                      );
-                      // Keep HP strip below pause + timer + fighter row.
-                      final touchHpTop = scale.s(scale.isShort ? 92 : 110);
-                      return Stack(
-                        fit: StackFit.expand,
-                        children: [
-                          if (_game.loadError != null)
-                            ColoredBox(
-                              color: const Color(0xEE21182E),
-                              child: Center(
-                                child: ConstrainedBox(
-                                  constraints:
-                                      const BoxConstraints(maxWidth: 420),
-                                  child: Padding(
-                                    padding: EdgeInsets.all(scale.s(20)),
-                                    child: Column(
-                                      mainAxisSize: MainAxisSize.min,
-                                      children: [
-                                        Text(
-                                          _game.loadError!,
-                                          textAlign: TextAlign.center,
-                                          style: TextStyle(
-                                            color: SplatikColors.cream,
-                                            fontWeight: FontWeight.w800,
-                                            fontSize: scale.s(18),
-                                          ),
-                                        ),
-                                        SizedBox(height: scale.s(16)),
-                                        FilledButton(
-                                          onPressed: () {
-                                            _game.controls.releaseAllHeld();
-                                            widget.onLeave?.call();
-                                            _session.endMatchToMenu();
-                                          },
-                                          child: const Text('Back to menu'),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            )
-                          else if (!_game.isRendererReady)
-                            const ColoredBox(
-                              color: Color(0xCC21182E),
-                              child: Center(
-                                child: SizedBox(
-                                  width: 36,
-                                  height: 36,
-                                  child: CircularProgressIndicator(
-                                    strokeWidth: 3,
-                                    color: SplatikColors.gold,
-                                  ),
-                                ),
-                              ),
-                            ),
-                          Positioned(
-                            left: scale.s(8),
-                            right: scale.s(8),
-                            top: scale.s(8),
-                            child: Row(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                RoundButton(
-                                  label: 'Pause',
-                                  size: 44,
-                                  onPressed: () => _setPaused(true),
-                                  child: const IconPause(size: 22),
-                                ),
-                                SizedBox(width: scale.s(8)),
-                                if (net != PlayContext.solo)
-                                  ListenableBuilder(
-                                    listenable: room,
-                                    builder: (context, _) {
-                                      final code = room.code;
-                                      final ping =
-                                          net == PlayContext.guest &&
-                                              room.ping > 0
-                                          ? ' · ${room.ping}MS'
-                                          : '';
-                                      return _HudChip(
-                                        label:
-                                            'LAN · ${code.isNotEmpty ? code : '····'}'
-                                            '$ping',
-                                      );
-                                    },
-                                  ),
-                                if (roundLabel.isNotEmpty) ...[
-                                  SizedBox(width: scale.s(8)),
-                                  _HudChip(label: roundLabel, gold: true),
-                                ],
-                                Expanded(
-                                  child: Column(
-                                    children: [
-                                      Row(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.center,
-                                        children: [
-                                          _TimerChip(
-                                            time: timerText,
-                                            fontSize: timerSize,
-                                          ),
-                                          SizedBox(width: scale.s(8)),
-                                          if (!scale.isShort)
-                                            Container(
-                                              padding:
-                                                  const EdgeInsets.symmetric(
-                                                    horizontal: 8,
-                                                    vertical: 4,
-                                                  ),
-                                              decoration: BoxDecoration(
-                                                color: modeInfo.color,
-                                                borderRadius:
-                                                    BorderRadius.circular(8),
-                                                border: Border.all(
-                                                  color: SplatikColors.ink,
-                                                  width: 3,
-                                                ),
-                                              ),
-                                              child: Text(
-                                                modeChip,
-                                                style: splatikDisplay(
-                                                  fontSize: bigText ? 13 : 11,
-                                                  color: SplatikColors.ink,
-                                                  fontStyle: FontStyle.normal,
-                                                ),
-                                              ),
-                                            ),
-                                        ],
-                                      ),
-                                      SizedBox(height: scale.s(6)),
-                                      if (mode == ModeId.duoDash)
-                                        _DuoDashHud(
-                                          scale: scale,
-                                          sun: hud?.teamSun ?? 0,
-                                          surf: hud?.teamSurf ?? 0,
-                                          readable: bigText,
-                                        )
-                                      else
-                                        _FighterStrip(
-                                          charId: charId,
-                                          scale: scale,
-                                          tags: hud?.tagsByChar ?? const {},
-                                          alive: hud?.aliveByChar ?? const {},
-                                          eliminated:
-                                              hud?.eliminatedByChar ?? const {},
-                                          mode: mode,
-                                        ),
-                                    ],
-                                  ),
-                                ),
-                                SizedBox(
-                                  width: scale.s(scale.isShort ? 88 : 140),
-                                  child: Align(
-                                    alignment: Alignment.topRight,
-                                    child: settings.showFps
-                                        ? _HudChip(label: fpsText)
-                                        : const SizedBox.shrink(),
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-
-                          // Desktop health + key hints (hidden in touch mode — hearts live on TouchControls).
-                          if (!showTouch)
-                            Positioned(
-                              left: scale.s(12),
-                              bottom: scale.s(12),
-                              child: Row(
-                                crossAxisAlignment: CrossAxisAlignment.end,
-                                children: [
-                                  Panel(
-                                    padding: const EdgeInsets.symmetric(
-                                      horizontal: 8,
-                                      vertical: 8,
-                                    ),
-                                    child: Row(
-                                      mainAxisSize: MainAxisSize.min,
-                                      children: [
-                                        CharacterFrame(char: player, size: 52),
-                                        const SizedBox(width: 12),
-                                        Column(
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.start,
-                                          mainAxisSize: MainAxisSize.min,
-                                          children: [
-                                            Text(
-                                              'HEALTH',
-                                              style: splatikDisplay(
-                                                fontSize: 11,
-                                                color: SplatikColors.cream
-                                                    .withValues(alpha: 0.7),
-                                                fontStyle: FontStyle.normal,
-                                                letterSpacing: 1,
-                                              ),
-                                            ),
-                                            Row(
-                                              children: List.generate(slots, (
-                                                i,
-                                              ) {
-                                                return Padding(
-                                                  padding:
-                                                      const EdgeInsets.only(
-                                                        right: 2,
-                                                      ),
-                                                  child: IconHeart(
-                                                    size: bigText ? 26 : 22,
-                                                    empty: heartSlotEmpty(
-                                                      hp,
-                                                      i,
-                                                    ),
-                                                  ),
-                                                );
-                                              }),
-                                            ),
-                                          ],
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                  if (!scale.isShort) ...[
-                                    SizedBox(width: scale.s(10)),
-                                    _KeyHint(
-                                      keyLabel: 'SPACE',
-                                      action: 'ROLL',
-                                      ready: hud?.rollReady ?? true,
-                                    ),
-                                    SizedBox(width: scale.s(6)),
-                                    _KeyHint(
-                                      keyLabel: 'Q',
-                                      action: 'LOB',
-                                      ready: hud?.lobReady ?? true,
-                                    ),
-                                  ],
-                                ],
-                              ),
-                            ),
-
-                          if (showTouch && !_paused)
-                            Positioned.fill(
-                              child: TouchControls(
-                                key: ValueKey('touch-$_touchResetToken'),
-                                controls: _game.controls,
-                                hp: hp,
-                                maxHp: maxHp,
-                                rollReady: hud?.rollReady ?? true,
-                                lobReady: hud?.lobReady ?? true,
-                                size: settings.joystickSize *
-                                    (scale.isShort ? 0.92 : 1),
-                                buttonSize: settings.buttonSize,
-                                opacity: settings.controlOpacity,
-                                leftHanded: settings.leftHanded,
-                                hpTop: touchHpTop,
-                                heartScale: bigText ? 1.2 : 1,
-                              ),
-                            ),
-
-                          if (hud != null)
-                            _MatchAnnounce(
-                              hud: hud,
-                              reducedMotion: settings.reducedMotion ||
-                                  MediaQuery.disableAnimationsOf(context),
-                              readable: bigText,
-                            ),
-
-                          // Web: map postcard during countdown.
-                          if (hud != null && hud.countdown > 0)
-                            _MapTitleCard(
-                              mapId: hud.mapId,
-                              scale: scale,
-                              reducedMotion: settings.reducedMotion ||
-                                  MediaQuery.disableAnimationsOf(context),
-                            ),
-
-                          // Web: knockdown / spectate copy while waiting to respawn.
-                          if (hud != null &&
-                              hud.phase == Phase.play &&
-                              !hud.playerAlive)
-                            Positioned(
-                              left: 0,
-                              right: 0,
-                              bottom: scale.size.height * 0.28,
-                              child: IgnorePointer(
-                                child: _KnockdownCopy(
-                                  eliminated: hud.playerEliminated,
-                                  respawnIn: hud.respawnIn,
-                                  reducedMotion: settings.reducedMotion ||
-                                      MediaQuery.disableAnimationsOf(context),
-                                  readable: bigText,
-                                ),
-                              ),
-                            ),
-                        ],
-                      );
-                    },
-                  ),
-                    ),
-                  ),
-
-                  if (_paused)
-                    Positioned.fill(
-                      child: Padding(
-                        padding: EdgeInsets.only(
-                          left: pad.left,
-                          right: pad.right,
-                          top: pad.top,
-                          bottom: pad.bottom,
-                        ),
-                        child: _PauseOverlay(
-                          modeInfo: modeInfo,
-                          net: net,
-                          onResume: () => _setPaused(false),
-                          onRestart: net == PlayContext.solo ? _restart : null,
-                          onLeave: () {
-                            _setPaused(false);
-                            widget.onLeave?.call();
-                          },
-                        ),
+                      child: _PauseOverlay(
+                        modeInfo: modeInfo,
+                        net: net,
+                        onResume: () => _setPaused(false),
+                        onRestart: net == PlayContext.solo ? _restart : null,
+                        onLeave: () {
+                          _setPaused(false);
+                          widget.onLeave?.call();
+                        },
                       ),
                     ),
-                ],
-              ),
-            );
-          },
+                  ),
+              ],
+            ),
+          );
+        },
       ),
     );
   }
@@ -792,10 +801,7 @@ class _MapTitleCard extends StatelessWidget {
               ),
               StrokeInkText(
                 map.landmarks.join(' · '),
-                style: splatikDisplay(
-                  fontSize: 11,
-                  color: SplatikColors.cream,
-                ),
+                style: splatikDisplay(fontSize: 11, color: SplatikColors.cream),
               ),
             ],
           ),
@@ -1230,10 +1236,7 @@ class _MatchAnnounce extends StatelessWidget {
 
     return Positioned.fill(
       child: IgnorePointer(
-        child: Align(
-          alignment: const Alignment(0, -0.12),
-          child: child,
-        ),
+        child: Align(alignment: const Alignment(0, -0.12), child: child),
       ),
     );
   }

@@ -26,12 +26,16 @@ Intent botIntent(GameState g, Fighter f) {
       final d = hypot(tgt.x - f.x, tgt.y - f.y);
       final pref = f.range * 0.62;
       final ang = math.atan2(tgt.y - f.y, tgt.x - f.x);
-      final toward =
-          ai.refill ? -1.0 : (d > pref + 60 ? 1.0 : (d < pref - 90 ? -0.8 : 0.0));
+      final toward = ai.refill
+          ? -1.0
+          : (d > pref + 60 ? 1.0 : (d < pref - 90 ? -0.8 : 0.0));
       final side = ang + math.pi / 2;
-      ai.tx = f.x + math.cos(ang) * toward * 160 + math.cos(side) * ai.strafe * 120;
-      ai.ty = f.y + math.sin(ang) * toward * 160 + math.sin(side) * ai.strafe * 120;
-      ai.firing = !ai.refill &&
+      ai.tx =
+          f.x + math.cos(ang) * toward * 160 + math.cos(side) * ai.strafe * 120;
+      ai.ty =
+          f.y + math.sin(ang) * toward * 160 + math.sin(side) * ai.strafe * 120;
+      ai.firing =
+          !ai.refill &&
           d < f.range * 0.95 &&
           clearLine(g.map, f.x, f.y, tgt.x, tgt.y, g.terrain) &&
           g.random.nextDouble() < sk.fire;
@@ -69,9 +73,10 @@ Intent botIntent(GameState g, Fighter f) {
   var lob = false;
   if (target != null) {
     final d = hypot(target.x - f.x, target.y - f.y);
-    final lead = (d / SHOT_SPEED) *
-        (g.difficulty == Difficulty.chill ? 0.2 : 0.8);
-    aim = math.atan2(
+    final lead =
+        (d / SHOT_SPEED) * (g.difficulty == Difficulty.chill ? 0.2 : 0.8);
+    aim =
+        math.atan2(
           target.y + target.vy * lead - f.y,
           target.x + target.vx * lead - f.x,
         ) +
@@ -163,7 +168,8 @@ void _refreshBotPath(
   final goalX = ai.tx;
   final goalY = ai.ty;
   final pathEnd = ai.path.isNotEmpty ? ai.path.last : null;
-  final pathStillGood = !ai.needRepath &&
+  final pathStillGood =
+      !ai.needRepath &&
       !wasStuck &&
       pathEnd != null &&
       hypot(pathEnd.x - goalX, pathEnd.y - goalY) < 80;
@@ -183,10 +189,7 @@ void _refreshBotPath(
   final pathWaypoints = findPath(g.terrain, f.x, f.y, goalX, goalY);
   ai.path
     ..clear()
-    ..addAll(
-      (pathWaypoints ?? [])
-          .map((p) => PathPoint(p.x, p.y)),
-    );
+    ..addAll((pathWaypoints ?? []).map((p) => PathPoint(p.x, p.y)));
 }
 
 double botScore(Fighter f, Fighter o, GameState g) {

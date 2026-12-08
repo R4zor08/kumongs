@@ -34,9 +34,7 @@ Terrain buildTerrain(ArenaMap map) {
     spawns: [],
   );
   fillNavGrid(t);
-  t.spawns = layout.spawns
-      .map((s) => nearestFree(t, s.x, s.y))
-      .toList();
+  t.spawns = layout.spawns.map((s) => nearestFree(t, s.x, s.y)).toList();
   _cache[map.id] = t;
   return t;
 }

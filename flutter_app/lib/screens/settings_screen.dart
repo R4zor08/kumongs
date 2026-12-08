@@ -53,55 +53,65 @@ class _SettingsScreenState extends State<SettingsScreen> {
               child: Column(
                 children: [
                   ScreenHeader(
-                  title: 'SETTINGS',
-                  subtitle: 'Saved on this device.',
-                  onBack: () => session.go(session.returnTo),
-                  right: ArcadeButton(
-                    tone: ArcadeTone.red,
-                    size: ArcadeButtonSize.sm,
-                    onPressed: store.reset,
-                    child: const Text('RESET ALL'),
+                    title: 'SETTINGS',
+                    subtitle: 'Saved on this device.',
+                    onBack: () => session.go(session.returnTo),
+                    right: ArcadeButton(
+                      tone: ArcadeTone.red,
+                      size: ArcadeButtonSize.sm,
+                      onPressed: store.reset,
+                      child: const Text('RESET ALL'),
+                    ),
                   ),
-                ),
-                Expanded(
-                  child: Padding(
-                    padding: scale.insets(left: 12, top: 12, right: 12, bottom: 12),
-                    child: wide
-                        ? Row(
-                            crossAxisAlignment: CrossAxisAlignment.stretch,
-                            children: [
-                              SizedBox(
-                                width: scale.s(210),
-                                child: _TabRail(
-                                  tab: _tab,
-                                  onTab: (t) => setState(() => _tab = t),
+                  Expanded(
+                    child: Padding(
+                      padding: scale.insets(
+                        left: 12,
+                        top: 12,
+                        right: 12,
+                        bottom: 12,
+                      ),
+                      child: wide
+                          ? Row(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                SizedBox(
+                                  width: scale.s(210),
+                                  child: _TabRail(
+                                    tab: _tab,
+                                    onTab: (t) => setState(() => _tab = t),
+                                  ),
                                 ),
-                              ),
-                              SizedBox(width: scale.s(16)),
-                              Expanded(child: _TabPanel(meta: meta, child: _tabBody(_tab, s, patch))),
-                            ],
-                          )
-                        : Column(
-                            children: [
-                              SizedBox(
-                                height: scale.s(52),
-                                child: _TabRail(
-                                  tab: _tab,
-                                  horizontal: true,
-                                  onTab: (t) => setState(() => _tab = t),
+                                SizedBox(width: scale.s(16)),
+                                Expanded(
+                                  child: _TabPanel(
+                                    meta: meta,
+                                    child: _tabBody(_tab, s, patch),
+                                  ),
                                 ),
-                              ),
-                              const SizedBox(height: 8),
-                              Expanded(
-                                child: _TabPanel(
-                                  meta: meta,
-                                  child: _tabBody(_tab, s, patch),
+                              ],
+                            )
+                          : Column(
+                              children: [
+                                SizedBox(
+                                  height: scale.s(52),
+                                  child: _TabRail(
+                                    tab: _tab,
+                                    horizontal: true,
+                                    onTab: (t) => setState(() => _tab = t),
+                                  ),
                                 ),
-                              ),
-                            ],
-                          ),
+                                const SizedBox(height: 8),
+                                Expanded(
+                                  child: _TabPanel(
+                                    meta: meta,
+                                    child: _tabBody(_tab, s, patch),
+                                  ),
+                                ),
+                              ],
+                            ),
+                    ),
                   ),
-                ),
                 ],
               ),
             ),
@@ -197,10 +207,7 @@ class _TabRail extends StatelessWidget {
         ),
     ];
     if (horizontal) {
-      return ListView(
-        scrollDirection: Axis.horizontal,
-        children: children,
-      );
+      return ListView(scrollDirection: Axis.horizontal, children: children);
     }
     return ListView(children: children);
   }
@@ -300,7 +307,9 @@ class _TabPanel extends StatelessWidget {
           Container(
             padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
             decoration: const BoxDecoration(
-              border: Border(bottom: BorderSide(color: SplatikColors.ink, width: 3)),
+              border: Border(
+                bottom: BorderSide(color: SplatikColors.ink, width: 3),
+              ),
             ),
             child: Row(
               children: [
@@ -319,7 +328,10 @@ class _TabPanel extends StatelessWidget {
                     children: [
                       StrokeInkText(
                         meta.label,
-                        style: splatikDisplay(fontSize: 22, color: SplatikColors.cream),
+                        style: splatikDisplay(
+                          fontSize: 22,
+                          color: SplatikColors.cream,
+                        ),
                       ),
                       Text(
                         meta.desc,
@@ -365,7 +377,9 @@ class _ProfileTab extends StatelessWidget {
         ? Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Expanded(child: _PlayerCard(s: s, fav: fav)),
+              Expanded(
+                child: _PlayerCard(s: s, fav: fav),
+              ),
               const SizedBox(width: 24),
               Expanded(
                 flex: 14,
@@ -433,10 +447,16 @@ class _PlayerCard extends StatelessWidget {
                       s.nickname.isEmpty ? 'Splatter' : s.nickname,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: splatikDisplay(fontSize: 28, color: SplatikColors.gold),
+                      style: splatikDisplay(
+                        fontSize: 28,
+                        color: SplatikColors.gold,
+                      ),
                     ),
                     Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 6,
+                        vertical: 2,
+                      ),
                       decoration: BoxDecoration(
                         color: fav.light,
                         borderRadius: BorderRadius.circular(6),
@@ -444,7 +464,10 @@ class _PlayerCard extends StatelessWidget {
                       ),
                       child: Text(
                         '${fav.name} · ${fav.species.toUpperCase()}',
-                        style: splatikDisplay(fontSize: 12, color: SplatikColors.ink),
+                        style: splatikDisplay(
+                          fontSize: 12,
+                          color: SplatikColors.ink,
+                        ),
                       ),
                     ),
                   ],
@@ -469,7 +492,10 @@ class _ProfileFields extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('Nickname', style: splatikDisplay(fontSize: 18, color: SplatikColors.cream)),
+        Text(
+          'Nickname',
+          style: splatikDisplay(fontSize: 18, color: SplatikColors.cream),
+        ),
         Text(
           'Shown above your splatter and on results.',
           style: splatikBody(
@@ -545,7 +571,10 @@ class _FavCharTile extends StatelessWidget {
             boxShadow: selected
                 ? [
                     BoxShadow(color: char.light, spreadRadius: 3),
-                    const BoxShadow(color: SplatikColors.ink, offset: Offset(0, 4)),
+                    const BoxShadow(
+                      color: SplatikColors.ink,
+                      offset: Offset(0, 4),
+                    ),
                   ]
                 : const [
                     BoxShadow(color: SplatikColors.ink, offset: Offset(0, 4)),
@@ -569,7 +598,9 @@ class _FavCharTile extends StatelessWidget {
                       char.name,
                       style: splatikDisplay(
                         fontSize: 16,
-                        color: selected ? SplatikColors.ink : SplatikColors.cream,
+                        color: selected
+                            ? SplatikColors.ink
+                            : SplatikColors.cream,
                       ),
                     ),
                     Text(
@@ -642,7 +673,10 @@ class _AudioTab extends StatelessWidget {
                   children: [
                     Text(
                       s.muted ? 'Sound is off' : 'Sound is on',
-                      style: splatikDisplay(fontSize: 18, color: SplatikColors.cream),
+                      style: splatikDisplay(
+                        fontSize: 18,
+                        color: SplatikColors.cream,
+                      ),
                     ),
                     Text(
                       'Mutes music and effects together.',
@@ -771,9 +805,7 @@ class _ControlsTab extends StatelessWidget {
     );
 
     if (!wide) {
-      return Column(
-        children: [sliders, const SizedBox(height: 16), preview],
-      );
+      return Column(children: [sliders, const SizedBox(height: 16), preview]);
     }
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -825,11 +857,15 @@ class _ControlPreview extends StatelessWidget {
                       padding: const EdgeInsets.all(10),
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        textDirection:
-                            s.leftHanded ? TextDirection.rtl : TextDirection.ltr,
+                        textDirection: s.leftHanded
+                            ? TextDirection.rtl
+                            : TextDirection.ltr,
                         crossAxisAlignment: CrossAxisAlignment.end,
                         children: [
-                          _MiniStick(size: stick, tone: const Color(0xFF42E0B1)),
+                          _MiniStick(
+                            size: stick,
+                            tone: const Color(0xFF42E0B1),
+                          ),
                           Row(
                             children: [
                               Column(
@@ -848,7 +884,10 @@ class _ControlPreview extends StatelessWidget {
                                 ],
                               ),
                               const SizedBox(width: 6),
-                              _MiniStick(size: stick, tone: const Color(0xFFFFB800)),
+                              _MiniStick(
+                                size: stick,
+                                tone: const Color(0xFFFFB800),
+                              ),
                             ],
                           ),
                         ],
@@ -939,9 +978,17 @@ class _GraphicsTab extends StatelessWidget {
   final void Function(SplatikSettings Function(SplatikSettings)) patch;
 
   static const _options = <(GraphicsPreset, String, String)>[
-    (GraphicsPreset.auto, 'AUTO', 'Lowers resolution only while your device can’t keep up.'),
+    (
+      GraphicsPreset.auto,
+      'AUTO',
+      'Lowers resolution only while your device can’t keep up.',
+    ),
     (GraphicsPreset.high, 'HIGH', 'Sharpest arena on high-density screens.'),
-    (GraphicsPreset.balanced, 'BALANCED', 'Slightly softer, steadier frame rate.'),
+    (
+      GraphicsPreset.balanced,
+      'BALANCED',
+      'Slightly softer, steadier frame rate.',
+    ),
     (GraphicsPreset.battery, 'BATTERY', 'Lowest resolution, fewer particles.'),
   ];
 
@@ -950,7 +997,10 @@ class _GraphicsTab extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('Quality', style: splatikDisplay(fontSize: 18, color: SplatikColors.cream)),
+        Text(
+          'Quality',
+          style: splatikDisplay(fontSize: 18, color: SplatikColors.cream),
+        ),
         const SizedBox(height: 8),
         Wrap(
           spacing: 10,
@@ -1032,7 +1082,9 @@ class _GraphicsOption extends StatelessWidget {
                       label,
                       style: splatikDisplay(
                         fontSize: 16,
-                        color: selected ? SplatikColors.ink : SplatikColors.cream,
+                        color: selected
+                            ? SplatikColors.ink
+                            : SplatikColors.cream,
                       ),
                     ),
                     if (preset == GraphicsPreset.auto) ...[
@@ -1040,13 +1092,21 @@ class _GraphicsOption extends StatelessWidget {
                       Container(
                         padding: const EdgeInsets.symmetric(horizontal: 4),
                         decoration: BoxDecoration(
-                          color: selected ? SplatikColors.cream : SplatikColors.mint,
+                          color: selected
+                              ? SplatikColors.cream
+                              : SplatikColors.mint,
                           borderRadius: BorderRadius.circular(4),
-                          border: Border.all(color: SplatikColors.ink, width: 2),
+                          border: Border.all(
+                            color: SplatikColors.ink,
+                            width: 2,
+                          ),
                         ),
                         child: Text(
                           'BEST',
-                          style: splatikDisplay(fontSize: 10, color: SplatikColors.ink),
+                          style: splatikDisplay(
+                            fontSize: 10,
+                            color: SplatikColors.ink,
+                          ),
                         ),
                       ),
                     ],
@@ -1151,7 +1211,9 @@ class _AccessTab extends StatelessWidget {
             if (context.mounted) {
               ScaffoldMessenger.of(context).showSnackBar(
                 const SnackBar(
-                  content: Text('Diagnostics copied — paste into the beta feedback form.'),
+                  content: Text(
+                    'Diagnostics copied — paste into the beta feedback form.',
+                  ),
                 ),
               );
             }
@@ -1164,11 +1226,7 @@ class _AccessTab extends StatelessWidget {
 }
 
 class _SettingsRow extends StatelessWidget {
-  const _SettingsRow({
-    required this.label,
-    required this.child,
-    this.hint,
-  });
+  const _SettingsRow({required this.label, required this.child, this.hint});
 
   final String label;
   final String? hint;
@@ -1185,7 +1243,13 @@ class _SettingsRow extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(label, style: splatikDisplay(fontSize: 18, color: SplatikColors.cream)),
+                Text(
+                  label,
+                  style: splatikDisplay(
+                    fontSize: 18,
+                    color: SplatikColors.cream,
+                  ),
+                ),
                 if (hint != null)
                   Text(
                     hint!,
@@ -1241,7 +1305,10 @@ class _KeyRow extends StatelessWidget {
                   BoxShadow(color: SplatikColors.ink, offset: Offset(0, 2)),
                 ],
               ),
-              child: Text(keys, style: splatikDisplay(fontSize: 12, color: SplatikColors.ink)),
+              child: Text(
+                keys,
+                style: splatikDisplay(fontSize: 12, color: SplatikColors.ink),
+              ),
             ),
           ],
         ),
@@ -1351,7 +1418,10 @@ class _NicknameFieldState extends State<_NicknameField> {
                 fillColor: SplatikColors.cream,
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(12),
-                  borderSide: const BorderSide(color: SplatikColors.ink, width: 3),
+                  borderSide: const BorderSide(
+                    color: SplatikColors.ink,
+                    width: 3,
+                  ),
                 ),
               ),
               onChanged: (v) {

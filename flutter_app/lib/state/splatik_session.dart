@@ -132,7 +132,9 @@ class SplatikSession extends ChangeNotifier {
     appendCupRound(
       CupRound(
         winners: r.winnerIds,
-        label: roundLabel.isNotEmpty ? roundLabel : 'Round ${cupRounds.length + 1}',
+        label: roundLabel.isNotEmpty
+            ? roundLabel
+            : 'Round ${cupRounds.length + 1}',
         mapId: r.mapId,
         mode: r.mode,
       ),

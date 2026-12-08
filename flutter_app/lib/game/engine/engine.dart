@@ -62,9 +62,14 @@ GameState createGame(CreateGameOptions opts) {
   final terrain = buildTerrain(map);
   final spawns = terrain.spawns;
   final mode = modeById(opts.mode);
-  final entries = opts.roster ??
+  final entries =
+      opts.roster ??
       [
-        RosterEntry(charId: opts.charId, name: opts.nickname, ctrl: Control.local),
+        RosterEntry(
+          charId: opts.charId,
+          name: opts.nickname,
+          ctrl: Control.local,
+        ),
         ...characters
             .where((c) => c.id != opts.charId)
             .map(
@@ -177,8 +182,7 @@ Fighter myFighter(GameState g) =>
 
 int countdownValue(GameState g) => g.time < 0 ? (-g.time - 0.4).ceil() : -1;
 
-double timeLeft(GameState g) =>
-    math.max(0, g.duration - math.max(0, g.time));
+double timeLeft(GameState g) => math.max(0, g.duration - math.max(0, g.time));
 
 Fighter _fighterById(GameState g, CharId id) =>
     g.fighters.firstWhere((f) => f.id == id);
@@ -188,12 +192,7 @@ void _emit(GameState g, Fighter? f, GameEvent e, {CharId? victim}) {
   g.outbox?.events.add(NetEvent(id: f?.id, e: e, victim: victim));
 }
 
-void step(
-  GameState g,
-  double dt,
-  Input input, [
-  Map<CharId, Input>? remote,
-]) {
+void step(GameState g, double dt, Input input, [Map<CharId, Input>? remote]) {
   g.pathBudget = pathFindBudgetPerStep;
   g.time += dt;
   g.shake = math.max(0, g.shake - dt * 30);
@@ -421,9 +420,7 @@ void updateLobs(GameState g, double dt) {
     _emit(g, null, GameEvent.splat);
     final owner = _fighterById(g, l.owner);
     for (final f in g.fighters) {
-      if (!f.alive ||
-          f.id == l.owner ||
-          (l.team != null && f.team == l.team)) {
+      if (!f.alive || f.id == l.owner || (l.team != null && f.team == l.team)) {
         continue;
       }
       if (hypot(f.x - l.x1, f.y - l.y1) > LOB_RADIUS + RADIUS * 0.5) {
@@ -442,8 +439,7 @@ void updateLobs(GameState g, double dt) {
   return (
     x: l.x0 + (l.x1 - l.x0) * t,
     y: l.y0 + (l.y1 - l.y0) * t,
-    z: math.sin(t * math.pi) *
-        (90 + hypot(l.x1 - l.x0, l.y1 - l.y0) * 0.18),
+    z: math.sin(t * math.pi) * (90 + hypot(l.x1 - l.x0, l.y1 - l.y0) * 0.18),
   );
 }
 
@@ -505,9 +501,7 @@ void hurtFighter(
       ..life = fl.life,
   );
   g.events.add(by.isPlayer ? GameEvent.tag : GameEvent.ko);
-  g.outbox?.events.add(
-    NetEvent(id: by.id, e: GameEvent.tag, victim: f.id),
-  );
+  g.outbox?.events.add(NetEvent(id: by.id, e: GameEvent.tag, victim: f.id));
   if (by.isPlayer || f.isPlayer) g.shake = 12;
 
   if (by.alive && by.hp < by.maxHp) {
@@ -544,9 +538,7 @@ void _respawn(GameState g, Fighter f) {
     final dists = g.fighters
         .where((o) => o.alive && enemies(f, o))
         .map((o) => hypot(o.x - sp.x, o.y - sp.y));
-    final d = dists.isEmpty
-        ? 99999.0
-        : dists.reduce((a, b) => a < b ? a : b);
+    final d = dists.isEmpty ? 99999.0 : dists.reduce((a, b) => a < b ? a : b);
     if (d > bestD) {
       bestD = d;
       best = i;
@@ -615,20 +607,20 @@ void _checkWin(GameState g) {
 }
 
 WinnerInfo _soloWin(Fighter f) => WinnerInfo(
-      ids: [f.id],
-      label:
-          '${f.ctrl == Control.bot ? f.name : f.name.toUpperCase()} WINS!',
-    );
+  ids: [f.id],
+  label: '${f.ctrl == Control.bot ? f.name : f.name.toUpperCase()} WINS!',
+);
 
 WinnerInfo _teamWin(GameState g, Team t) => WinnerInfo(
-      ids: g.fighters.where((f) => f.team == t).map((f) => f.id).toList(),
-      label: t == Team.sun ? 'TEAM SUN WINS!' : 'TEAM SURF WINS!',
-    );
+  ids: g.fighters.where((f) => f.team == t).map((f) => f.id).toList(),
+  label: t == Team.sun ? 'TEAM SUN WINS!' : 'TEAM SURF WINS!',
+);
 
 Fighter _leader(GameState g) {
   int aliveRank(Fighter f) => f.alive && !f.eliminated ? 1 : 0;
 
-  final sorted = [...g.fighters]..sort((a, b) {
+  final sorted = [...g.fighters]
+    ..sort((a, b) {
       final c = aliveRank(b) - aliveRank(a);
       if (c != 0) return c;
       final t = b.tags.compareTo(a.tags);
@@ -645,7 +637,8 @@ MatchResult buildResult(GameState g) {
   final player = g.fighters.firstWhere((f) => f.isPlayer);
   int winnerRank(CharId id) => w.ids.contains(id) ? 1 : 0;
 
-  final order = [...g.fighters]..sort((a, b) {
+  final order = [...g.fighters]
+    ..sort((a, b) {
       if (g.mode == ModeId.duoDash && a.team != b.team) {
         return w.ids.contains(a.id) ? -1 : 1;
       }
@@ -710,17 +703,8 @@ void _addSplat(GameState g, double x, double y, double r, String color) {
   }
 }
 
-void burst(
-  GameState g,
-  double x,
-  double y,
-  String color,
-  int n,
-  double speed,
-) {
-  g.outbox?.bursts.add(
-    Burst(x: x, y: y, color: color, n: n, speed: speed),
-  );
+void burst(GameState g, double x, double y, String color, int n, double speed) {
+  g.outbox?.bursts.add(Burst(x: x, y: y, color: color, n: n, speed: speed));
   for (var i = 0; i < n; i++) {
     final a = g.random.nextDouble() * math.pi * 2;
     final s = speed * (0.35 + g.random.nextDouble() * 0.65);

@@ -14,7 +14,11 @@ void main() {
       final t = buildTerrain(map);
       expect(t.spawns.length, greaterThanOrEqualTo(4), reason: '$id spawns');
       for (final s in t.spawns) {
-        expect(feetFit(t, s.x, s.y), isTrue, reason: '$id spawn (${s.x},${s.y})');
+        expect(
+          feetFit(t, s.x, s.y),
+          isTrue,
+          reason: '$id spawn (${s.x},${s.y})',
+        );
         expect(s.x, inInclusiveRange(RADIUS, W - RADIUS));
         expect(s.y, inInclusiveRange(RADIUS, H - RADIUS));
       }
@@ -34,18 +38,23 @@ void main() {
     }
   });
 
-  test('rolling / sprint-sized steps cannot tunnel through stall/crate/rock', () {
-    final map = mapById(MapId.seasideMarket);
-    final t = buildTerrain(map);
-    final stall = map.obstacles.firstWhere((o) => o.kind == ObstacleKind.stall);
-    // Approach from left with a large delta (low FPS / roll-like).
-    final startX = stall.x - RADIUS - 4;
-    final y = stall.y + stall.h / 2;
-    expect(feetFit(t, startX, y), isTrue);
-    final res = moveFeet(t, startX, y, stall.w + 80, 0);
-    expect(res.x, lessThan(stall.x + stall.w / 2));
-    expect(feetFit(t, res.x, res.y), isTrue);
-  });
+  test(
+    'rolling / sprint-sized steps cannot tunnel through stall/crate/rock',
+    () {
+      final map = mapById(MapId.seasideMarket);
+      final t = buildTerrain(map);
+      final stall = map.obstacles.firstWhere(
+        (o) => o.kind == ObstacleKind.stall,
+      );
+      // Approach from left with a large delta (low FPS / roll-like).
+      final startX = stall.x - RADIUS - 4;
+      final y = stall.y + stall.h / 2;
+      expect(feetFit(t, startX, y), isTrue);
+      final res = moveFeet(t, startX, y, stall.w + 80, 0);
+      expect(res.x, lessThan(stall.x + stall.w / 2));
+      expect(feetFit(t, res.x, res.y), isTrue);
+    },
+  );
 
   test('diagonal corner slide does not enter blocked cells', () {
     final map = mapById(MapId.barangayPlaza);
@@ -58,30 +67,33 @@ void main() {
     expect(feetFit(t, o.x + o.w / 2, o.y + o.h / 2), isFalse);
   });
 
-  test('bots and players share the same terrain for createGame on all maps', () {
-    for (final id in MapId.values) {
-      final g = createGame(
-        CreateGameOptions(
-          charId: CharId.mango,
-          mapId: id,
-          mode: ModeId.tagRush,
-          difficulty: Difficulty.chill,
-          nickname: 'Nav',
-          seed: 1,
-          lite: true,
-        ),
-      );
-      expect(g.terrain.spawns.length, greaterThanOrEqualTo(4));
-      for (final f in g.fighters) {
-        expect(feetFit(g.terrain, f.x, f.y), isTrue, reason: '$id ${f.id}');
+  test(
+    'bots and players share the same terrain for createGame on all maps',
+    () {
+      for (final id in MapId.values) {
+        final g = createGame(
+          CreateGameOptions(
+            charId: CharId.mango,
+            mapId: id,
+            mode: ModeId.tagRush,
+            difficulty: Difficulty.chill,
+            nickname: 'Nav',
+            seed: 1,
+            lite: true,
+          ),
+        );
+        expect(g.terrain.spawns.length, greaterThanOrEqualTo(4));
+        for (final f in g.fighters) {
+          expect(feetFit(g.terrain, f.x, f.y), isTrue, reason: '$id ${f.id}');
+        }
+        // Pathfinding should return a path or empty — never throw.
+        final a = g.fighters[0];
+        final b = g.fighters[1];
+        final path = findPath(g.terrain, a.x, a.y, b.x, b.y);
+        expect(path, isNotNull);
       }
-      // Pathfinding should return a path or empty — never throw.
-      final a = g.fighters[0];
-      final b = g.fighters[1];
-      final path = findPath(g.terrain, a.x, a.y, b.x, b.y);
-      expect(path, isNotNull);
-    }
-  });
+    },
+  );
 
   test('repeated rapid collision interactions stay walkable', () {
     final map = mapById(MapId.bambooForest);

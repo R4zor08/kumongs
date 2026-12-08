@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 
 import '../assets/asset_paths.dart';
 import 'ids.dart';
@@ -86,4 +86,3 @@ final List<Character> characters = [
 
 Character charById(CharId id) =>
     characters.firstWhere((c) => c.id == id, orElse: () => characters.first);
-

@@ -173,10 +173,7 @@ Future<ui.Image> _imageFromRgba(int w, int h, Uint8List rgba) async {
 }
 
 /// Packs all frames for [id] into one atlas image.
-Future<SpriteAtlas> buildSpriteAtlas(
-  CharId id,
-  List<ui.Image?> imgs,
-) async {
+Future<SpriteAtlas> buildSpriteAtlas(CharId id, List<ui.Image?> imgs) async {
   final sheet = sheetsFor(id);
   double scaleOf(int src) => sheet.sources[src].scale;
 
@@ -270,10 +267,7 @@ Future<SpriteAtlas> buildSpriteAtlas(
   }
 
   final picture = recorder.endRecording();
-  final atlasImage = await picture.toImage(
-    _atlasCols * cellW,
-    rows * cellH,
-  );
+  final atlasImage = await picture.toImage(_atlasCols * cellW, rows * cellH);
   picture.dispose();
 
   return SpriteAtlas(
@@ -560,8 +554,7 @@ AnimName pickAnim(AnimInput i) {
       next == AnimName.defeat;
   if (!holdFacing) track.facing = facingOf(i.dir, track.facing);
   final view = _viewFor(track.facing, track.flip);
-  final key =
-      view.back && _hasBack(next) ? backAnimKey(next) : next.name;
+  final key = view.back && _hasBack(next) ? backAnimKey(next) : next.name;
 
   if (key != track.key || view.flip != track.flip) {
     track.prev = PrevAnimFrame(
@@ -591,10 +584,7 @@ AnimName pickAnim(AnimInput i) {
     };
   } else {
     track.clock +=
-        dt *
-        (next == AnimName.run
-            ? 0.55 + 0.45 * math.min(1, i.moving)
-            : 1);
+        dt * (next == AnimName.run ? 0.55 + 0.45 * math.min(1, i.moving) : 1);
   }
 
   final count = atlas.anims[key]!.count;
@@ -686,10 +676,26 @@ void drawAtlasFrame(
       ..filterQuality = o.filterQuality
       ..color = Color.fromRGBO(255, 255, 255, o.alpha * o.flash)
       ..colorFilter = const ColorFilter.matrix(<double>[
-        3, 0, 0, 0, 0,
-        0, 3, 0, 0, 0,
-        0, 0, 3, 0, 0,
-        0, 0, 0, 1, 0,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
       ]);
     canvas.drawImageRect(atlas.image, src, dst, flashPaint);
   }

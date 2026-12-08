@@ -124,8 +124,8 @@ GoRouter createAppRouter() {
         name: 'results',
         builder: (context, state) {
           final s = AppServices.instance.session;
-          final lan = s.context == PlayContext.host ||
-              s.context == PlayContext.guest;
+          final lan =
+              s.context == PlayContext.host || s.context == PlayContext.guest;
           return _LanResultsHost(
             lan: lan,
             child: ResultsScreen(

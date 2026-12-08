@@ -30,7 +30,10 @@ void main() {
     room.status = NetStatus.connecting;
     room.role = NetRole.guest;
     room.cancelJoin();
-    expect(room.status, anyOf(NetStatus.idle, NetStatus.connecting, NetStatus.error));
+    expect(
+      room.status,
+      anyOf(NetStatus.idle, NetStatus.connecting, NetStatus.error),
+    );
   });
 
   test('makeLanCode charset stable', () {

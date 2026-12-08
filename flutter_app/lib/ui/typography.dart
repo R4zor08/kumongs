@@ -69,7 +69,7 @@ class StrokeInkText extends StatelessWidget {
     );
     final fontSize = merged.fontSize ?? 16;
     final stroke = _strokeWidth(fontSize);
-  final shadowDy = fontSize * 0.09;
+    final shadowDy = fontSize * 0.09;
 
     final strokeStyle = merged.copyWith(
       color: null,
@@ -82,12 +82,7 @@ class StrokeInkText extends StatelessWidget {
     );
 
     final fillStyle = merged.copyWith(
-      shadows: [
-        Shadow(
-          color: SplatikColors.ink,
-          offset: Offset(0, shadowDy),
-        ),
-      ],
+      shadows: [Shadow(color: SplatikColors.ink, offset: Offset(0, shadowDy))],
     );
 
     return Stack(
@@ -151,10 +146,7 @@ class StrokeBrownText extends StatelessWidget {
 
     final fillStyle = merged.copyWith(
       shadows: [
-        Shadow(
-          color: SplatikColors.brown,
-          offset: Offset(0, shadowDy),
-        ),
+        Shadow(color: SplatikColors.brown, offset: Offset(0, shadowDy)),
       ],
     );
 

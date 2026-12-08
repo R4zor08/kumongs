@@ -107,19 +107,17 @@ bool walkLine(Terrain t, double x0, double y0, double x1, double y1) {
   final d = math.sqrt((x1 - x0) * (x1 - x0) + (y1 - y0) * (y1 - y0));
   final n = math.max(1, (d / 10).ceil());
   for (var i = 1; i <= n; i++) {
-    if (!feetFit(
-      t,
-      x0 + ((x1 - x0) * i) / n,
-      y0 + ((y1 - y0) * i) / n,
-      1,
-    )) {
+    if (!feetFit(t, x0 + ((x1 - x0) * i) / n, y0 + ((y1 - y0) * i) / n, 1)) {
       return false;
     }
   }
   return true;
 }
 
-Uint8List buildMask(TerrainLayout layout, List<({double x, double y, double w, double h})> obstacles) {
+Uint8List buildMask(
+  TerrainLayout layout,
+  List<({double x, double y, double w, double h})> obstacles,
+) {
   final mask = Uint8List(mw * mh);
   for (var cy = 0; cy < mh; cy++) {
     for (var cx = 0; cx < mw; cx++) {

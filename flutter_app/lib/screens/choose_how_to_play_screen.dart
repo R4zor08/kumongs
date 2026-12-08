@@ -37,13 +37,17 @@ class ChooseHowToPlayScreen extends StatelessWidget {
               children: [
                 ScreenHeader(
                   title: 'CHOOSE HOW TO PLAY',
-                  subtitle:
-                      'Jump in against bots, or splat with friends on the same Wi‑Fi.',
+                  subtitle: 'Jump in against bots, or splat with friends on the same Wi‑Fi.',
                   onBack: () => session.go(SplatikRoutes.mainMenu),
                 ),
                 Expanded(
                   child: SingleChildScrollView(
-                    padding: scale.insets(left: 12, top: 12, right: 12, bottom: 16),
+                    padding: scale.insets(
+                      left: 12,
+                      top: 12,
+                      right: 12,
+                      bottom: 16,
+                    ),
                     child: wide
                         ? Row(
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -170,10 +174,7 @@ class _SoloSection extends StatelessWidget {
                   const Positioned(
                     left: -20,
                     bottom: 12,
-                    child: Splat(
-                      color: Color(0xFFFFB800),
-                      size: 112,
-                    ),
+                    child: Splat(color: Color(0xFFFFB800), size: 112),
                   ),
                   Align(
                     alignment: Alignment.bottomRight,
@@ -185,8 +186,14 @@ class _SoloSection extends StatelessWidget {
                         decoration: const BoxDecoration(
                           border: Border(
                             top: BorderSide(color: SplatikColors.ink, width: 3),
-                            left: BorderSide(color: SplatikColors.ink, width: 3),
-                            right: BorderSide(color: SplatikColors.ink, width: 3),
+                            left: BorderSide(
+                              color: SplatikColors.ink,
+                              width: 3,
+                            ),
+                            right: BorderSide(
+                              color: SplatikColors.ink,
+                              width: 3,
+                            ),
                           ),
                           borderRadius: BorderRadius.vertical(
                             top: Radius.circular(80),
@@ -232,13 +239,13 @@ class _SoloSection extends StatelessWidget {
               transform: Matrix4.skewX(-0.1),
               alignment: Alignment.centerLeft,
               child: StrokeInkText(
-              'SOLO MATCH',
-              style: splatikDisplay(
-                fontSize: short ? 24 : 36,
-                color: Colors.white,
-                fontStyle: FontStyle.italic,
+                'SOLO MATCH',
+                style: splatikDisplay(
+                  fontSize: short ? 24 : 36,
+                  color: Colors.white,
+                  fontStyle: FontStyle.italic,
+                ),
               ),
-            ),
             ),
           ),
           Padding(
@@ -299,7 +306,7 @@ class _FriendsColumn extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scale = DesignScale.of(context);
-  return Column(
+    return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Row(

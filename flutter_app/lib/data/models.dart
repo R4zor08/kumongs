@@ -26,6 +26,7 @@ class Character {
   final Color dark;
   final Color light;
   final Color accent;
+
   /// Bundled portrait path (e.g. assets/images/characters/mango_art.jpg).
   final String artAsset;
   final String stage;
@@ -101,8 +102,10 @@ class ArenaMap {
   final MapId id;
   final String name;
   final String description;
+
   /// Bundled preview art.
   final String artAsset;
+
   /// Bundled top-down arena floor.
   final String arenaAsset;
   final List<String> landmarks;

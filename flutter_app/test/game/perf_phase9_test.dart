@@ -10,10 +10,14 @@ void main() {
   test('GraphicsQuality presets wire lite and particle caps', () {
     expect(GraphicsQuality.high.lite, isFalse);
     expect(GraphicsQuality.battery.lite, isTrue);
-    expect(GraphicsQuality.battery.maxParticles < GraphicsQuality.high.maxParticles,
-        isTrue);
-    expect(GraphicsQuality.resolve(GraphicsPreset.balanced).tier,
-        GraphicsPreset.balanced);
+    expect(
+      GraphicsQuality.battery.maxParticles < GraphicsQuality.high.maxParticles,
+      isTrue,
+    );
+    expect(
+      GraphicsQuality.resolve(GraphicsPreset.balanced).tier,
+      GraphicsPreset.balanced,
+    );
   });
 
   test('AutoGraphicsController steps down under sustained low FPS', () {

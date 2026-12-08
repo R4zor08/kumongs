@@ -10,7 +10,10 @@ void main() {
   test('audio prefs persist across AppServices restarts', () async {
     SharedPreferences.setMockInitialValues({});
     AppServices.debugReset();
-    final first = await AppServices.initialize(force: true, preloadAssets: false);
+    final first = await AppServices.initialize(
+      force: true,
+      preloadAssets: false,
+    );
     first.settingsStore.update(
       (s) => s.copyWith(
         muted: true,
@@ -26,7 +29,10 @@ void main() {
     await first.settingsRepository.save(first.settingsStore.settings);
 
     AppServices.debugReset();
-    final second = await AppServices.initialize(force: true, preloadAssets: false);
+    final second = await AppServices.initialize(
+      force: true,
+      preloadAssets: false,
+    );
     final s = second.settingsStore.settings;
     expect(s.muted, isTrue);
     expect(s.master, closeTo(0.4, 0.001));

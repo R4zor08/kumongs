@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../assets/asset_paths.dart';
@@ -66,10 +66,7 @@ class DesignGalleryScreen extends StatelessWidget {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                     children: const [
-                      CircleNavButton(
-                        label: 'CREW',
-                        icon: IconCrew(size: 36),
-                      ),
+                      CircleNavButton(label: 'CREW', icon: IconCrew(size: 36)),
                       CircleNavButton(
                         label: 'MAPS',
                         icon: IconMap(size: 36),
@@ -188,7 +185,9 @@ class DesignGalleryScreen extends StatelessWidget {
                             '${sheetsFor(CharId.mango).anims[AnimName.idle]!.length}',
                             style: splatikBody(
                               fontSize: 12,
-                              color: SplatikColors.cream.withValues(alpha: 0.75),
+                              color: SplatikColors.cream.withValues(
+                                alpha: 0.75,
+                              ),
                             ),
                           ),
                         ],
@@ -260,4 +259,3 @@ class _SheetFramePreview extends StatelessWidget {
     );
   }
 }
-

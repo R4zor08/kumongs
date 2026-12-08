@@ -84,9 +84,7 @@ class _ArcadeButtonState extends State<ArcadeButton> {
       onTapDown: widget.disabled
           ? null
           : (_) => setState(() => _pressed = true),
-      onTapUp: widget.disabled
-          ? null
-          : (_) => setState(() => _pressed = false),
+      onTapUp: widget.disabled ? null : (_) => setState(() => _pressed = false),
       onTapCancel: () => setState(() => _pressed = false),
       onTap: widget.disabled
           ? null
@@ -101,10 +99,26 @@ class _ArcadeButtonState extends State<ArcadeButton> {
           child: ColorFiltered(
             colorFilter: widget.disabled
                 ? const ColorFilter.matrix(<double>[
-                    0.3, 0.59, 0.11, 0, 0,
-                    0.3, 0.59, 0.11, 0, 0,
-                    0.3, 0.59, 0.11, 0, 0,
-                    0, 0, 0, 1, 0,
+                    0.3,
+                    0.59,
+                    0.11,
+                    0,
+                    0,
+                    0.3,
+                    0.59,
+                    0.11,
+                    0,
+                    0,
+                    0.3,
+                    0.59,
+                    0.11,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    1,
+                    0,
                   ])
                 : const ColorFilter.mode(Colors.transparent, BlendMode.dst),
             child: Container(
@@ -271,11 +285,7 @@ class _RoundButtonState extends State<RoundButton> {
 }
 
 class GlossyPlayButton extends StatefulWidget {
-  const GlossyPlayButton({
-    super.key,
-    this.onPressed,
-    this.label = 'PLAY!',
-  });
+  const GlossyPlayButton({super.key, this.onPressed, this.label = 'PLAY!'});
 
   final VoidCallback? onPressed;
   final String label;
@@ -287,8 +297,10 @@ class GlossyPlayButton extends StatefulWidget {
 class _GlossyPlayButtonState extends State<GlossyPlayButton>
     with SingleTickerProviderStateMixin {
   bool _pressed = false;
-  late final AnimationController _shine =
-      AnimationController(vsync: this, duration: const Duration(seconds: 4));
+  late final AnimationController _shine = AnimationController(
+    vsync: this,
+    duration: const Duration(seconds: 4),
+  );
 
   @override
   void initState() {
@@ -354,20 +366,13 @@ class _GlossyPlayButtonState extends State<GlossyPlayButton>
               Positioned(
                 right: -24,
                 bottom: -24,
-                child: Splat(
-                  color: SplatikColors.pink,
-                  size: 80,
-                  rotation: 45,
-                ),
+                child: Splat(color: SplatikColors.pink, size: 80, rotation: 45),
               ),
               Container(
                 decoration: BoxDecoration(
                   gradient: PlayButtonStyle.face,
                   borderRadius: BorderRadius.circular(28),
-                  border: Border.all(
-                    color: PlayButtonStyle.border,
-                    width: 4,
-                  ),
+                  border: Border.all(color: PlayButtonStyle.border, width: 4),
                   boxShadow: [
                     const BoxShadow(
                       color: PlayButtonStyle.drop,
@@ -539,8 +544,10 @@ class _CircleNavButtonState extends State<CircleNavButton> {
               Transform.translate(
                 offset: const Offset(0, -8),
                 child: Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 2,
+                  ),
                   decoration: BoxDecoration(
                     color: SplatikColors.ink3,
                     borderRadius: BorderRadius.circular(8),

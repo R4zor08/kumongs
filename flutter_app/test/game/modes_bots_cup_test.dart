@@ -146,8 +146,11 @@ void main() {
       expect(minBudget, greaterThanOrEqualTo(0));
       for (final f in g.fighters) {
         if (f.alive) {
-          expect(feetFit(g.terrain, f.x, f.y), isTrue,
-              reason: '${f.id} off terrain');
+          expect(
+            feetFit(g.terrain, f.x, f.y),
+            isTrue,
+            reason: '${f.id} off terrain',
+          );
         }
       }
     });

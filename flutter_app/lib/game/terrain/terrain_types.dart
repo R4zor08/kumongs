@@ -8,15 +8,7 @@ import '../../core/constants.dart';
 
 /// Restricted terrain. Low kinds stop feet but let paint fly over;
 /// tall kinds stop feet and paint.
-enum HazardKind {
-  water,
-  lava,
-  chasm,
-  terrace,
-  foliage,
-  wall,
-  building,
-}
+enum HazardKind { water, lava, chasm, terrace, foliage, wall, building }
 
 enum BridgeKind { planks, stone, steps }
 

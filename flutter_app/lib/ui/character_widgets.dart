@@ -19,9 +19,7 @@ class Motif extends StatelessWidget {
     return SizedBox(
       width: size,
       height: size,
-      child: CustomPaint(
-        painter: _MotifPainter(char: char),
-      ),
+      child: CustomPaint(painter: _MotifPainter(char: char)),
     );
   }
 }
@@ -111,11 +109,7 @@ class _MotifPainter extends CustomPainter {
       4.5,
       Paint()..color = SplatikColors.gold,
     );
-    canvas.drawCircle(
-      const Offset(20, 20),
-      4.5,
-      stroke,
-    );
+    canvas.drawCircle(const Offset(20, 20), 4.5, stroke);
   }
 
   void _ube(Canvas canvas) {
@@ -194,14 +188,8 @@ class CharacterFrame extends StatelessWidget {
               boxShadow: [
                 const BoxShadow(color: SplatikColors.ink, offset: Offset(0, 4)),
                 if (selected) ...[
-                  BoxShadow(
-                    color: char.color,
-                    spreadRadius: 3,
-                  ),
-                  const BoxShadow(
-                    color: Color(0xFFFFF1D6),
-                    spreadRadius: 1.5,
-                  ),
+                  BoxShadow(color: char.color, spreadRadius: 3),
+                  const BoxShadow(color: Color(0xFFFFF1D6), spreadRadius: 1.5),
                 ],
               ],
             ),
@@ -297,18 +285,18 @@ List<Widget> _rivets(double size, double radius) {
   final w = size * 0.07;
   final pos = w < 5 ? 5.0 : w;
   Widget rivet(Alignment a) => Align(
-        alignment: a,
-        child: Container(
-          width: pos,
-          height: pos,
-          margin: EdgeInsets.all(size * 0.03),
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            color: const Color(0xFFFFE27A),
-            border: Border.all(color: SplatikColors.ink, width: 1.5),
-          ),
-        ),
-      );
+    alignment: a,
+    child: Container(
+      width: pos,
+      height: pos,
+      margin: EdgeInsets.all(size * 0.03),
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: const Color(0xFFFFE27A),
+        border: Border.all(color: SplatikColors.ink, width: 1.5),
+      ),
+    ),
+  );
   return [
     rivet(Alignment.topLeft),
     rivet(Alignment.topRight),
@@ -344,7 +332,12 @@ class HeroCard extends StatelessWidget {
           return Stack(
             children: [
               Container(
-                padding: EdgeInsets.fromLTRB(w * 0.05, w * 0.05, w * 0.05, w * 0.16),
+                padding: EdgeInsets.fromLTRB(
+                  w * 0.05,
+                  w * 0.05,
+                  w * 0.05,
+                  w * 0.16,
+                ),
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(28),
                   border: Border.all(color: SplatikColors.ink, width: 4),
@@ -376,10 +369,7 @@ class HeroCard extends StatelessWidget {
                         borderRadius: BorderRadius.circular(20),
                         border: Border.all(color: SplatikColors.ink, width: 3),
                         boxShadow: const [
-                          BoxShadow(
-                            color: Color(0xFFFFE27A),
-                            spreadRadius: 3,
-                          ),
+                          BoxShadow(color: Color(0xFFFFE27A), spreadRadius: 3),
                         ],
                       ),
                       child: ClipRRect(
@@ -430,7 +420,10 @@ class HeroCard extends StatelessWidget {
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
                           color: char.dark,
-                          border: Border.all(color: SplatikColors.ink, width: 3),
+                          border: Border.all(
+                            color: SplatikColors.ink,
+                            width: 3,
+                          ),
                           boxShadow: [
                             BoxShadow(
                               color: SplatikColors.ink,
@@ -522,11 +515,7 @@ class HeroCard extends StatelessWidget {
 }
 
 class Nameplate extends StatelessWidget {
-  const Nameplate({
-    super.key,
-    required this.char,
-    this.sub,
-  });
+  const Nameplate({super.key, required this.char, this.sub});
 
   final Character char;
   final String? sub;
@@ -546,10 +535,7 @@ class Nameplate extends StatelessWidget {
             border: Border.all(color: SplatikColors.ink, width: 3),
             boxShadow: [
               BoxShadow(color: char.dark, offset: const Offset(0, -5)),
-              const BoxShadow(
-                color: SplatikColors.ink,
-                offset: Offset(0, 5),
-              ),
+              const BoxShadow(color: SplatikColors.ink, offset: Offset(0, 5)),
             ],
           ),
           child: StrokeInkText(

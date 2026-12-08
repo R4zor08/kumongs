@@ -38,8 +38,7 @@ class SvgPathParser {
     return _path!;
   }
 
-  bool _isCmd(String c) =>
-      'MmLlHhVvCcSsQqAaZz'.contains(c);
+  bool _isCmd(String c) => 'MmLlHhVvCcSsQqAaZz'.contains(c);
 
   void _command(String cmd) {
     switch (cmd) {
@@ -235,17 +234,16 @@ class SvgPathParser {
       rySq = ry * ry;
     }
     final sign = largeArc == sweep ? -1 : 1;
-    final coef = sign *
+    final coef =
+        sign *
         math.sqrt(
           ((rxSq * rySq) - (rxSq * y1pSq) - (rySq * x1pSq)).abs() /
               (rxSq * y1pSq + rySq * x1pSq),
         );
     final cxp = coef * rx * y1p / ry;
     final cyp = coef * -ry * x1p / rx;
-    final cx =
-        cosPhi * cxp - sinPhi * cyp + (_x + x) / 2;
-    final cy =
-        sinPhi * cxp + cosPhi * cyp + (_y + y) / 2;
+    final cx = cosPhi * cxp - sinPhi * cyp + (_x + x) / 2;
+    final cy = sinPhi * cxp + cosPhi * cyp + (_y + y) / 2;
     final theta1 = _angle(1, 0, (x1p - cxp) / rx, (y1p - cyp) / ry);
     var dTheta = _angle(
       (x1p - cxp) / rx,
@@ -258,7 +256,7 @@ class SvgPathParser {
     } else if (sweep && dTheta < 0) {
       dTheta += 2 * math.pi;
     }
-  final rect = Rect.fromCenter(
+    final rect = Rect.fromCenter(
       center: Offset(cx, cy),
       width: rx * 2,
       height: ry * 2,
@@ -328,9 +326,7 @@ class Splat extends StatelessWidget {
       child: SizedBox(
         width: size,
         height: size,
-        child: CustomPaint(
-          painter: _SplatPainter(fill: color),
-        ),
+        child: CustomPaint(painter: _SplatPainter(fill: color)),
       ),
     );
   }
@@ -359,11 +355,7 @@ class _SplatPainter extends CustomPainter {
     canvas.drawPath(_blob, fillPaint);
     canvas.drawPath(_blob, inkStroke);
 
-    canvas.drawCircle(
-      const Offset(90, 14),
-      5,
-      fillPaint,
-    );
+    canvas.drawCircle(const Offset(90, 14), 5, fillPaint);
     canvas.drawCircle(
       const Offset(90, 14),
       5,
@@ -373,11 +365,7 @@ class _SplatPainter extends CustomPainter {
         ..strokeWidth = 2.5,
     );
 
-    canvas.drawCircle(
-      const Offset(10, 86),
-      4,
-      fillPaint,
-    );
+    canvas.drawCircle(const Offset(10, 86), 4, fillPaint);
     canvas.drawCircle(
       const Offset(10, 86),
       4,

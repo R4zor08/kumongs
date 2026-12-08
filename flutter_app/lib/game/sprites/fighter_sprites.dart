@@ -24,18 +24,16 @@ const double kKoShown = 1.9;
 AnimInput animInputFor(Fighter f, GameState g) {
   final t = g.time;
   final speed = math.sqrt(f.vx * f.vx + f.vy * f.vy);
-  final shooting =
-      f.firing || t - f.lastShotAt < 0.7 || t - f.lastLobAt < 0.5;
+  final shooting = f.firing || t - f.lastShotAt < 0.7 || t - f.lastLobAt < 0.5;
   final dir = !shooting && speed > f.speed * 0.15
       ? math.atan2(f.vy, f.vx)
       : f.aim;
 
   MatchOutcome? outcome;
   if (g.phase == Phase.over) {
-    outcome =
-        g.winner != null && g.winner!.ids.contains(f.id)
-            ? MatchOutcome.victory
-            : MatchOutcome.defeat;
+    outcome = g.winner != null && g.winner!.ids.contains(f.id)
+        ? MatchOutcome.victory
+        : MatchOutcome.defeat;
   }
 
   return AnimInput(
@@ -59,10 +57,7 @@ AnimInput animInputFor(Fighter f, GameState g) {
 /// Alpha for a fighter sprite (fade while KO body is shown).
 double fighterSpriteAlpha(Fighter f, double t) {
   if (f.alive) return 1;
-  return math.max(
-    0,
-    math.min(1, (kKoShown - (t - f.koAt)) / 0.35),
-  );
+  return math.max(0, math.min(1, (kKoShown - (t - f.koAt)) / 0.35));
 }
 
 /// Per-match animation tracks keyed by fighter id.
@@ -91,13 +86,16 @@ void drawFallbackFighter(
   canvas.translate(0, 0);
   final face = f.face < 0 ? -1.0 : 1.0;
   canvas.scale(face, 1);
-  final paint = Paint()..color = const Color(0xFFFFFFFF).withValues(alpha: alpha);
+  final paint = Paint()
+    ..color = const Color(0xFFFFFFFF).withValues(alpha: alpha);
 
   final img = portrait;
   final body = _fighterColor(f.color);
   if (img != null && img.width > 0) {
     final path = Path()
-      ..addOval(Rect.fromCenter(center: const Offset(0, -46), width: 80, height: 104));
+      ..addOval(
+        Rect.fromCenter(center: const Offset(0, -46), width: 80, height: 104),
+      );
     canvas.save();
     canvas.clipPath(path);
     final iw = img.width.toDouble();
