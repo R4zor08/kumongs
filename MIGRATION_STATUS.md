@@ -32,6 +32,33 @@
 | 19 | Final production release certification | **NOT READY** |
 | 20 | Final codebase cleanup & feature freeze | **PASS** |
 | 21 | Professional Android & Windows release packaging | **PASS WITH CAVEATS** |
+| 22 | Physical device release acceptance testing | **FAIL** |
+
+---
+
+## Phase 22 — Physical Device Release Acceptance Testing
+
+### Status
+
+# **FAIL**
+
+Acceptance incomplete. Release is **not** ready. Android hardware and 4P LAN were unavailable; Windows interactive coverage was partial (menus verified; full mode/map/Cup/settings/LAN matrix not completed). Device FPS / input latency / wall-clock memory soaks were **not** measured.
+
+### Devices
+
+| Device | Specs | Build | Result |
+|--------|-------|-------|--------|
+| Acer Extensa 215-51G (Windows 10) | i5-10210U, 8 GB, UHD + MX230 | `1.0.0+21` ZIP | Partial menu smoke **PASS**; full matrix **FAIL** |
+| Android | — | APK present | **NOT RUN** (`adb` empty) |
+
+### Key evidence
+
+- Offline soft-pass: local assets, no idle TCP from `splatik.exe`
+- Process: Responding; WS ~45 MB steady; Peak WS ~412 MB
+- Host `p13_all_maps` avg **0.096 ms** (no sim regression vs Phase 20)
+- Report: [PHASE22_DEVICE_ACCEPTANCE.md](flutter_app/docs/PHASE22_DEVICE_ACCEPTANCE.md)
+
+Web `src/` was **not** modified.
 
 ---
 

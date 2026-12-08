@@ -1,0 +1,14 @@
+Phase 22 Windows process snapshot 2026-12-08T17:42:49.2953973+08:00
+
+
+Id                  : 15920
+Responding          : True
+WorkingSet64        : 49192960
+PrivateMemorySize64 : 334036992
+PeakWorkingSet64    : 432353280
+CPU                 : 176.015625
+ProductVersion      : 1.0.0+21
+
+
+
+
