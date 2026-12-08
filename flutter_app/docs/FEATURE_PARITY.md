@@ -19,10 +19,11 @@ Legend: ✅ done · ⚠️ partial / blocked · ❌ missing · 🧪 automated on
 | LAN host/join/code/QR/IP offline | ✅ 🧪 |
 | Phase 14 LAN reliability (FX merge, drop→bot, net sim) | ✅ see LAN.md / PHASE14_LAN.md |
 | Match SFX / music (web WebAudio synth) | ⚠️ stubs — `flame_audio` blocked |
-| App name / icon / splash / version `1.0.0+25` | ✅ |
+| App name / icon / splash / version `1.0.0+26` | ✅ |
 | Phase 20 feature freeze | ✅ — see FEATURE_FREEZE.md |
 | Phase 21 professional APK/AAB/Windows Setup | ✅ — see PHASE21_PACKAGING.md |
 | Phase 25 official v1.0.0 packaging | ✅ candidate — see OFFICIAL_RELEASE_v1.0.0.md |
+| Phase 26 post-release maintenance | ✅ — see PHASE26_MAINTENANCE.md |
 | Phase 19 / 25 production certification | ❌ **NOT READY** — see CERTIFICATION.md |
 | Android release signing (key.properties) | ✅ (local upload key; replace for Play) |
 | Windows release package script | ✅ |

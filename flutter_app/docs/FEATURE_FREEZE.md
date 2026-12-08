@@ -7,7 +7,7 @@
 
 ## Frozen feature set
 
-No new gameplay features, modes, characters, maps, or network protocols for v1.0.0. Bug fixes and cert evidence work only.
+No new gameplay features, modes, characters, maps, or network protocols for v1.0.0. Bug fixes, performance fixes, cert evidence, and Phase 26 maintenance tooling only. Experimental work must stay off the stable channel ([EXPERIMENTAL.md](EXPERIMENTAL.md)).
 
 | Area | Frozen contents |
 |------|-----------------|

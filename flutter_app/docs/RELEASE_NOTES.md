@@ -1,5 +1,20 @@
 # SPLATIK — Release Notes
 
+## 1.0.0 (build 26) — Post-release maintenance baseline (Phase 26)
+
+**Feature freeze:** yes — [FEATURE_FREEZE.md](FEATURE_FREEZE.md)  
+**Maintenance:** [PHASE26_MAINTENANCE.md](PHASE26_MAINTENANCE.md) · [CHANGELOG.md](CHANGELOG.md)  
+**Certification status: NOT READY** (unchanged — [CERTIFICATION.md](CERTIFICATION.md)).
+
+Establishes triage, validation gates, experimental isolation, and rollback archives for the stable v1.0.0 line. **No gameplay or visual changes.**
+
+### Operator tools
+
+- `scripts/maintenance_gate.ps1` — required before stable publish  
+- `scripts/archive_release.ps1` — snapshot `dist/` into `releases/archive/<ver>+<build>/`
+
+---
+
 ## 1.0.0 (build 25) — Official release certification attempt (Phase 25)
 
 **Feature freeze:** yes — [FEATURE_FREEZE.md](FEATURE_FREEZE.md)  

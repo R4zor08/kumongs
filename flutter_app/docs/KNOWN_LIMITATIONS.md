@@ -1,7 +1,7 @@
 # SPLATIK v1.0.0 — Known Limitations
 
-**Build:** `1.0.0+25`  
-**Status:** Production certification **NOT READY** (see [CERTIFICATION.md](CERTIFICATION.md) / Phase 25).
+**Build:** `1.0.0+26` (maintenance baseline)  
+**Status:** Production certification **NOT READY** (see [CERTIFICATION.md](CERTIFICATION.md) / Phase 25). Maintenance process: [PHASE26_MAINTENANCE.md](PHASE26_MAINTENANCE.md).
 
 | Limitation | Impact | Mitigation / status |
 |------------|--------|---------------------|

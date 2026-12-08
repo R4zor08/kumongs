@@ -3,7 +3,8 @@
 Native **Android + Windows** port of the original React/TypeScript SPLATIK game.  
 Source of truth for gameplay data remains the web project under `../src/` (unchanged).
 
-**Version:** `1.0.0+25` (feature frozen — [docs/FEATURE_FREEZE.md](docs/FEATURE_FREEZE.md)).  
+**Version:** `1.0.0+26` (feature frozen — [docs/FEATURE_FREEZE.md](docs/FEATURE_FREEZE.md)).  
+**Maintenance:** [docs/PHASE26_MAINTENANCE.md](docs/PHASE26_MAINTENANCE.md) · [docs/CHANGELOG.md](docs/CHANGELOG.md)  
 **CI:** [docs/PHASE24_CI.md](docs/PHASE24_CI.md) · `.github/workflows/ci.yml`  
 **Official package:** [docs/OFFICIAL_RELEASE_v1.0.0.md](docs/OFFICIAL_RELEASE_v1.0.0.md).  
 **Production certification:** **NOT READY** — [docs/CERTIFICATION.md](docs/CERTIFICATION.md).

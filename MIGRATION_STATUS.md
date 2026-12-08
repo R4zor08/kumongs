@@ -36,6 +36,43 @@
 | 23 | Production fault tolerance & crash recovery | **PASS** |
 | 24 | Automated testing & continuous integration | **PASS** |
 | 25 | Official production release v1.0.0 | **NOT READY** |
+| 26 | Post-release maintenance & continuous performance improvement | **PASS** |
+
+---
+
+## Phase 26 — Post-Release Maintenance & Continuous Performance Improvement
+
+### Status
+
+# **PASS**
+
+Maintenance program established for stable **v1.0.0** (`1.0.0+26`). No gameplay features added. Phase 19/25 certification remains **NOT READY**; Phase 22 remains **FAIL**.
+
+### Deliverables
+
+| Item | Path |
+|------|------|
+| Process | [PHASE26_MAINTENANCE.md](flutter_app/docs/PHASE26_MAINTENANCE.md) |
+| Triage | [BUG_TRIAGE.md](flutter_app/docs/BUG_TRIAGE.md) |
+| Changelog | [CHANGELOG.md](flutter_app/docs/CHANGELOG.md) |
+| Experimental lane | [EXPERIMENTAL.md](flutter_app/docs/EXPERIMENTAL.md) |
+| Rollback | [ROLLBACK.md](flutter_app/docs/ROLLBACK.md) + `scripts/archive_release.ps1` |
+| Validation | [MAINTENANCE_VALIDATION.md](flutter_app/docs/MAINTENANCE_VALIDATION.md) + `scripts/maintenance_gate.ps1` |
+| Catalog test | `test/release/phase26_maintenance_test.dart` |
+
+### Validation
+
+| Check | Result |
+|-------|--------|
+| Analyzer / automated tests | **PASS** — `maintenance_gate.ps1 -SkipBuilds` (format, analyze, **149** tests) |
+| Android + Windows release builds | Required for publish (full gate without `-SkipBuilds`); not re-packaged this phase |
+| Feature freeze preserved | Catalogs unchanged; channel `release`; build `1.0.0+26` |
+| Perf non-regression | Host harnesses in suite **PASS**; device FPS still **NOT RUN** |
+| Rollback archive | `releases/archive/1.0.0+25/` populated from Phase 25 dist |
+| Critical defects introduced | **None** (process-only phase) |
+| Dependency bumps | **Deferred** — newer pub versions noted; update only after compatibility testing |
+
+Web `src/` was **not** modified.
 
 ---
 
