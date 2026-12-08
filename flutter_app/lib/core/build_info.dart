@@ -3,7 +3,7 @@ library;
 
 const String kAppName = 'SPLATIK';
 const String kAppVersionName = '1.0.0';
-const int kAppBuildNumber = 23;
+const int kAppBuildNumber = 25;
 const String kAppChannel = 'release';
 
 /// Short banner for HUD / diagnostics (no personal data).

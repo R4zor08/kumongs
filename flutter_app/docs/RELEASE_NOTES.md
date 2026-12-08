@@ -1,5 +1,26 @@
 # SPLATIK — Release Notes
 
+## 1.0.0 (build 25) — Official release certification attempt (Phase 25)
+
+**Feature freeze:** yes — [FEATURE_FREEZE.md](FEATURE_FREEZE.md)  
+**Official package record:** [OFFICIAL_RELEASE_v1.0.0.md](OFFICIAL_RELEASE_v1.0.0.md)  
+**Certification status: NOT READY** (see [CERTIFICATION.md](CERTIFICATION.md)).
+
+Phase 25 packages the feature-frozen Flutter/Flame Android + Windows candidate and consolidates deliverables. It does **not** clear Phase 19/22 blockers. Do not ship as certified READY.
+
+### Candidate artifacts
+
+- `SPLATIK-android-1.0.0.apk` / `.aab`  
+- `SPLATIK-windows-x64-setup-1.0.0.exe`  
+- `SPLATIK-windows-x64-1.0.0.zip`  
+- Source backup under `backups/`
+
+### Known limitations
+
+See [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md).
+
+---
+
 ## 1.0.0 (build 21) — Professional packaging
 
 **Feature freeze:** yes — [FEATURE_FREEZE.md](FEATURE_FREEZE.md)  

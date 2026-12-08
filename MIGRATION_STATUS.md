@@ -35,6 +35,44 @@
 | 22 | Physical device release acceptance testing | **FAIL** |
 | 23 | Production fault tolerance & crash recovery | **PASS** |
 | 24 | Automated testing & continuous integration | **PASS** |
+| 25 | Official production release v1.0.0 | **NOT READY** |
+
+---
+
+## Phase 25 — Official Production Release v1.0.0
+
+### Release status
+
+# **NOT READY**
+
+Evidence-only. Mandatory Phase 19 blockers (B1–B6) remain open; Phase 22 physical device acceptance remains **FAIL**. Candidate packages and docs are produced; SPLATIK is **not** declared production-ready.
+
+### Deliverables
+
+| Item | Path / note |
+|------|-------------|
+| Flutter source | `flutter_app/` |
+| Signed APK | `flutter_app/dist/SPLATIK-android-1.0.0.apk` |
+| AAB | `flutter_app/dist/SPLATIK-android-1.0.0.aab` |
+| Windows Setup | `flutter_app/dist/SPLATIK-windows-x64-setup-1.0.0.exe` |
+| Windows ZIP | `flutter_app/dist/SPLATIK-windows-x64-1.0.0.zip` |
+| Assets | `flutter_app/assets/` |
+| Install / gameplay / LAN / requirements | `docs/INSTALL.md`, `GAMEPLAY.md`, `LAN.md`, `SYSTEM_REQUIREMENTS.md` |
+| Perf / device / limitations / notes | `PERFORMANCE_BENCHMARK.md`, `PHASE17_DEVICE_COMPAT.md`, `KNOWN_LIMITATIONS.md`, `RELEASE_NOTES.md` |
+| Official package record | [OFFICIAL_RELEASE_v1.0.0.md](flutter_app/docs/OFFICIAL_RELEASE_v1.0.0.md) |
+| Source backup | `backups/SPLATIK-1.0.0-source-*.zip` |
+| Build | `1.0.0+25` |
+
+### Final validation snapshot
+
+| Check | Result |
+|-------|--------|
+| Phases 1–24 roll-up | See table; 19 **NOT READY**, 22 **FAIL** |
+| Automated analyze/tests | **PASS** (Phase 25 run) |
+| Critical unresolved defects | **Yes** (audio parity; device acceptance) |
+| Official READY? | **No** |
+
+Web `src/` was **not** modified. No new features added in Phase 25.
 
 ---
 

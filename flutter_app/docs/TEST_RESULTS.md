@@ -1,18 +1,17 @@
-# Test results — Phase 24 CI
+# Test results — Phase 25 official release attempt
 
 **Date:** 2026-12-08  
-**Candidate:** `1.0.0+23`  
-**Phase 24 overall:** **PASS**  
-**Release ready:** **NO** (Phase 19/22 still open)
+**Candidate:** `1.0.0+25`  
+**Phase 25 overall:** **NOT READY**  
+**Release declaration:** **NOT READY**
 
 | Check | Result |
 |-------|--------|
 | Secret scan | **PASS** |
-| Controlled failure (`ci_gate -WithControlledFailure`) | **FAIL as expected** — release blocked |
-| Restored gate (`ci_gate -SkipBuilds`) | **PASS** (145 tests) |
-| `flutter test integration_test` | **PASS** |
-| Android CI local APK | **PASS** `dist/SPLATIK-android-ci-local.apk` |
-| Windows CI local ZIP | **PASS** `dist/SPLATIK-windows-ci-local.zip` |
-| Credentials in git / gate logs | **PASS** (not tracked; scan clean) |
+| `flutter analyze` | **PASS** |
+| `flutter test` | **PASS** (145/145) |
+| Candidate packaging | APK / AAB / Setup / ZIP (see OFFICIAL_RELEASE) |
+| Phase 19 blockers B1–B6 | **OPEN** |
+| Phase 22 device acceptance | **FAIL** |
 
-Workflow: [PHASE24_CI.md](PHASE24_CI.md) · `.github/workflows/ci.yml`
+Record: [OFFICIAL_RELEASE_v1.0.0.md](OFFICIAL_RELEASE_v1.0.0.md) · [CERTIFICATION.md](CERTIFICATION.md)
