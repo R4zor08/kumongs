@@ -37,6 +37,32 @@
 | 24 | Automated testing & continuous integration | **PASS** |
 | 25 | Official production release v1.0.0 | **NOT READY** |
 | 26 | Post-release maintenance & continuous performance improvement | **PASS** |
+| — | E2E audit Phases 1–26 (final validation) | **NOT READY** |
+
+---
+
+## E2E Audit — Phases 1–26 Final Validation
+
+### Release status
+
+# **NOT READY**
+
+Full requirement audit against source + automated gates + release rebuilds. Physical Android/LAN/FPS evidence still missing (`adb` empty). Open blockers **B1–B7** unchanged. Details: [FINAL_VALIDATION.md](flutter_app/docs/FINAL_VALIDATION.md).
+
+### Validation snapshot
+
+| Check | Result |
+|-------|--------|
+| `flutter analyze` | **PASS** |
+| Automated tests | **PASS** (149/149) |
+| Windows integration smoke | **PASS** |
+| Signed APK / AAB / Windows ZIP / Setup | **PASS** (`1.0.0+26`) |
+| Host perf vs benchmarks | **PASS** (no host regression) |
+| Device FPS / LAN / clean install matrix | **NOT RUN** / Phase 22 **FAIL** |
+| Audio parity | **FAIL** / **BLOCKED** (stubs) |
+| Critical code fixes this audit | None required (no new repro criticals) |
+
+Web `src/` was **not** modified. No new features added.
 
 ---
 

@@ -1,17 +1,17 @@
 # SPLATIK Production Release Certification
 
-**Candidate build:** `1.0.0+25`  
+**Candidate build:** `1.0.0+26`  
 **Channel:** `release`  
-**Certification date:** 2026-12-08 (Phase 25)  
+**Certification date:** 2026-12-08 (Phase 25; refreshed by Phases 1–26 E2E audit)  
 **Flutter:** 3.47.8 / Dart 3.13.7 / Flame 1.38.2  
 
 ## Final release status
 
 # **NOT READY**
 
-Declared from actual validation evidence only (Phases 1–24 + Phase 25 packaging). SPLATIK is **not** certified as an official production-ready v1.0.0 ship.
+Declared from actual validation evidence only (Phases 1–26 + E2E audit). SPLATIK is **not** certified as an official production-ready v1.0.0 ship.
 
-Authoritative Phase 25 package record: [OFFICIAL_RELEASE_v1.0.0.md](OFFICIAL_RELEASE_v1.0.0.md).
+Authoritative records: [OFFICIAL_RELEASE_v1.0.0.md](OFFICIAL_RELEASE_v1.0.0.md) · [FINAL_VALIDATION.md](FINAL_VALIDATION.md).
 
 ---
 

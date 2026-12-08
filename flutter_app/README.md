@@ -7,7 +7,7 @@ Source of truth for gameplay data remains the web project under `../src/` (uncha
 **Maintenance:** [docs/PHASE26_MAINTENANCE.md](docs/PHASE26_MAINTENANCE.md) · [docs/CHANGELOG.md](docs/CHANGELOG.md)  
 **CI:** [docs/PHASE24_CI.md](docs/PHASE24_CI.md) · `.github/workflows/ci.yml`  
 **Official package:** [docs/OFFICIAL_RELEASE_v1.0.0.md](docs/OFFICIAL_RELEASE_v1.0.0.md).  
-**Production certification:** **NOT READY** — [docs/CERTIFICATION.md](docs/CERTIFICATION.md).
+**Production certification:** **NOT READY** — [docs/CERTIFICATION.md](docs/CERTIFICATION.md) · [docs/FINAL_VALIDATION.md](docs/FINAL_VALIDATION.md).
 
 ## Requirements
 

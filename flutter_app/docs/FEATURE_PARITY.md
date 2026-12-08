@@ -24,7 +24,7 @@ Legend: ✅ done · ⚠️ partial / blocked · ❌ missing · 🧪 automated on
 | Phase 21 professional APK/AAB/Windows Setup | ✅ — see PHASE21_PACKAGING.md |
 | Phase 25 official v1.0.0 packaging | ✅ candidate — see OFFICIAL_RELEASE_v1.0.0.md |
 | Phase 26 post-release maintenance | ✅ — see PHASE26_MAINTENANCE.md |
-| Phase 19 / 25 production certification | ❌ **NOT READY** — see CERTIFICATION.md |
+| Phase 19 / 25 / E2E audit production certification | ❌ **NOT READY** — see CERTIFICATION.md / FINAL_VALIDATION.md |
 | Android release signing (key.properties) | ✅ (local upload key; replace for Play) |
 | Windows release package script | ✅ |
 | Device 60 FPS / long soak / physical LAN matrix | 🧪 |

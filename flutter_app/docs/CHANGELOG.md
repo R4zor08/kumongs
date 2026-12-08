@@ -6,9 +6,7 @@ Versioning: stable **1.0.x** + integer build (`pubspec` `versionName+buildNumber
 
 ## [Unreleased]
 
-### Maintenance
-
-- Phase 26 post-release maintenance program (triage, gates, rollback, experimental lane).
+—
 
 ---
 
@@ -20,6 +18,10 @@ Versioning: stable **1.0.x** + integer build (`pubspec` `versionName+buildNumber
 - `scripts/maintenance_gate.ps1` — required validation before stable publish.
 - `scripts/archive_release.ps1` — rollback-ready package snapshots under `releases/archive/`.
 - Catalog test `test/release/phase26_maintenance_test.dart`.
+
+### Validation
+
+- Phases 1–26 E2E audit: analyze/tests/integration/packaging **PASS**; declaration **NOT READY** ([FINAL_VALIDATION.md](FINAL_VALIDATION.md)).
 
 ### Notes
 

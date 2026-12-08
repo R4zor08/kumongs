@@ -1,12 +1,13 @@
 # SPLATIK — Release Notes
 
-## 1.0.0 (build 26) — Post-release maintenance baseline (Phase 26)
+## 1.0.0 (build 26) — Post-release maintenance + E2E audit
 
 **Feature freeze:** yes — [FEATURE_FREEZE.md](FEATURE_FREEZE.md)  
 **Maintenance:** [PHASE26_MAINTENANCE.md](PHASE26_MAINTENANCE.md) · [CHANGELOG.md](CHANGELOG.md)  
+**E2E validation:** [FINAL_VALIDATION.md](FINAL_VALIDATION.md)  
 **Certification status: NOT READY** (unchanged — [CERTIFICATION.md](CERTIFICATION.md)).
 
-Establishes triage, validation gates, experimental isolation, and rollback archives for the stable v1.0.0 line. **No gameplay or visual changes.**
+Establishes triage, validation gates, experimental isolation, and rollback archives for the stable v1.0.0 line. End-to-end audit re-ran analyze/tests/integration and rebuilt signed APK / AAB / Windows ZIP / Setup. **No gameplay or visual changes.**
 
 ### Operator tools
 
