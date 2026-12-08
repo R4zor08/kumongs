@@ -1,0 +1,24 @@
+{
+  "title": "NPM package.json (local, offline)",
+  "description": "Local stand-in so the editor does not need schemastore.org.",
+  "type": "object",
+  "properties": {
+    "$schema": { "type": "string" },
+    "name": { "type": "string" },
+    "private": { "type": "boolean" },
+    "type": { "type": "string", "enum": ["module", "commonjs"] },
+    "scripts": {
+      "type": "object",
+      "additionalProperties": { "type": "string" }
+    },
+    "dependencies": {
+      "type": "object",
+      "additionalProperties": { "type": "string" }
+    },
+    "devDependencies": {
+      "type": "object",
+      "additionalProperties": { "type": "string" }
+    }
+  },
+  "additionalProperties": true
+}

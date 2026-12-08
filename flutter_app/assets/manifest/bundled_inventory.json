@@ -1,0 +1,207 @@
+[
+    {
+        "Path":  "images/characters/mango_art.jpg",
+        "Bytes":  219404,
+        "Status":  "bundled"
+    },
+    {
+        "Path":  "images/characters/miso_art.jpg",
+        "Bytes":  210926,
+        "Status":  "bundled"
+    },
+    {
+        "Path":  "images/characters/tiki_art.jpg",
+        "Bytes":  209273,
+        "Status":  "bundled"
+    },
+    {
+        "Path":  "images/characters/ube_art.jpg",
+        "Bytes":  193628,
+        "Status":  "bundled"
+    },
+    {
+        "Path":  "images/maps/bamboo-forest_arena.jpg",
+        "Bytes":  214744,
+        "Status":  "bundled"
+    },
+    {
+        "Path":  "images/maps/bamboo-forest_art.jpg",
+        "Bytes":  409794,
+        "Status":  "bundled"
+    },
+    {
+        "Path":  "images/maps/barangay-plaza_arena.jpg",
+        "Bytes":  451041,
+        "Status":  "bundled"
+    },
+    {
+        "Path":  "images/maps/barangay-plaza_art.jpg",
+        "Bytes":  450655,
+        "Status":  "bundled"
+    },
+    {
+        "Path":  "images/maps/coconut-beach_arena.jpg",
+        "Bytes":  149355,
+        "Status":  "bundled"
+    },
+    {
+        "Path":  "images/maps/coconut-beach_art.jpg",
+        "Bytes":  294692,
+        "Status":  "bundled"
+    },
+    {
+        "Path":  "images/maps/crystal-cavern_arena.jpg",
+        "Bytes":  153183,
+        "Status":  "bundled"
+    },
+    {
+        "Path":  "images/maps/crystal-cavern_art.jpg",
+        "Bytes":  278163,
+        "Status":  "bundled"
+    },
+    {
+        "Path":  "images/maps/midnight-fiesta_arena.jpg",
+        "Bytes":  232970,
+        "Status":  "bundled"
+    },
+    {
+        "Path":  "images/maps/midnight-fiesta_art.jpg",
+        "Bytes":  347395,
+        "Status":  "bundled"
+    },
+    {
+        "Path":  "images/maps/pirate-harbor_arena.jpg",
+        "Bytes":  172897,
+        "Status":  "bundled"
+    },
+    {
+        "Path":  "images/maps/pirate-harbor_art.jpg",
+        "Bytes":  406024,
+        "Status":  "bundled"
+    },
+    {
+        "Path":  "images/maps/rice-terrace_arena.jpg",
+        "Bytes":  207729,
+        "Status":  "bundled"
+    },
+    {
+        "Path":  "images/maps/rice-terrace_art.jpg",
+        "Bytes":  395333,
+        "Status":  "bundled"
+    },
+    {
+        "Path":  "images/maps/seaside-market_arena.jpg",
+        "Bytes":  252075,
+        "Status":  "bundled"
+    },
+    {
+        "Path":  "images/maps/seaside-market_art.jpg",
+        "Bytes":  370533,
+        "Status":  "bundled"
+    },
+    {
+        "Path":  "images/maps/volcanic-island_arena.jpg",
+        "Bytes":  182225,
+        "Status":  "bundled"
+    },
+    {
+        "Path":  "images/maps/volcanic-island_art.jpg",
+        "Bytes":  244501,
+        "Status":  "bundled"
+    },
+    {
+        "Path":  "images/maps/water-park_arena.jpg",
+        "Bytes":  233213,
+        "Status":  "bundled"
+    },
+    {
+        "Path":  "images/maps/water-park_art.jpg",
+        "Bytes":  407988,
+        "Status":  "bundled"
+    },
+    {
+        "Path":  "images/sheets/mango_back.jpg",
+        "Bytes":  110828,
+        "Status":  "bundled"
+    },
+    {
+        "Path":  "images/sheets/mango_extra.png",
+        "Bytes":  3409222,
+        "Status":  "bundled"
+    },
+    {
+        "Path":  "images/sheets/mango_front.png",
+        "Bytes":  2736531,
+        "Status":  "bundled"
+    },
+    {
+        "Path":  "images/sheets/miso_back.jpg",
+        "Bytes":  125413,
+        "Status":  "bundled"
+    },
+    {
+        "Path":  "images/sheets/miso_extra.png",
+        "Bytes":  3302415,
+        "Status":  "bundled"
+    },
+    {
+        "Path":  "images/sheets/miso_front.png",
+        "Bytes":  2825719,
+        "Status":  "bundled"
+    },
+    {
+        "Path":  "images/sheets/tiki_back.jpg",
+        "Bytes":  137205,
+        "Status":  "bundled"
+    },
+    {
+        "Path":  "images/sheets/tiki_extra.png",
+        "Bytes":  3641450,
+        "Status":  "bundled"
+    },
+    {
+        "Path":  "images/sheets/tiki_front.png",
+        "Bytes":  2592423,
+        "Status":  "bundled"
+    },
+    {
+        "Path":  "images/sheets/ube_back.jpg",
+        "Bytes":  140762,
+        "Status":  "bundled"
+    },
+    {
+        "Path":  "images/sheets/ube_extra.png",
+        "Bytes":  2173047,
+        "Status":  "bundled"
+    },
+    {
+        "Path":  "images/sheets/ube_front.png",
+        "Bytes":  3229195,
+        "Status":  "bundled"
+    },
+    {
+        "Path":  "images/ui/menu_bg.jpg",
+        "Bytes":  266139,
+        "Status":  "bundled"
+    },
+    {
+        "Path":  "fonts/LilitaOne-Regular.ttf",
+        "Bytes":  28092,
+        "Status":  "bundled"
+    },
+    {
+        "Path":  "fonts/Nunito-Black.ttf",
+        "Bytes":  125376,
+        "Status":  "bundled"
+    },
+    {
+        "Path":  "fonts/Nunito-Bold.ttf",
+        "Bytes":  125464,
+        "Status":  "bundled"
+    },
+    {
+        "Path":  "fonts/Nunito-ExtraBold.ttf",
+        "Bytes":  125416,
+        "Status":  "bundled"
+    }
+]

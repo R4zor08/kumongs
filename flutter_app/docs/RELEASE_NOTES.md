@@ -1,0 +1,69 @@
+# SPLATIK — Release Notes
+
+## 1.0.0 (build 20) — Feature freeze
+
+**Feature freeze:** yes — [FEATURE_FREEZE.md](FEATURE_FREEZE.md)  
+**Certification status: NOT READY** (see [CERTIFICATION.md](CERTIFICATION.md)).
+
+Phase 20 freezes the v1.0.0 feature set after cleanup (orphan barrels removed, audio stub log spam silenced, signing docs hardened). Packaging builds are for the frozen codebase; store certification blockers from Phase 19 remain open.
+
+### Included
+
+- Full solo/Cup gameplay: 4 characters, 10 maps, 4 modes, 3 bot difficulties  
+- Twin-stick touch + keyboard/mouse; landscape Android immersive; Windows window + F11 fullscreen  
+- Offline LAN host/join (code / QR / IP)  
+- Graphics Auto/High/Balanced/Battery; accessibility; privacy-safe diagnostics  
+- Installable APK / AAB / Windows x64 ZIP via `scripts/package_release.ps1`
+
+### Cleanup (no gameplay change)
+
+- Removed unused `screens.dart` / `render.dart` barrels  
+- Removed legacy `package_beta.ps1`  
+- Audio stub methods no longer spam debug logs  
+- Signing credential handling documented in [SECURITY.md](SECURITY.md)
+
+### Known limitations
+
+- **Audio:** Match SFX/music remain stubs  
+- **Device / human validation:** Phase 19 blockers still open  
+
+---
+
+## 1.0.0-rc.19 (build 19) — Release Candidate
+
+**Certification status: NOT READY** (see [CERTIFICATION.md](CERTIFICATION.md)).
+
+This RC packaged the Flutter/Flame Android + Windows port for evaluation. It was **not** a production-certified store release.
+
+### Included
+
+- Full solo/Cup gameplay: 4 characters, 10 maps, 4 modes, 3 bot difficulties  
+- Twin-stick touch + keyboard/mouse; landscape Android immersive; Windows window + F11 fullscreen  
+- Offline LAN host/join (code / QR / IP) with reliability fixes from Phase 14  
+- Graphics Auto/High/Balanced/Battery; accessibility settings; privacy-safe diagnostics export  
+- Installable APK / AAB / Windows x64 ZIP (see `dist/` after packaging)
+
+### Known limitations
+
+- **Audio:** Match SFX/music are stubs (web WebAudio synth not ported; `flame_audio` toolchain block). Mute/volume still apply.  
+- **Device validation:** Physical FPS soaks, interrupt matrix, and 4P LAN on hardware not completed in certification evidence.  
+- **Beta:** No closed human beta with participant feedback on file.  
+- **Assets:** Confirm redistribution rights before public store listing ([ASSETS_LICENSE.md](ASSETS_LICENSE.md)).
+
+### Debug / development surfaces
+
+- `/design` (design gallery) and `/system` (system status) are **omitted from release builds** (`kReleaseMode`).
+
+### Upgrade from 1.0.0-beta.18
+
+- Build number 19; channel `rc`  
+- Same settings persistence keys; no intentional save wipe  
+
+---
+
+## Prior milestones
+
+| Version | Note |
+|---------|------|
+| 1.0.0-beta.18 | Phase 18 beta packaging + diagnostics |
+| 1.0.0+10 | Early migration packaging baseline |

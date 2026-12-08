@@ -1,0 +1,56 @@
+name: splatik
+description: "SPLATIK — Flutter/Flame native port of the original React/TypeScript game."
+publish_to: 'none'
+version: 1.0.0+20
+
+environment:
+  sdk: ^3.13.7
+
+dependencies:
+  flame: ^1.38.2
+  # flame_audio: blocked on VS 2019 (audioplayers_windows needs C++20). Synth SFX remain stubbed.
+  flutter:
+    sdk: flutter
+  go_router: ^18.2.0
+  logger: ^2.8.0
+  qr_flutter: ^4.1.0
+  shared_preferences: ^2.5.6
+  window_manager: 0.5.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  flutter_launcher_icons: ^0.14.4
+
+flutter_launcher_icons:
+  android: true
+  ios: false
+  image_path: assets/branding/app_icon.png
+  windows:
+    generate: true
+    image_path: assets/branding/app_icon.png
+    icon_size: 256
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/ui/
+    - assets/images/characters/
+    - assets/images/maps/
+    - assets/images/sheets/
+    - assets/manifest/
+    - assets/fonts/
+    - assets/branding/
+  fonts:
+    - family: LilitaOne
+      fonts:
+        - asset: assets/fonts/LilitaOne-Regular.ttf
+    - family: Nunito
+      fonts:
+        - asset: assets/fonts/Nunito-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/Nunito-ExtraBold.ttf
+          weight: 800
+        - asset: assets/fonts/Nunito-Black.ttf
+          weight: 900

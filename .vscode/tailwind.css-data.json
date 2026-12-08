@@ -1,0 +1,29 @@
+{
+  "version": 1.1,
+  "atDirectives": [
+    {
+      "name": "@theme",
+      "description": "Tailwind CSS v4 theme tokens."
+    },
+    {
+      "name": "@custom-variant",
+      "description": "Tailwind CSS v4 custom variant."
+    },
+    {
+      "name": "@plugin",
+      "description": "Tailwind CSS v4 plugin."
+    },
+    {
+      "name": "@source",
+      "description": "Tailwind CSS v4 source detection."
+    },
+    {
+      "name": "@utility",
+      "description": "Tailwind CSS v4 custom utility."
+    },
+    {
+      "name": "@variant",
+      "description": "Tailwind CSS v4 variant apply."
+    }
+  ]
+}

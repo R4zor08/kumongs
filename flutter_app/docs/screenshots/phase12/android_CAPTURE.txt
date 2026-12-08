@@ -1,0 +1,1 @@
+﻿Android landscape capture requires emulator/device. Protocol: flutter run --release -d <android> then adb exec-out screencap -p > android_main_menu.png

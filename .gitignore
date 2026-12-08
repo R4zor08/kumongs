@@ -1,0 +1,44 @@
+# Dependencies / build
+node_modules/
+dist/
+**/build/
+**/.dart_tool/
+**/.flutter-plugins-dependencies
+**/.pub-cache/
+**/.pub/
+coverage/
+*.local
+.DS_Store
+.idea/
+*.iml
+
+# Flutter / Dart
+**/doc/api/
+*.class
+*.log
+*.pyc
+*.swp
+app.*.symbols
+app.*.map.json
+
+# Android signing secrets (never commit)
+flutter_app/android/key.properties
+flutter_app/android/keystore/*.jks
+flutter_app/android/keystore/*.keystore
+flutter_app/android/app/debug/
+flutter_app/android/app/profile/
+flutter_app/android/app/release/
+flutter_app/android/local.properties
+
+# Local distribution + backups of binaries
+flutter_app/dist/
+backups/*.zip
+!backups/.gitkeep
+
+# OS / editor
+.history/
+.atom/
+.build/
+.svn/
+.swiftpm/
+.widget_preview/

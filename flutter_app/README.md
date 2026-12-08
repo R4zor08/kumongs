@@ -1,0 +1,50 @@
+# SPLATIK (Flutter / Flame)
+
+Native **Android + Windows** port of the original React/TypeScript SPLATIK game.  
+Source of truth for gameplay data remains the web project under `../src/` (unchanged).
+
+**Version:** `1.0.0+20` (feature frozen — [docs/FEATURE_FREEZE.md](docs/FEATURE_FREEZE.md)).  
+**Production certification:** **NOT READY** — [docs/CERTIFICATION.md](docs/CERTIFICATION.md).
+
+## Requirements
+
+- Flutter **3.47+** / Dart **3.13+**
+- Android Studio / SDK (for APK/AAB)
+- Visual Studio with C++ desktop workload (for Windows)
+- Windows 10+ and Android devices for on-device acceptance
+
+## Run (debug)
+
+```bash
+cd flutter_app
+flutter pub get
+flutter run -d windows
+flutter run -d <android-device-id>
+```
+
+## Test & analyze
+
+```bash
+flutter analyze lib test
+flutter test
+```
+
+## Release packaging
+
+See **[docs/INSTALL.md](docs/INSTALL.md)** for signed APK, Windows ZIP, signing, and LAN setup.  
+Signing secrets: **[docs/SECURITY.md](docs/SECURITY.md)**.  
+LAN: **[docs/LAN.md](docs/LAN.md)**.  
+Parity: **[docs/FEATURE_PARITY.md](docs/FEATURE_PARITY.md)**.
+
+```powershell
+.\scripts\package_release.ps1   # v1.0.0 APK + AAB + Windows ZIP
+.\scripts\backup_source.ps1     # source backup zip under ../backups/
+```
+
+Outputs land in `dist/` (gitignored).  
+Docs: [FEATURE_FREEZE.md](docs/FEATURE_FREEZE.md) · [CERTIFICATION.md](docs/CERTIFICATION.md) · [RELEASE_NOTES.md](docs/RELEASE_NOTES.md).
+
+## Known limitations
+
+- Synthesized SFX/music from the web port are **stubbed** (`flame_audio` blocked on VS 2019 / C++20). Mute and volume settings still gate calls.
+- Device FPS soaks and physical LAN matrix require real hardware (see migration status).

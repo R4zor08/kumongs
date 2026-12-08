@@ -1,0 +1,33 @@
+# Feature Parity Checklist — Web SPLATIK vs Flutter
+
+Legend: ✅ done · ⚠️ partial / blocked · ❌ missing · 🧪 automated only (device pending)
+
+| Feature | Status |
+|---------|--------|
+| Shared Android+Windows app | ✅ |
+| 11 original screens + navigation | ✅ (dev `/system` `/design` debug-only) |
+| 4 characters + HD sheets | ✅ |
+| 10 maps + arena floors | ✅ |
+| Tag Rush / Last Splash / Duo Dash / One Pop | ✅ |
+| Chill / Standard / Challenge bots | ✅ |
+| Bot pathfinding (budgeted A*) | ✅ |
+| SPLATIK Cup + results / rematch | ✅ |
+| Twin-stick + keyboard/mouse | ✅ |
+| Terrain / collision / paint | ✅ |
+| Settings (graphics, audio prefs, controls, a11y) | ✅ |
+| Graphics Auto/High/Balanced/Battery | ✅ |
+| LAN host/join/code/QR/IP offline | ✅ 🧪 |
+| Phase 14 LAN reliability (FX merge, drop→bot, net sim) | ✅ see LAN.md / PHASE14_LAN.md |
+| Match SFX / music (web WebAudio synth) | ⚠️ stubs — `flame_audio` blocked |
+| App name / icon / splash / version `1.0.0+20` | ✅ |
+| Phase 20 feature freeze | ✅ — see FEATURE_FREEZE.md |
+| Phase 19 production certification | ❌ **NOT READY** — see CERTIFICATION.md |
+| Android release signing (key.properties) | ✅ (local upload key; replace for Play) |
+| Windows release package script | ✅ |
+| Device 60 FPS / long soak / physical LAN matrix | 🧪 |
+| Store-ready art rights confirmation | ⚠️ see ASSETS_LICENSE.md |
+| Phase 12 visual parity (HUD / sprites / gradients) | ✅ see VISUAL_PARITY.md |
+| Intentional platform control adaptations | ✅ documented |
+| Pixel screenshot matrix (web/Win/Android) | 🧪 capture protocol in VISUAL_PARITY.md |
+| Phase 13 frame pacing / HUD isolation / input edges | ✅ see PERFORMANCE.md |
+| Device 60 FPS DevTools matrix | 🧪 template in PERFORMANCE.md |
