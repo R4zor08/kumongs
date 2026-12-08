@@ -61,13 +61,39 @@ Output folder:
 
 Contains `splatik.exe`, Flutter/engine DLLs, plugin DLLs, and `data/` (assets + AOT).
 
-### ZIP package
+### ZIP package (portable)
 
 ```powershell
 .\scripts\package_release.ps1
 ```
 
-Creates `dist/SPLATIK-windows-x64.zip` with the full Release folder contents.
+Creates `dist/SPLATIK-windows-x64.zip` with the full Release folder contents (exe, DLLs, `data/` assets).
+
+### Professional installer (recommended)
+
+Requires [Inno Setup 6](https://jrsoftware.org/isinfo.php) (`ISCC.exe`).
+
+```powershell
+.\scripts\package_professional.ps1
+```
+
+Produces `dist/SPLATIK-windows-x64-setup-1.0.0.exe` with:
+- Default install dir `%ProgramFiles%\SPLATIK`
+- Start Menu shortcuts (app + uninstall)
+- Optional desktop shortcut
+- Add/Remove Programs uninstall entry
+
+Silent install / uninstall examples:
+
+```powershell
+.\dist\SPLATIK-windows-x64-setup-1.0.0.exe /VERYSILENT /NORESTART
+# Uninstall (path may vary):
+& "${env:ProgramFiles}\SPLATIK\unins000.exe" /VERYSILENT
+```
+
+**Runtime prerequisite:** Visual C++ 2015–2022 x64 redistributable.
+
+The original web desktop UI source under repo `src/` is preserved separately and is not embedded in the native installer.
 
 ### Firewall (LAN)
 
@@ -96,14 +122,20 @@ Settings persist via `SharedPreferences`.
 
 ---
 
-## Release builds (v1.0.0 feature freeze)
+## Release builds (v1.0.0 / build 21)
 
 ```powershell
 cd flutter_app
-.\scripts\package_release.ps1
+.\scripts\package_professional.ps1   # APK + AAB + ZIP + Windows setup.exe
+.\scripts\validate_release_packages.ps1
 ```
 
-Produces `dist/SPLATIK-android-1.0.0.apk`, `.aab`, and `dist/SPLATIK-windows-x64-1.0.0.zip`.  
+Produces:
+- `dist/SPLATIK-android-1.0.0.apk` / `.aab`
+- `dist/SPLATIK-windows-x64-1.0.0.zip`
+- `dist/SPLATIK-windows-x64-setup-1.0.0.exe`
+
+Details: [PHASE21_PACKAGING.md](PHASE21_PACKAGING.md).  
 **Feature freeze:** [FEATURE_FREEZE.md](FEATURE_FREEZE.md).  
 **Certification status:** **NOT READY** — see [CERTIFICATION.md](CERTIFICATION.md).
 

@@ -31,6 +31,56 @@
 | 18 | Real-world beta testing & defect resolution | **PASS WITH CAVEATS** |
 | 19 | Final production release certification | **NOT READY** |
 | 20 | Final codebase cleanup & feature freeze | **PASS** |
+| 21 | Professional Android & Windows release packaging | **PASS WITH CAVEATS** |
+
+---
+
+## Phase 21 — Professional Android & Windows Release Packaging
+
+### Status
+
+# **PASS WITH CAVEATS**
+
+Professional sideload packages are produced and Windows install/uninstall smoke passed on the host. Physical Android clean-device install and LAN acceptance remain **NOT RUN** (no device attached). Phase 19 production certification remains **NOT READY**.
+
+### Deliverables
+
+| Artifact | Path |
+|----------|------|
+| Signed Android APK | `flutter_app/dist/SPLATIK-android-1.0.0.apk` (~82.6 MB) |
+| Android App Bundle | `flutter_app/dist/SPLATIK-android-1.0.0.aab` (~81 MB) |
+| Windows portable ZIP | `flutter_app/dist/SPLATIK-windows-x64-1.0.0.zip` (~41.8 MB) |
+| Windows Setup (Inno) | `flutter_app/dist/SPLATIK-windows-x64-setup-1.0.0.exe` (~40.1 MB) |
+| Inno script | `flutter_app/installer/windows/splatik.iss` |
+| Packaging script | `flutter_app/scripts/package_professional.ps1` |
+| Package validator | `flutter_app/scripts/validate_release_packages.ps1` |
+| Packaging report | [PHASE21_PACKAGING.md](flutter_app/docs/PHASE21_PACKAGING.md) |
+
+### Android configuration verified
+
+- Name `SPLATIK`, id `com.splatik.splatik`, version `1.0.0+21`
+- Icon + splash, `sensorLandscape`, immersive sticky
+- Assets bundled locally; APK signed (local upload keystore)
+
+### Windows installer verified
+
+- Install dir, Start Menu + optional Desktop shortcuts, Add/Remove uninstall
+- Payload includes exe, Flutter/plugin DLLs, `data/flutter_assets`
+- Host silent install → launch (PATH without Flutter) → uninstall: **PASS**
+
+### Validation
+
+| Check | Result |
+|-------|--------|
+| `flutter analyze` / `flutter test` | **PASS** (135/135) |
+| Package structural validation | **PASS** |
+| `apksigner verify` | **PASS** (CN=SPLATIK Local Release) |
+| Windows install/launch/uninstall smoke | **PASS** |
+| Android install on device without Flutter | **NOT RUN** |
+| LAN / full gameplay on clean devices | **NOT RUN** |
+| Web `src/` preserved | **PASS** (untouched) |
+
+Web `src/` was **not** modified.
 
 ---
 

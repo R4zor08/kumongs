@@ -3,7 +3,8 @@
 Native **Android + Windows** port of the original React/TypeScript SPLATIK game.  
 Source of truth for gameplay data remains the web project under `../src/` (unchanged).
 
-**Version:** `1.0.0+20` (feature frozen — [docs/FEATURE_FREEZE.md](docs/FEATURE_FREEZE.md)).  
+**Version:** `1.0.0+21` (feature frozen — [docs/FEATURE_FREEZE.md](docs/FEATURE_FREEZE.md)).  
+**Packaging:** [docs/PHASE21_PACKAGING.md](docs/PHASE21_PACKAGING.md) (APK / AAB / Windows Setup).  
 **Production certification:** **NOT READY** — [docs/CERTIFICATION.md](docs/CERTIFICATION.md).
 
 ## Requirements
@@ -37,8 +38,9 @@ LAN: **[docs/LAN.md](docs/LAN.md)**.
 Parity: **[docs/FEATURE_PARITY.md](docs/FEATURE_PARITY.md)**.
 
 ```powershell
-.\scripts\package_release.ps1   # v1.0.0 APK + AAB + Windows ZIP
-.\scripts\backup_source.ps1     # source backup zip under ../backups/
+.\scripts\package_professional.ps1  # APK + AAB + ZIP + Windows Setup.exe
+.\scripts\validate_release_packages.ps1
+.\scripts\backup_source.ps1         # source backup zip under ../backups/
 ```
 
 Outputs land in `dist/` (gitignored).  

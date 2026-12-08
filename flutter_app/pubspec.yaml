@@ -1,7 +1,7 @@
 name: splatik
 description: "SPLATIK — Flutter/Flame native port of the original React/TypeScript game."
 publish_to: 'none'
-version: 1.0.0+20
+version: 1.0.0+21
 
 environment:
   sdk: ^3.13.7

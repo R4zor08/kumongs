@@ -1,5 +1,20 @@
 # SPLATIK — Release Notes
 
+## 1.0.0 (build 21) — Professional packaging
+
+**Feature freeze:** yes — [FEATURE_FREEZE.md](FEATURE_FREEZE.md)  
+**Packaging:** [PHASE21_PACKAGING.md](PHASE21_PACKAGING.md)  
+**Certification status: NOT READY** (see [CERTIFICATION.md](CERTIFICATION.md)).
+
+Phase 21 adds a Windows Inno Setup installer (`SPLATIK-windows-x64-setup-1.0.0.exe`) with Start Menu / optional Desktop shortcuts and uninstall, plus refreshed signed Android APK/AAB. Build number **21**; feature set unchanged from freeze.
+
+### Installer artifacts
+
+- Android: `SPLATIK-android-1.0.0.apk` / `.aab`  
+- Windows: portable ZIP + `SPLATIK-windows-x64-setup-1.0.0.exe`
+
+---
+
 ## 1.0.0 (build 20) — Feature freeze
 
 **Feature freeze:** yes — [FEATURE_FREEZE.md](FEATURE_FREEZE.md)  
