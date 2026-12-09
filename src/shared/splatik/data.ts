@@ -5,7 +5,26 @@ export type MapId =
   | 'seaside-market' | 'barangay-plaza' | 'bamboo-forest' | 'volcanic-island' | 'midnight-fiesta'
   | 'pirate-harbor' | 'crystal-cavern' | 'rice-terrace' | 'coconut-beach' | 'water-park'
 export type ModeId = 'tag-rush' | 'last-splash' | 'duo-dash' | 'one-pop'
-export type Difficulty = 'chill' | 'standard' | 'challenge'
+export type Difficulty = 'easy' | 'normal' | 'hard' | 'insane'
+
+/** Accept current ids and legacy chill/standard/challenge from older clients. */
+export function parseDifficulty(value: unknown): Difficulty {
+  switch (value) {
+    case 'easy':
+    case 'chill':
+      return 'easy'
+    case 'normal':
+    case 'standard':
+      return 'normal'
+    case 'hard':
+    case 'challenge':
+      return 'hard'
+    case 'insane':
+      return 'insane'
+    default:
+      return 'normal'
+  }
+}
 export type Competition = 'single' | 'cup'
 
 export interface Character {
@@ -198,9 +217,10 @@ export const MODES: ModeInfo[] = [
 export const modeById = (id: string) => MODES.find((m) => m.id === id) ?? MODES[0]
 
 export const DIFFICULTIES: { id: Difficulty; name: string; blurb: string; color: string }[] = [
-  { id: 'chill', name: 'Chill', blurb: 'Slow aim, lots of misses', color: '#42E0B1' },
-  { id: 'standard', name: 'Standard', blurb: 'A fair fight', color: '#FFB800' },
-  { id: 'challenge', name: 'Challenge', blurb: 'Sharp bots that dodge', color: '#FF529C' },
+  { id: 'easy', name: 'Easy', blurb: 'Slow reactions, simpler bots', color: '#42E0B1' },
+  { id: 'normal', name: 'Normal', blurb: 'A fair and balanced fight', color: '#FFB800' },
+  { id: 'hard', name: 'Hard', blurb: 'Sharp aim and smarter moves', color: '#FF8A3D' },
+  { id: 'insane', name: 'Insane', blurb: 'Fast reactions, ruthless bots', color: '#FF529C' },
 ]
 
 export const TIPS = [

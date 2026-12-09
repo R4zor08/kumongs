@@ -24,7 +24,7 @@ void main() {
         charId: CharId.mango,
         mapId: MapId.seasideMarket,
         mode: ModeId.tagRush,
-        difficulty: Difficulty.chill,
+        difficulty: Difficulty.easy,
         nickname: 'G',
         lite: true,
       ),

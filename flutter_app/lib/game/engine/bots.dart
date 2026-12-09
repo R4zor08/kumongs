@@ -13,7 +13,11 @@ Intent botIntent(GameState g, Fighter f) {
   final ai = f.ai;
   final t = g.time;
   if (t >= ai.nextThink) {
-    ai.nextThink = t + sk.think * (0.7 + g.random.nextDouble() * 0.6);
+    final thinkJitter =
+        g.difficulty == Difficulty.insane
+            ? (0.55 + g.random.nextDouble() * 0.35)
+            : (0.7 + g.random.nextDouble() * 0.6);
+    ai.nextThink = t + sk.think * thinkJitter;
     final foes = g.fighters.where((o) => o.alive && enemies(f, o)).toList();
     foes.sort((a, b) => botScore(f, a, g).compareTo(botScore(f, b, g)));
     final tgt = foes.isEmpty ? null : foes.first;
@@ -74,7 +78,12 @@ Intent botIntent(GameState g, Fighter f) {
   if (target != null) {
     final d = hypot(target.x - f.x, target.y - f.y);
     final lead =
-        (d / SHOT_SPEED) * (g.difficulty == Difficulty.chill ? 0.2 : 0.8);
+        (d / SHOT_SPEED) *
+        (g.difficulty == Difficulty.easy
+            ? 0.2
+            : g.difficulty == Difficulty.insane
+            ? 1.0
+            : 0.8);
     aim =
         math.atan2(
           target.y + target.vy * lead - f.y,
@@ -127,7 +136,9 @@ Intent botIntent(GameState g, Fighter f) {
       final dist = hypot(dx, dy);
       if (dist < 150 &&
           (dx * s.vx + dy * s.vy) / (dist * SHOT_SPEED) > 0.9 &&
-          g.random.nextDouble() < sk.dodge * 0.12) {
+          g.random.nextDouble() <
+              sk.dodge *
+                  (g.difficulty == Difficulty.insane ? 0.18 : 0.12)) {
         for (final dir in [ai.strafe, -ai.strafe]) {
           final side = math.atan2(s.vy, s.vx) + (math.pi / 2) * dir;
           if (feetFit(

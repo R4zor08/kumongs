@@ -14,7 +14,7 @@ No new gameplay features, modes, characters, maps, or network protocols for v1.0
 | Characters | Mango, Ube, Calamansi, Guyabano |
 | Maps | All 10 arenas |
 | Modes | Tag Rush, One Pop, Last Splash, Duo Dash |
-| Bots | Chill / Standard / Challenge |
+| Bots | Easy / Normal / Hard / Insane |
 | Cup | Tournament progression |
 | Controls | Twin-stick touch + keyboard/mouse; Windows F11 |
 | Paint / health | Unlimited paint; KO heal `0.5` |
@@ -24,9 +24,13 @@ No new gameplay features, modes, characters, maps, or network protocols for v1.0
 
 ## Explicit non-goals for this freeze
 
-- New audio synth implementation (stubs remain until toolchain unlock — tracked as Phase 19 blocker, not a v1.0 feature add)
 - New platforms (iOS, web Flutter, console)
 - Architecture rewrites of `engine/` or `networking/`
+
+## Approved maintenance enhancements (post-freeze)
+
+- Bot tiers: Easy / Normal / Hard / Insane (replaces Chill / Standard / Challenge; legacy LAN wire accepted)
+- Bundled local WAV audio via `audioplayers` (web-synth parity clips)
 
 ## Parity note
 

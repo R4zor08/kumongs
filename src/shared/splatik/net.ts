@@ -8,8 +8,12 @@
 import { useSyncExternalStore } from 'react'
 import { Peer } from 'peerjs'
 import type { DataConnection } from 'peerjs'
-import { CHARACTERS } from './data'
+import { CHARACTERS, parseDifficulty } from './data'
 import type { CharId, MapId, ModeId, Difficulty } from './data'
+
+function normalizeRules(rules: RoomRules): RoomRules {
+  return { ...rules, difficulty: parseDifficulty(rules.difficulty) }
+}
 
 export const MAX_PLAYERS = 4
 const PREFIX = 'splatik-lan-'
@@ -55,7 +59,7 @@ export type NetMsg =
 
 const INITIAL: RoomState = {
   role: null, code: '', status: 'idle', error: '', players: [],
-  rules: { mapId: 'seaside-market', mode: 'tag-rush', difficulty: 'standard', botsFill: true },
+  rules: { mapId: 'seaside-market', mode: 'tag-rush', difficulty: 'normal', botsFill: true },
   me: '', match: null, lobbyAt: 0, ping: 0,
 }
 
@@ -214,8 +218,8 @@ export function joinRoom(code: string, me: { name: string; charId: CharId }) {
     })
     conn.on('data', (raw) => {
       const msg = raw as NetMsg
-      if (msg.t === 'room') set({ players: msg.players, rules: msg.rules })
-      else if (msg.t === 'start') set({ match: msg.match })
+      if (msg.t === 'room') set({ players: msg.players, rules: normalizeRules(msg.rules) })
+      else if (msg.t === 'start') set({ match: { ...msg.match, ...normalizeRules(msg.match) } })
       else if (msg.t === 'lobby') set({ match: null, lobbyAt: Date.now() })
       else if (msg.t === 'kick') { set({ status: 'error', error: msg.reason }); p.destroy() }
       else if (msg.t === 'pong') set({ ping: Math.round(performance.now() - msg.at) })

@@ -548,7 +548,7 @@ export const args = {
   charId: 'mango',
   mapId: 'seaside-market',
   mode: 'tag-rush',
-  difficulty: 'standard',
+  difficulty: 'normal',
   session: 'solo',
   roundLabel: '',
   state: 'playing',
@@ -558,6 +558,6 @@ export const argTypes = {
   charId: { control: 'select', options: ['mango', 'tiki', 'miso', 'ube'] },
   mapId: { control: 'select', options: ['seaside-market', 'barangay-plaza', 'bamboo-forest', 'volcanic-island', 'midnight-fiesta', 'pirate-harbor', 'crystal-cavern', 'rice-terrace', 'coconut-beach', 'water-park'] },
   mode: { control: 'select', options: ['tag-rush', 'last-splash', 'duo-dash', 'one-pop'] },
-  difficulty: { control: 'radio', options: ['chill', 'standard', 'challenge'] },
+  difficulty: { control: 'radio', options: ['easy', 'normal', 'hard', 'insane'] },
   state: { control: 'radio', options: ['playing', 'paused'] },
 }

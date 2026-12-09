@@ -28,7 +28,7 @@ void main() {
     expect(characters.length, 4);
     expect(maps.length, 10);
     expect(modes.length, 4);
-    expect(Difficulty.values.length, 3);
+    expect(Difficulty.values.length, 4);
   });
 
   test('unlimited paint and KO heal constants hold', () {
@@ -38,7 +38,7 @@ void main() {
         charId: CharId.mango,
         mapId: MapId.seasideMarket,
         mode: ModeId.tagRush,
-        difficulty: Difficulty.standard,
+        difficulty: Difficulty.normal,
         nickname: 'Cert',
         lite: true,
       ),

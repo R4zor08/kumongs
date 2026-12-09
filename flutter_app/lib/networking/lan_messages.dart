@@ -54,17 +54,14 @@ JsonMap roomPlayerToJson(RoomPlayer p) => {
 RoomRules roomRulesFromJson(JsonMap m) => RoomRules(
   mapId: MapId.fromWire((m['mapId'] as String?) ?? ''),
   mode: ModeId.fromWire((m['mode'] as String?) ?? ''),
-  difficulty: Difficulty.values.firstWhere(
-    (d) => d.name == m['difficulty'],
-    orElse: () => Difficulty.standard,
-  ),
+  difficulty: Difficulty.fromWire((m['difficulty'] as String?) ?? ''),
   botsFill: m['botsFill'] == true,
 );
 
 JsonMap roomRulesToJson(RoomRules r) => {
   'mapId': r.mapId.wire,
   'mode': r.mode.wire,
-  'difficulty': r.difficulty.name,
+  'difficulty': r.difficulty.wire,
   'botsFill': r.botsFill,
 };
 
@@ -76,10 +73,7 @@ MatchStart matchStartFromJson(JsonMap m) => MatchStart(
       .toList(),
   mapId: MapId.fromWire((m['mapId'] as String?) ?? ''),
   mode: ModeId.fromWire((m['mode'] as String?) ?? ''),
-  difficulty: Difficulty.values.firstWhere(
-    (d) => d.name == m['difficulty'],
-    orElse: () => Difficulty.standard,
-  ),
+  difficulty: Difficulty.fromWire((m['difficulty'] as String?) ?? ''),
   botsFill: m['botsFill'] == true,
 );
 

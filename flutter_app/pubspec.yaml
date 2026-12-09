@@ -1,14 +1,14 @@
 name: splatik
 description: "SPLATIK — Flutter/Flame native port of the original React/TypeScript game."
 publish_to: 'none'
-version: 1.0.0+26
+version: 1.0.0+27
 
 environment:
   sdk: ^3.13.7
 
 dependencies:
+  audioplayers: ^6.8.1
   flame: ^1.38.2
-  # flame_audio: blocked on VS 2019 (audioplayers_windows needs C++20). Synth SFX remain stubbed.
   flutter:
     sdk: flutter
   go_router: ^18.2.0
@@ -20,8 +20,8 @@ dependencies:
 dev_dependencies:
   flutter_test:
     sdk: flutter
-  integration_test:
-    sdk: flutter
+  # integration_test omitted: Flutter 3.47 registers it into release
+  # GeneratedPluginRegistrant and breaks assembleRelease classpath.
   flutter_lints: ^6.0.0
   flutter_launcher_icons: ^0.14.4
 
@@ -44,6 +44,7 @@ flutter:
     - assets/manifest/
     - assets/fonts/
     - assets/branding/
+    - assets/audio/
   fonts:
     - family: LilitaOne
       fonts:

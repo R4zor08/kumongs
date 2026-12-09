@@ -7,12 +7,19 @@ import '../core/routing/routes.dart';
 import '../core/theme.dart';
 import '../data/game_content.dart';
 import '../services/app_services.dart';
+import '../services/screen_music.dart';
 import '../state/splatik_session.dart';
 import '../ui/ui.dart';
 
-class ChooseHowToPlayScreen extends StatelessWidget {
+class ChooseHowToPlayScreen extends StatefulWidget {
   const ChooseHowToPlayScreen({super.key});
 
+  @override
+  State<ChooseHowToPlayScreen> createState() => _ChooseHowToPlayScreenState();
+}
+
+class _ChooseHowToPlayScreenState extends State<ChooseHowToPlayScreen>
+    with ScreenMusic {
   @override
   Widget build(BuildContext context) {
     final services = AppServices.instance;

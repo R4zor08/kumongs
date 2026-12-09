@@ -31,7 +31,7 @@ void main() {
         charId: char,
         mapId: map,
         mode: mode,
-        difficulty: Difficulty.standard,
+        difficulty: Difficulty.normal,
         nickname: 'Soak',
         seed: seed,
         lite: true,

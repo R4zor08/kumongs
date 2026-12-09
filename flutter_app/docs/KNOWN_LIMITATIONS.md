@@ -1,11 +1,11 @@
 # SPLATIK v1.0.0 — Known Limitations
 
-**Build:** `1.0.0+26` (maintenance baseline)  
+**Build:** `1.0.0+27`  
 **Status:** Production certification **NOT READY** (see [CERTIFICATION.md](CERTIFICATION.md) / Phase 25). Maintenance process: [PHASE26_MAINTENANCE.md](PHASE26_MAINTENANCE.md).
 
 | Limitation | Impact | Mitigation / status |
 |------------|--------|---------------------|
-| Match SFX / music are stubs | No WebAudio synth parity | Mute/volume gates work; `flame_audio` blocked on toolchain |
+| Device audio soak incomplete | Real WAV playback shipped (build 27+) | Physical mute/volume soak still **NOT RUN** without adb |
 | Physical Android acceptance incomplete | No signed APK soak on phone tiers | Phase 22 **FAIL** — device matrix **NOT RUN** |
 | Physical 4P / cross-platform LAN incomplete | LAN not proven on hardware | Protocol/unit sim **PASS**; device **NOT RUN** |
 | Device FPS / wall-clock memory soaks missing | 60 FPS not certified on hardware | Host sim harnesses **PASS** only |

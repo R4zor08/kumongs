@@ -76,7 +76,7 @@ void main() {
             charId: CharId.mango,
             mapId: id,
             mode: ModeId.tagRush,
-            difficulty: Difficulty.chill,
+            difficulty: Difficulty.easy,
             nickname: 'Nav',
             seed: 1,
             lite: true,

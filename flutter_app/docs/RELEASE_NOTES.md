@@ -1,5 +1,16 @@
 # SPLATIK — Release Notes
 
+## 1.0.0 (build 27) — Four-tier bots + local audio
+
+**Feature freeze:** gameplay modes/characters/maps unchanged; bot tiers and audio enhanced per product request.  
+**Details:** [ENHANCEMENT_DIFFICULTY_AUDIO.md](ENHANCEMENT_DIFFICULTY_AUDIO.md)  
+**Certification:** **NOT READY** (device FPS/LAN still open).
+
+- Easy / Normal / Hard / Insane bot skills (web + Flutter synced)
+- Offline WAV music/SFX with working volume controls
+
+---
+
 ## 1.0.0 (build 26) — Post-release maintenance + E2E audit
 
 **Feature freeze:** yes — [FEATURE_FREEZE.md](FEATURE_FREEZE.md)  

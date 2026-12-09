@@ -17,7 +17,7 @@ void main() {
     expect(characters.length, 4);
     expect(maps.length, 10);
     expect(modes.length, 4);
-    expect(Difficulty.values.length, 3);
+    expect(Difficulty.values.length, 4);
     expect(KO_HEAL, 0.5);
   });
 

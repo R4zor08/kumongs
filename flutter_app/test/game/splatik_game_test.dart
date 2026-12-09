@@ -13,7 +13,7 @@ void main() {
       charId: CharId.mango,
       mapId: MapId.seasideMarket,
       mode: ModeId.tagRush,
-      difficulty: Difficulty.standard,
+      difficulty: Difficulty.normal,
       nickname: 'Tester',
     );
     expect(arenaWidth, 1600);

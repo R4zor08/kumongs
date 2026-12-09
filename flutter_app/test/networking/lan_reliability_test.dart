@@ -1,4 +1,4 @@
-﻿import 'dart:math' as math;
+import 'dart:math' as math;
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:splatik/data/game_content.dart';
@@ -28,7 +28,7 @@ Snapshot _snap({required double t, int splats = 0, Phase ph = Phase.play}) {
       charId: CharId.mango,
       mapId: MapId.seasideMarket,
       mode: ModeId.tagRush,
-      difficulty: Difficulty.chill,
+      difficulty: Difficulty.easy,
       nickname: 'Host',
     ),
   );
@@ -66,7 +66,7 @@ void main() {
         charId: CharId.mango,
         mapId: MapId.seasideMarket,
         mode: ModeId.tagRush,
-        difficulty: Difficulty.chill,
+        difficulty: Difficulty.easy,
         nickname: 'G',
         host: false,
       ),
@@ -111,7 +111,7 @@ void main() {
         charId: CharId.mango,
         mapId: MapId.seasideMarket,
         mode: ModeId.tagRush,
-        difficulty: Difficulty.chill,
+        difficulty: Difficulty.easy,
         nickname: 'H',
         host: true,
         roster: [
@@ -208,7 +208,7 @@ void main() {
         charId: CharId.mango,
         mapId: MapId.seasideMarket,
         mode: ModeId.tagRush,
-        difficulty: Difficulty.chill,
+        difficulty: Difficulty.easy,
         nickname: 'G',
         host: false,
       ),

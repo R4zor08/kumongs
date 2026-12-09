@@ -184,7 +184,7 @@ export const args = {
   context: 'solo',
   competition: 'single',
   mode: 'tag-rush',
-  difficulty: 'standard',
+  difficulty: 'normal',
   mapId: 'seaside-market',
   charId: 'mango',
 }
@@ -193,7 +193,7 @@ export const argTypes = {
   context: { control: 'radio', options: ['solo', 'host'] },
   competition: { control: 'radio', options: ['single', 'cup'] },
   mode: { control: 'select', options: ['tag-rush', 'last-splash', 'duo-dash', 'one-pop'] },
-  difficulty: { control: 'radio', options: ['chill', 'standard', 'challenge'] },
+  difficulty: { control: 'radio', options: ['easy', 'normal', 'hard', 'insane'] },
   mapId: { control: 'select', options: ['seaside-market', 'barangay-plaza', 'bamboo-forest', 'volcanic-island', 'midnight-fiesta', 'pirate-harbor', 'crystal-cavern', 'rice-terrace', 'coconut-beach', 'water-park'] },
   charId: { control: 'select', options: ['mango', 'tiki', 'miso', 'ube'] },
 }

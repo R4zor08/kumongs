@@ -44,21 +44,27 @@ ModeInfo modeById(ModeId id) =>
 
 const List<DifficultyInfo> difficulties = [
   DifficultyInfo(
-    id: Difficulty.chill,
-    name: 'Chill',
-    blurb: 'Slow aim, lots of misses',
+    id: Difficulty.easy,
+    name: 'Easy',
+    blurb: 'Slow reactions, simpler bots',
     color: Color(0xFF42E0B1),
   ),
   DifficultyInfo(
-    id: Difficulty.standard,
-    name: 'Standard',
-    blurb: 'A fair fight',
+    id: Difficulty.normal,
+    name: 'Normal',
+    blurb: 'A fair and balanced fight',
     color: Color(0xFFFFB800),
   ),
   DifficultyInfo(
-    id: Difficulty.challenge,
-    name: 'Challenge',
-    blurb: 'Sharp bots that dodge',
+    id: Difficulty.hard,
+    name: 'Hard',
+    blurb: 'Sharp aim and smarter moves',
+    color: Color(0xFFFF8A3D),
+  ),
+  DifficultyInfo(
+    id: Difficulty.insane,
+    name: 'Insane',
+    blurb: 'Fast reactions, ruthless bots',
     color: Color(0xFFFF529C),
   ),
 ];

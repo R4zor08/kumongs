@@ -39,7 +39,34 @@ enum ModeId {
   );
 }
 
-enum Difficulty { chill, standard, challenge }
+enum Difficulty {
+  easy('easy'),
+  normal('normal'),
+  hard('hard'),
+  insane('insane');
+
+  const Difficulty(this.wire);
+  final String wire;
+
+  /// LAN / prefs decode — accepts current ids and legacy chill/standard/challenge.
+  static Difficulty fromWire(String value) {
+    switch (value) {
+      case 'easy':
+      case 'chill':
+        return Difficulty.easy;
+      case 'normal':
+      case 'standard':
+        return Difficulty.normal;
+      case 'hard':
+      case 'challenge':
+        return Difficulty.hard;
+      case 'insane':
+        return Difficulty.insane;
+      default:
+        return Difficulty.normal;
+    }
+  }
+}
 
 enum Competition { single, cup }
 

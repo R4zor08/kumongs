@@ -35,7 +35,7 @@ void main() {
           charId: CharId.mango,
           mapId: MapId.seasideMarket,
           mode: ModeId.tagRush,
-          difficulty: Difficulty.standard,
+          difficulty: Difficulty.normal,
           nickname: 'H',
           host: true,
           roster: [
@@ -93,7 +93,7 @@ void main() {
         charId: CharId.mango,
         mapId: MapId.seasideMarket,
         mode: ModeId.tagRush,
-        difficulty: Difficulty.standard,
+        difficulty: Difficulty.normal,
         nickname: 'Host',
         host: true,
         roster: [
@@ -108,7 +108,7 @@ void main() {
         charId: CharId.mango,
         mapId: MapId.seasideMarket,
         mode: ModeId.tagRush,
-        difficulty: Difficulty.standard,
+        difficulty: Difficulty.normal,
         nickname: 'Guest',
         roster: [
           RosterEntry(charId: CharId.mango, name: 'A', ctrl: Control.local),

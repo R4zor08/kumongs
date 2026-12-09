@@ -28,7 +28,7 @@ class RoomRules {
   static const defaults = RoomRules(
     mapId: MapId.seasideMarket,
     mode: ModeId.tagRush,
-    difficulty: Difficulty.standard,
+    difficulty: Difficulty.normal,
     botsFill: true,
   );
 

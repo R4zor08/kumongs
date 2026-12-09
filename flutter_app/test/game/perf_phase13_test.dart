@@ -20,7 +20,7 @@ void main() {
         charId: CharId.mango,
         mapId: MapId.seasideMarket,
         mode: ModeId.tagRush,
-        difficulty: Difficulty.standard,
+        difficulty: Difficulty.normal,
         nickname: 'P',
       ),
     );
@@ -110,7 +110,7 @@ void main() {
           charId: CharId.mango,
           mapId: mapId,
           mode: ModeId.tagRush,
-          difficulty: Difficulty.challenge,
+          difficulty: Difficulty.hard,
           nickname: 'Soak',
           lite: false,
         ),

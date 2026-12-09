@@ -5,6 +5,7 @@ import '../core/design/splat_tones.dart';
 import '../core/theme.dart';
 import '../data/game_content.dart';
 import '../services/app_services.dart';
+import '../services/screen_music.dart';
 import '../state/splatik_session.dart';
 import '../ui/ui.dart';
 
@@ -15,7 +16,8 @@ class CharacterSelectScreen extends StatefulWidget {
   State<CharacterSelectScreen> createState() => _CharacterSelectScreenState();
 }
 
-class _CharacterSelectScreenState extends State<CharacterSelectScreen> {
+class _CharacterSelectScreenState extends State<CharacterSelectScreen>
+    with ScreenMusic {
   CharId? _picked;
 
   @override

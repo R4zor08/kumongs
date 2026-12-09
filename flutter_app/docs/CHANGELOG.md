@@ -10,6 +10,20 @@ Versioning: stable **1.0.x** + integer build (`pubspec` `versionName+buildNumber
 
 ---
 
+## [1.0.0] — build 27 — 2026-12-09
+
+### Changed
+
+- Bot difficulties: **Easy / Normal / Hard / Insane** (Flutter + web; legacy LAN wire accepted).
+- Real local audio: bundled WAV clips + `audioplayers` (mute / master / music / SFX).
+
+### Notes
+
+- See [ENHANCEMENT_DIFFICULTY_AUDIO.md](ENHANCEMENT_DIFFICULTY_AUDIO.md).
+- Production certification still **NOT READY** pending device matrix.
+
+---
+
 ## [1.0.0] — build 26 — 2026-12-08
 
 ### Added

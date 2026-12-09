@@ -187,7 +187,7 @@ export const args = {
   charId: 'mango',
   mapId: 'bamboo-forest',
   mode: 'tag-rush',
-  difficulty: 'standard',
+  difficulty: 'normal',
   rounds: [
     { winners: ['mango'], label: 'ISLANDACE WINS!', mapId: 'seaside-market', mode: 'tag-rush' },
   ],

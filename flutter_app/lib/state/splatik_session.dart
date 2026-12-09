@@ -32,7 +32,7 @@ class SplatikSession extends ChangeNotifier {
   CharId charId;
   MapId mapId = MapId.seasideMarket;
   ModeId mode = ModeId.tagRush;
-  Difficulty difficulty = Difficulty.standard;
+  Difficulty difficulty = Difficulty.normal;
   Competition competition = Competition.single;
   PlayContext context = PlayContext.solo;
   String returnTo = SplatikRoutes.mainMenu;

@@ -10,6 +10,7 @@ import '../networking/lan_guest_bridge.dart';
 import '../networking/room_session.dart';
 import '../networking/room_types.dart';
 import '../services/app_services.dart';
+import '../services/screen_music.dart';
 import '../state/splatik_session.dart'
     show PlayContext, SplatikSession, difficultyById, maxRoomPlayers;
 import '../ui/ui.dart';
@@ -35,7 +36,7 @@ class LobbyScreen extends StatefulWidget {
   State<LobbyScreen> createState() => _LobbyScreenState();
 }
 
-class _LobbyScreenState extends State<LobbyScreen> {
+class _LobbyScreenState extends State<LobbyScreen> with ScreenMusic {
   bool _copied = false;
   int? _guestMatchStartedId;
 

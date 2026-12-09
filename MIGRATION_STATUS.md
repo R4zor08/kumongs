@@ -38,6 +38,17 @@
 | 25 | Official production release v1.0.0 | **NOT READY** |
 | 26 | Post-release maintenance & continuous performance improvement | **PASS** |
 | — | E2E audit Phases 1–26 (final validation) | **NOT READY** |
+| — | Easy/Normal/Hard/Insane + local audio (build 27) | **PASS** (host); device audio **NOT RUN** |
+
+---
+
+## Build 27 — Four-tier AI + local audio
+
+### Status
+
+**PASS** on host automated gates (`1.0.0+27`). Difficulty enum + skill curve updated on Flutter and web; bundled WAV audio via `audioplayers`. Physical device audio/FPS/LAN remain **NOT RUN**. Production certification still **NOT READY**.
+
+Record: [ENHANCEMENT_DIFFICULTY_AUDIO.md](flutter_app/docs/ENHANCEMENT_DIFFICULTY_AUDIO.md).
 
 ---
 

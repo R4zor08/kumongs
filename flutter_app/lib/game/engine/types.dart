@@ -344,15 +344,15 @@ class SkillParams {
 }
 
 const Map<Difficulty, SkillParams> skillByDifficulty = {
-  Difficulty.chill: SkillParams(
-    aimErr: 0.34,
-    think: 0.55,
-    fire: 0.55,
+  Difficulty.easy: SkillParams(
+    aimErr: 0.40,
+    think: 0.65,
+    fire: 0.45,
     dodge: 0,
-    lob: 0.12,
-    speed: 0.82,
+    lob: 0.08,
+    speed: 0.78,
   ),
-  Difficulty.standard: SkillParams(
+  Difficulty.normal: SkillParams(
     aimErr: 0.15,
     think: 0.36,
     fire: 0.82,
@@ -360,13 +360,21 @@ const Map<Difficulty, SkillParams> skillByDifficulty = {
     lob: 0.3,
     speed: 0.93,
   ),
-  Difficulty.challenge: SkillParams(
+  Difficulty.hard: SkillParams(
     aimErr: 0.06,
     think: 0.2,
     fire: 1,
     dodge: 0.7,
     lob: 0.5,
     speed: 1,
+  ),
+  Difficulty.insane: SkillParams(
+    aimErr: 0.03,
+    think: 0.12,
+    fire: 1.1,
+    dodge: 0.9,
+    lob: 0.65,
+    speed: 1.06,
   ),
 };
 

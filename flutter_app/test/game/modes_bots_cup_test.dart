@@ -15,7 +15,7 @@ void main() {
           charId: CharId.mango,
           mapId: MapId.seasideMarket,
           mode: ModeId.tagRush,
-          difficulty: Difficulty.standard,
+          difficulty: Difficulty.normal,
           nickname: 'T',
           seed: 1,
         ),
@@ -36,7 +36,7 @@ void main() {
           charId: CharId.mango,
           mapId: MapId.seasideMarket,
           mode: ModeId.onePop,
-          difficulty: Difficulty.standard,
+          difficulty: Difficulty.normal,
           nickname: 'T',
           seed: 2,
         ),
@@ -58,7 +58,7 @@ void main() {
           charId: CharId.mango,
           mapId: MapId.seasideMarket,
           mode: ModeId.lastSplash,
-          difficulty: Difficulty.standard,
+          difficulty: Difficulty.normal,
           nickname: 'T',
           seed: 3,
         ),
@@ -86,7 +86,7 @@ void main() {
           charId: CharId.mango,
           mapId: MapId.seasideMarket,
           mode: ModeId.duoDash,
-          difficulty: Difficulty.standard,
+          difficulty: Difficulty.normal,
           nickname: 'T',
           seed: 4,
         ),
@@ -105,12 +105,12 @@ void main() {
   });
 
   group('bot skills', () {
-    test('Chill vs Challenge aimErr, dodge, think differ', () {
-      final chill = skillByDifficulty[Difficulty.chill]!;
-      final challenge = skillByDifficulty[Difficulty.challenge]!;
-      expect(chill.aimErr, greaterThan(challenge.aimErr));
-      expect(chill.dodge, lessThan(challenge.dodge));
-      expect(chill.think, greaterThan(challenge.think));
+    test('Easy vs Hard vs Insane aimErr, dodge, think differ', () {
+      final easy = skillByDifficulty[Difficulty.easy]!;
+      final hard = skillByDifficulty[Difficulty.hard]!;
+      expect(easy.aimErr, greaterThan(hard.aimErr)); expect(hard.aimErr, greaterThan(skillByDifficulty[Difficulty.insane]!.aimErr));
+      expect(easy.dodge, lessThan(hard.dodge));
+      expect(easy.think, greaterThan(hard.think));
     });
   });
 
@@ -121,7 +121,7 @@ void main() {
           charId: CharId.mango,
           mapId: MapId.seasideMarket,
           mode: ModeId.tagRush,
-          difficulty: Difficulty.chill,
+          difficulty: Difficulty.easy,
           nickname: 'Spectator',
           lite: true,
           seed: 99,
@@ -220,7 +220,7 @@ void main() {
             charId: CharId.mango,
             mapId: mapId,
             mode: ModeId.tagRush,
-            difficulty: Difficulty.standard,
+            difficulty: Difficulty.normal,
             nickname: 'T',
             seed: mapId.index,
           ),

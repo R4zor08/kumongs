@@ -9,7 +9,7 @@ GameState _seasideGame({int? seed}) => createGame(
     charId: CharId.mango,
     mapId: MapId.seasideMarket,
     mode: ModeId.tagRush,
-    difficulty: Difficulty.standard,
+    difficulty: Difficulty.normal,
     nickname: 'Test',
     seed: seed,
   ),

@@ -8,12 +8,18 @@ import '../core/theme.dart';
 import '../data/game_content.dart';
 import '../networking/room_types.dart';
 import '../services/app_services.dart';
+import '../services/screen_music.dart';
 import '../state/splatik_session.dart';
 import '../ui/ui.dart';
 
-class MatchSetupScreen extends StatelessWidget {
+class MatchSetupScreen extends StatefulWidget {
   const MatchSetupScreen({super.key});
 
+  @override
+  State<MatchSetupScreen> createState() => _MatchSetupScreenState();
+}
+
+class _MatchSetupScreenState extends State<MatchSetupScreen> with ScreenMusic {
   @override
   Widget build(BuildContext context) {
     final services = AppServices.instance;

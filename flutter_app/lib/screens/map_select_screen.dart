@@ -6,6 +6,7 @@ import '../core/theme.dart';
 import '../data/game_content.dart';
 import '../data/terrain_rules.dart';
 import '../services/app_services.dart';
+import '../services/screen_music.dart';
 import '../ui/ui.dart';
 
 class MapSelectScreen extends StatefulWidget {
@@ -15,7 +16,7 @@ class MapSelectScreen extends StatefulWidget {
   State<MapSelectScreen> createState() => _MapSelectScreenState();
 }
 
-class _MapSelectScreenState extends State<MapSelectScreen> {
+class _MapSelectScreenState extends State<MapSelectScreen> with ScreenMusic {
   MapId? _picked;
 
   @override

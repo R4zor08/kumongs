@@ -39,7 +39,7 @@ void main() {
       expect(modes, hasLength(4));
       expect(modeById(ModeId.tagRush).target, 7);
       expect(modeById(ModeId.duoDash).target, 12);
-      expect(difficulties, hasLength(3));
+      expect(difficulties, hasLength(4));
       expect(tips, hasLength(6));
     });
 

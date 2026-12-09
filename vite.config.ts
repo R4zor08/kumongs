@@ -8,5 +8,15 @@ export default defineConfig({
     host: '127.0.0.1',
     port: 5173,
     strictPort: true,
+    // Flutter builds live beside the web app; watching them causes endless reloads.
+    watch: {
+      ignored: [
+        '**/flutter_app/**',
+        '**/backups/**',
+        '**/releases/**',
+        '**/.dart_tool/**',
+        '**/build/**',
+      ],
+    },
   },
 })

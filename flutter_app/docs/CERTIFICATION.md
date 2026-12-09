@@ -19,7 +19,7 @@ Authoritative records: [OFFICIAL_RELEASE_v1.0.0.md](OFFICIAL_RELEASE_v1.0.0.md) 
 
 | ID | Requirement | Evidence | Status |
 |----|-------------|----------|--------|
-| B1 | Match SFX / music parity with web synth | AudioService stubs; `flame_audio` blocked | **OPEN** |
+| B1 | Match SFX / music parity with web synth | Bundled WAV + audioplayers (build 27+) | **CLOSED** (verify on device) |
 | B2 | Human beta feedback / critical defect closure | Phase 18: participants **NOT OBTAINED** | **OPEN** |
 | B3 | Physical Android + Windows device matrix | Phase 17/22 **NOT RUN** / **FAIL** | **OPEN** |
 | B4 | Physical cross-platform LAN (incl. 4P) | Device LAN **NOT RUN** | **OPEN** |

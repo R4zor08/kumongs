@@ -263,7 +263,7 @@ export const args = {
   charId: 'mango',
   mapId: 'seaside-market',
   mode: 'tag-rush',
-  difficulty: 'standard',
+  difficulty: 'normal',
   botsFill: true,
 }
 

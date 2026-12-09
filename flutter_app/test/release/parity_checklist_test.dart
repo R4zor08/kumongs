@@ -12,11 +12,11 @@ void main() {
     expect(SplatikRoutes.settings, '/settings');
   });
 
-  test('4 characters, 10 maps, 4 modes, 3 difficulties', () {
+  test('4 characters, 10 maps, 4 modes, 4 difficulties', () {
     expect(CharId.values, hasLength(4));
     expect(MapId.values, hasLength(10));
     expect(ModeId.values, hasLength(4));
-    expect(Difficulty.values, hasLength(3));
+    expect(Difficulty.values, hasLength(4));
     expect(characters, hasLength(4));
     expect(maps, hasLength(10));
     expect(modes, hasLength(4));
@@ -43,7 +43,7 @@ void main() {
     }
     expect(
       Difficulty.values.map((d) => d.name).toSet(),
-      containsAll(['chill', 'standard', 'challenge']),
+      containsAll(['easy', 'normal', 'hard', 'insane']),
     );
   });
 }

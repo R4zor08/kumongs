@@ -6,13 +6,14 @@ import '../core/design/splat_tones.dart';
 import '../core/theme.dart';
 import '../data/game_content.dart';
 import '../services/app_services.dart';
+import '../services/screen_music.dart';
 import '../state/splatik_session.dart' show CupRound, difficultyById;
 import '../ui/ui.dart';
 
 const int _cupRoundsTotal = 3;
 const int _winsToTakeCup = 2;
 
-class CupScreen extends StatelessWidget {
+class CupScreen extends StatefulWidget {
   const CupScreen({
     super.key,
     this.onPlayRound,
@@ -26,6 +27,11 @@ class CupScreen extends StatelessWidget {
   final VoidCallback? onNewCup;
   final VoidCallback? onMenu;
 
+  @override
+  State<CupScreen> createState() => _CupScreenState();
+}
+
+class _CupScreenState extends State<CupScreen> with ScreenMusic {
   @override
   Widget build(BuildContext context) {
     final session = AppServices.instance.session;
@@ -79,7 +85,7 @@ class CupScreen extends StatelessWidget {
               title: 'SPLATIK CUP',
               subtitle:
                   'Best of $_cupRoundsTotal. First to $_winsToTakeCup round wins lifts the cup.',
-              onBack: onMenu,
+              onBack: widget.onMenu,
             ),
             Expanded(
               child: LayoutBuilder(
@@ -90,8 +96,8 @@ class CupScreen extends StatelessWidget {
                           id: champion,
                           name: nameOf(champion),
                           isMe: champion == me.id,
-                          onNewCup: onNewCup,
-                          onMenu: onMenu,
+                          onNewCup: widget.onNewCup,
+                          onMenu: widget.onMenu,
                         )
                       : _NextRoundCard(
                           map: map,
@@ -100,7 +106,7 @@ class CupScreen extends StatelessWidget {
                           me: me,
                           round: next,
                           stakes: stakes,
-                          onPlayRound: onPlayRound,
+                          onPlayRound: widget.onPlayRound,
                         );
 
                   final right = Column(
@@ -131,14 +137,14 @@ class CupScreen extends StatelessWidget {
                                 child: ArcadeButton(
                                   tone: ArcadeTone.red,
                                   size: ArcadeButtonSize.sm,
-                                  onPressed: onNewCup,
+                                  onPressed: widget.onNewCup,
                                   child: const Text('RESET CUP'),
                                 ),
                               ),
                             ArcadeButton(
                               tone: ArcadeTone.purple,
                               size: ArcadeButtonSize.sm,
-                              onPressed: onSetup,
+                              onPressed: widget.onSetup,
                               child: const Text('CHANGE RULES'),
                             ),
                           ],

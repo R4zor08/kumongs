@@ -77,9 +77,10 @@ export interface Outbox { splats: PaintSplat[]; bursts: Burst[]; floaters: Float
 export interface RosterEntry { charId: CharId; name: string; ctrl: Control }
 
 const SKILL: Record<Difficulty, { aimErr: number; think: number; fire: number; dodge: number; lob: number; speed: number }> = {
-  chill: { aimErr: 0.34, think: 0.55, fire: 0.55, dodge: 0, lob: 0.12, speed: 0.82 },
-  standard: { aimErr: 0.15, think: 0.36, fire: 0.82, dodge: 0.25, lob: 0.3, speed: 0.93 },
-  challenge: { aimErr: 0.06, think: 0.2, fire: 1, dodge: 0.7, lob: 0.5, speed: 1 },
+  easy: { aimErr: 0.40, think: 0.65, fire: 0.45, dodge: 0, lob: 0.08, speed: 0.78 },
+  normal: { aimErr: 0.15, think: 0.36, fire: 0.82, dodge: 0.25, lob: 0.3, speed: 0.93 },
+  hard: { aimErr: 0.06, think: 0.2, fire: 1, dodge: 0.7, lob: 0.5, speed: 1 },
+  insane: { aimErr: 0.03, think: 0.12, fire: 1.1, dodge: 0.9, lob: 0.65, speed: 1.06 },
 }
 
 export function createGame(opts: { charId: CharId; mapId: MapId; mode: ModeId; difficulty: Difficulty; nickname: string; lite?: boolean; roster?: RosterEntry[]; host?: boolean }): Game {
@@ -454,7 +455,7 @@ function botIntent(g: Game, f: Fighter): Intent {
   let lob = false
   if (tgt) {
     const d = Math.hypot(tgt.x - f.x, tgt.y - f.y)
-    const lead = (d / SHOT_SPEED) * (g.difficulty === 'chill' ? 0.2 : 0.8)
+    const lead = (d / SHOT_SPEED) * (g.difficulty === 'easy' ? 0.2 : g.difficulty === 'insane' ? 1.0 : 0.8)
     aim = Math.atan2(tgt.y + tgt.vy * lead - f.y, tgt.x + tgt.vx * lead - f.x) + ai.aimErr + (Math.random() - 0.5) * 0.04
     if (t >= f.lobCdUntil && d < f.range * 0.85 && !clearLine(g.map, f.x, f.y, tgt.x, tgt.y, g.terrain) && Math.random() < sk.lob * 0.03) lob = true
   }
