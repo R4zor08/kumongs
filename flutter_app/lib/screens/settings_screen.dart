@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -11,6 +13,7 @@ import '../core/platform/window_service.dart';
 import '../core/theme.dart';
 import '../data/game_content.dart';
 import '../services/app_services.dart';
+import '../services/screen_music.dart';
 import '../ui/ui.dart';
 
 enum SettingsTab { profile, audio, controls, graphics, access }
@@ -24,7 +27,7 @@ class SettingsScreen extends StatefulWidget {
   State<SettingsScreen> createState() => _SettingsScreenState();
 }
 
-class _SettingsScreenState extends State<SettingsScreen> {
+class _SettingsScreenState extends State<SettingsScreen> with ScreenMusic {
   late SettingsTab _tab = widget.initialTab;
 
   @override
@@ -71,12 +74,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         right: 12,
                         bottom: 12,
                       ),
-                      child: wide
+                      // Web short landscape: keep labels readable — use a
+                      // horizontal rail when height is short even if wide.
+                      child: wide && !scale.isShort
                           ? Row(
                               crossAxisAlignment: CrossAxisAlignment.stretch,
                               children: [
                                 SizedBox(
-                                  width: scale.s(210),
+                                  width: math.max(scale.s(210), 200),
                                   child: _TabRail(
                                     tab: _tab,
                                     onTab: (t) => setState(() => _tab = t),
@@ -94,7 +99,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                           : Column(
                               children: [
                                 SizedBox(
-                                  height: scale.s(52),
+                                  height: scale.isShort ? 44 : 52,
                                   child: _TabRail(
                                     tab: _tab,
                                     horizontal: true,
@@ -232,9 +237,10 @@ class _TabButton extends StatelessWidget {
     final label = Text(
       meta.label,
       maxLines: 1,
-      overflow: TextOverflow.ellipsis,
+      softWrap: false,
+      overflow: TextOverflow.fade,
       style: splatikDisplay(
-        fontSize: scale.isShort ? 14 : 16,
+        fontSize: scale.isShort ? 13 : 16,
         color: selected ? SplatikColors.ink : SplatikColors.cream,
       ),
     );
@@ -580,61 +586,63 @@ class _FavCharTile extends StatelessWidget {
                     BoxShadow(color: SplatikColors.ink, offset: Offset(0, 4)),
                   ],
           ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
+          child: Stack(
             children: [
-              Expanded(
-                child: Opacity(
-                  opacity: selected ? 1 : 0.75,
-                  child: Image.asset(char.artAsset, fit: BoxFit.cover),
-                ),
-              ),
-              Padding(
-                padding: const EdgeInsets.all(8),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      char.name,
-                      style: splatikDisplay(
-                        fontSize: 16,
-                        color: selected
-                            ? SplatikColors.ink
-                            : SplatikColors.cream,
-                      ),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Expanded(
+                    child: Opacity(
+                      opacity: selected ? 1 : 0.75,
+                      child: Image.asset(char.artAsset, fit: BoxFit.cover),
                     ),
-                    Text(
-                      char.species,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: splatikBody(
-                        fontSize: 11,
-                        fontWeight: FontWeight.w900,
-                        color: selected
-                            ? SplatikColors.ink.withValues(alpha: 0.75)
-                            : SplatikColors.cream.withValues(alpha: 0.6),
-                      ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.all(8),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          char.name,
+                          style: splatikDisplay(
+                            fontSize: 16,
+                            color: selected
+                                ? SplatikColors.ink
+                                : SplatikColors.cream,
+                          ),
+                        ),
+                        Text(
+                          char.species,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: splatikBody(
+                            fontSize: 11,
+                            fontWeight: FontWeight.w900,
+                            color: selected
+                                ? SplatikColors.ink.withValues(alpha: 0.75)
+                                : SplatikColors.cream.withValues(alpha: 0.6),
+                          ),
+                        ),
+                      ],
                     ),
-                  ],
-                ),
+                  ),
+                ],
               ),
               if (selected)
-                const Align(
-                  alignment: Alignment.topRight,
-                  child: Padding(
-                    padding: EdgeInsets.all(6),
-                    child: DecoratedBox(
-                      decoration: BoxDecoration(
-                        color: SplatikColors.cream,
-                        shape: BoxShape.circle,
-                        border: Border.fromBorderSide(
-                          BorderSide(color: SplatikColors.ink, width: 2),
-                        ),
+                const Positioned(
+                  top: 6,
+                  right: 6,
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      color: SplatikColors.cream,
+                      shape: BoxShape.circle,
+                      border: Border.fromBorderSide(
+                        BorderSide(color: SplatikColors.ink, width: 2),
                       ),
-                      child: Padding(
-                        padding: EdgeInsets.all(2),
-                        child: IconCheck(size: 16),
-                      ),
+                    ),
+                    child: Padding(
+                      padding: EdgeInsets.all(2),
+                      child: IconCheck(size: 16),
                     ),
                   ),
                 ),
@@ -1057,7 +1065,7 @@ class _GraphicsOption extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      width: 180,
+      width: 200,
       child: Material(
         color: selected ? const Color(0xFFFFB800) : const Color(0xFF3D2C55),
         borderRadius: BorderRadius.circular(16),
@@ -1065,6 +1073,7 @@ class _GraphicsOption extends StatelessWidget {
           onTap: onTap,
           borderRadius: BorderRadius.circular(16),
           child: Container(
+            constraints: const BoxConstraints(minHeight: 88),
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(16),
@@ -1078,17 +1087,21 @@ class _GraphicsOption extends StatelessWidget {
               children: [
                 Row(
                   children: [
-                    Text(
-                      label,
-                      style: splatikDisplay(
-                        fontSize: 16,
-                        color: selected
-                            ? SplatikColors.ink
-                            : SplatikColors.cream,
+                    Expanded(
+                      child: Text(
+                        label,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: splatikDisplay(
+                          fontSize: 16,
+                          color: selected
+                              ? SplatikColors.ink
+                              : SplatikColors.cream,
+                        ),
                       ),
                     ),
                     if (preset == GraphicsPreset.auto) ...[
-                      const Spacer(),
+                      const SizedBox(width: 6),
                       Container(
                         padding: const EdgeInsets.symmetric(horizontal: 4),
                         decoration: BoxDecoration(
@@ -1115,6 +1128,8 @@ class _GraphicsOption extends StatelessWidget {
                 const SizedBox(height: 4),
                 Text(
                   hint,
+                  maxLines: 3,
+                  overflow: TextOverflow.ellipsis,
                   style: splatikBody(
                     fontSize: 12,
                     fontWeight: FontWeight.w700,

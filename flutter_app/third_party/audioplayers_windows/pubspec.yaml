@@ -1,0 +1,21 @@
+name: audioplayers_windows
+description: Windows implementation of audioplayers (vendored for VS2019 WIL pin).
+version: 4.4.1
+homepage: https://github.com/bluefireteam/audioplayers
+publish_to: "none"
+
+flutter:
+  plugin:
+    implements: audioplayers
+    platforms:
+      windows:
+        pluginClass: AudioplayersWindowsPlugin
+
+dependencies:
+  audioplayers_platform_interface: ^7.2.0
+  flutter:
+    sdk: flutter
+
+environment:
+  sdk: ^3.6.0
+  flutter: ">=3.22.0"

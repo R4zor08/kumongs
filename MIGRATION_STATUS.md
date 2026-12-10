@@ -39,6 +39,26 @@
 | 26 | Post-release maintenance & continuous performance improvement | **PASS** |
 | — | E2E audit Phases 1–26 (final validation) | **NOT READY** |
 | — | Easy/Normal/Hard/Insane + local audio (build 27) | **PASS** (host); device audio **NOT RUN** |
+| — | Staged UI/landscape/AI/audio/perf + dual builds (build 28) | **PASS** (host); device matrix **NOT RUN** |
+| — | Screenshot UI parity pass (build 29) | **PASS** (host); device visual **NOT RUN** |
+
+---
+
+## Build 29 — Screenshot UI parity (short landscape)
+
+### Status
+
+**PASS** on host gates (`1.0.0+29`). Fixed short-landscape DesignScale floor, main-menu breakpoints/nav labels, character 3-col short roster, maps/setup two-pane on phones, settings short horizontal tabs + graphics AUTO card. Widget/nav tests **PASS**; Android APK rebuilt. Device screenshot compare vs attached web refs **NOT RUN**.
+
+---
+
+## Build 28 — Staged UI parity + dual release packages
+
+### Status
+
+**PASS** on host staged gates (`1.0.0+28`). UI parity fixes (lobby/setup/character/settings/menu), landscape immersive, AI four tiers, WAV audio completion, analyze/tests green, Android APK + Windows zip packaged. Physical device acceptance **NOT RUN** (`adb` empty). Production certification still **NOT READY**.
+
+Evidence: [STAGE_VALIDATION_1.0.0+28.md](flutter_app/docs/STAGE_VALIDATION_1.0.0+28.md).
 
 ---
 

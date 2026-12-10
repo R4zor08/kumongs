@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import '../core/design/design_scale.dart';
@@ -6,6 +8,10 @@ import '../services/sfx.dart';
 import 'typography.dart';
 
 /// Cream-disc dock button from main menu (`MenuTile` in web).
+///
+/// Label chips use `softWrap: false` so short-landscape phones never break
+/// CHARACTERS / MULTIPLAYER / SPLATIK CUP the way aggressive [DesignScale]
+/// shrink would otherwise force.
 class MenuTile extends StatefulWidget {
   const MenuTile({
     super.key,
@@ -33,10 +39,12 @@ class _MenuTileState extends State<MenuTile> {
   Widget build(BuildContext context) {
     final scale = DesignScale.of(context);
     final short = scale.isShort;
-    final wide = scale.size.width >= 640;
-    final disc = short ? 48.0 : (wide ? 76.0 : 56.0);
-    final iconBox = short ? 24.0 : (wide ? 40.0 : 28.0);
-    final tileW = short ? 80.0 : (wide ? 116.0 : 86.0);
+    final wide = scale.contentWidth >= 640;
+    // Floor widths so labels stay single-line on short landscape (scale≈0.5).
+    final disc = math.max(scale.s(short ? 48 : (wide ? 76 : 56)), short ? 44.0 : 52.0);
+    final iconBox = math.max(scale.s(short ? 24 : (wide ? 40 : 28)), short ? 22.0 : 26.0);
+    final tileW = math.max(scale.s(short ? 80 : (wide ? 116 : 86)), short ? 88.0 : 96.0);
+    final labelSize = short ? 10.0 : (wide ? 14.0 : 11.0);
     final y = _pressed ? 3.0 : 0.0;
 
     return GestureDetector(
@@ -50,13 +58,13 @@ class _MenuTileState extends State<MenuTile> {
       child: Transform.translate(
         offset: Offset(0, y),
         child: SizedBox(
-          width: scale.s(tileW),
+          width: tileW,
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
               Container(
-                width: scale.s(disc),
-                height: scale.s(disc),
+                width: disc,
+                height: disc,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   color: widget.face,
@@ -82,7 +90,7 @@ class _MenuTileState extends State<MenuTile> {
                   alignment: Alignment.center,
                   children: [
                     Container(
-                      margin: EdgeInsets.all(scale.s(6)),
+                      margin: EdgeInsets.all(math.max(disc * 0.12, 5)),
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
                         color: SplatikColors.cream,
@@ -96,19 +104,16 @@ class _MenuTileState extends State<MenuTile> {
                       ),
                     ),
                     IconTheme(
-                      data: IconThemeData(size: scale.s(iconBox)),
+                      data: IconThemeData(size: iconBox),
                       child: widget.icon,
                     ),
                   ],
                 ),
               ),
               Transform.translate(
-                offset: Offset(0, -scale.s(8)),
+                offset: const Offset(0, -8),
                 child: Container(
-                  padding: EdgeInsets.symmetric(
-                    horizontal: scale.s(8),
-                    vertical: scale.s(2),
-                  ),
+                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                   decoration: BoxDecoration(
                     color: const Color(0xFF3D2C55),
                     borderRadius: BorderRadius.circular(8),
@@ -120,12 +125,16 @@ class _MenuTileState extends State<MenuTile> {
                       ),
                     ],
                   ),
-                  child: StrokeInkText(
+                  child: Text(
                     widget.label,
+                    maxLines: 1,
+                    softWrap: false,
+                    overflow: TextOverflow.visible,
+                    textAlign: TextAlign.center,
                     style: splatikDisplay(
-                      fontSize: short ? 10 : (wide ? 14 : 11),
+                      fontSize: labelSize,
                       color: Colors.white,
-                      letterSpacing: 1,
+                      letterSpacing: 0.6,
                     ),
                   ),
                 ),

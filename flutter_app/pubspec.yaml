@@ -1,7 +1,7 @@
 name: splatik
 description: "SPLATIK — Flutter/Flame native port of the original React/TypeScript game."
 publish_to: 'none'
-version: 1.0.0+27
+version: 1.0.0+29
 
 environment:
   sdk: ^3.13.7
@@ -16,6 +16,12 @@ dependencies:
   qr_flutter: ^4.1.0
   shared_preferences: ^2.5.6
   window_manager: 0.5.1
+
+# VS2019 Build Tools cannot compile upstream audioplayers_windows 4.4.1 (WIL 1.0.260126).
+# Vendored copy pins WIL 1.0.220914.1 + /await C++17.
+dependency_overrides:
+  audioplayers_windows:
+    path: third_party/audioplayers_windows
 
 dev_dependencies:
   flutter_test:

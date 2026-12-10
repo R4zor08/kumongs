@@ -74,7 +74,12 @@ void main() {
     expect(router.state.matchedLocation, SplatikRoutes.lobby);
     expect(find.textContaining('PHASE 7'), findsNothing);
     expect(find.text('YOUR ROOM'), findsWidgets);
-    expect(find.textContaining('Scan with a phone camera'), findsOneWidget);
+    // Join card shows OPENING… until LAN bind completes, then scan hint.
+    final joinHint =
+        find.textContaining('Scan with a phone camera').evaluate().isNotEmpty ||
+        find.textContaining('Opening your room').evaluate().isNotEmpty ||
+        find.textContaining('OPENING').evaluate().isNotEmpty;
+    expect(joinHint, isTrue);
 
     session.go(SplatikRoutes.join);
     await tester.pump();

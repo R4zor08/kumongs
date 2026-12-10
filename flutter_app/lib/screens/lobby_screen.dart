@@ -109,10 +109,11 @@ class _LobbyScreenState extends State<LobbyScreen> with ScreenMusic {
                   .toList()
             : <Character>[];
         final waiting = maxRoomPlayers - players.length - bots.length;
+        // Web: can start with bots even while status is still opening.
         final canStart =
             _isHost &&
             players.length + bots.length >= 2 &&
-            room.status == NetStatus.open;
+            (room.status != NetStatus.opening || bots.isNotEmpty);
         final mePeer = _isHost ? 'host' : room.me;
 
         return TropicalBackground(
@@ -128,6 +129,9 @@ class _LobbyScreenState extends State<LobbyScreen> with ScreenMusic {
                       ? 'Friends on the same Wi-Fi or hotspot join with the code.'
                       : 'Connected. The host starts the match.',
                   onBack: widget.onLeave,
+                  right: !_isHost && room.ping > 0
+                      ? _PingChip(pingMs: room.ping)
+                      : null,
                 ),
                 Expanded(
                   child: LayoutBuilder(
@@ -157,11 +161,12 @@ class _LobbyScreenState extends State<LobbyScreen> with ScreenMusic {
                                         qrData: _qrData(room),
                                         copied: _copied,
                                         onCopy: () => _copyCode(code),
+                                        status: room.status,
+                                        error: room.error,
                                       )
                                     : _GuestCard(
                                         code: code,
                                         hostName: hostPlayer.name,
-                                        pingMs: room.ping,
                                       ),
                               ),
                               SizedBox(width: scale.s(16)),
@@ -180,11 +185,12 @@ class _LobbyScreenState extends State<LobbyScreen> with ScreenMusic {
                                   qrData: _qrData(room),
                                   copied: _copied,
                                   onCopy: () => _copyCode(code),
+                                  status: room.status,
+                                  error: room.error,
                                 )
                               : _GuestCard(
                                   code: code,
                                   hostName: hostPlayer.name,
-                                  pingMs: room.ping,
                                 ),
                           SizedBox(height: scale.s(12)),
                           slots,
@@ -316,9 +322,7 @@ class _LobbyScreenState extends State<LobbyScreen> with ScreenMusic {
                                 ),
                                 const SizedBox(width: 8),
                                 Text(
-                                  room.ping > 0
-                                      ? '${room.ping}MS · WAITING FOR ${hostPlayer.name.toUpperCase()}'
-                                      : 'WAITING FOR ${hostPlayer.name.toUpperCase()}',
+                                  'WAITING FOR ${hostPlayer.name.toUpperCase()}',
                                   style: splatikDisplay(
                                     fontSize: 13,
                                     color: SplatikColors.cream,
@@ -466,14 +470,16 @@ class _LobbyScreenState extends State<LobbyScreen> with ScreenMusic {
                           fontSize: 16,
                           color: SplatikColors.cream.withValues(alpha: 0.85),
                           fontStyle: FontStyle.normal,
+                          letterSpacing: 1.2,
                         ),
                       ),
                       Text(
-                        'Waiting for a player…',
+                        'WAITING FOR A PLAYER…',
                         style: splatikBody(
                           fontSize: 11,
                           fontWeight: FontWeight.w900,
                           color: SplatikColors.cream.withValues(alpha: 0.6),
+                          letterSpacing: 0.6,
                         ),
                       ),
                     ],
@@ -487,22 +493,53 @@ class _LobbyScreenState extends State<LobbyScreen> with ScreenMusic {
   }
 }
 
+class _PingChip extends StatelessWidget {
+  const _PingChip({required this.pingMs});
+
+  final int pingMs;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+      decoration: BoxDecoration(
+        color: SplatikColors.ink3,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: SplatikColors.ink, width: 3),
+      ),
+      child: Text(
+        '${pingMs}ms',
+        style: splatikDisplay(
+          fontSize: 14,
+          color: SplatikColors.mint,
+          fontStyle: FontStyle.normal,
+        ),
+      ),
+    );
+  }
+}
+
 class _JoinCard extends StatelessWidget {
   const _JoinCard({
     required this.code,
     required this.qrData,
     required this.copied,
     required this.onCopy,
+    required this.status,
+    required this.error,
   });
 
   final String code;
   final String qrData;
   final bool copied;
   final VoidCallback onCopy;
+  final NetStatus status;
+  final String error;
 
   @override
   Widget build(BuildContext context) {
     final scale = DesignScale.of(context);
+    final ready = status == NetStatus.open;
 
     return Container(
       padding: const EdgeInsets.all(16),
@@ -525,18 +562,29 @@ class _JoinCard extends StatelessWidget {
               borderRadius: BorderRadius.circular(16),
               border: Border.all(color: SplatikColors.ink, width: 3),
             ),
-            child: QrImageView(
-              data: qrData,
-              backgroundColor: SplatikColors.cream,
-              eyeStyle: const QrEyeStyle(
-                color: SplatikColors.ink,
-                eyeShape: QrEyeShape.square,
-              ),
-              dataModuleStyle: const QrDataModuleStyle(
-                color: SplatikColors.ink,
-                dataModuleShape: QrDataModuleShape.square,
-              ),
-            ),
+            child: ready
+                ? QrImageView(
+                    data: qrData,
+                    backgroundColor: SplatikColors.cream,
+                    eyeStyle: const QrEyeStyle(
+                      color: SplatikColors.ink,
+                      eyeShape: QrEyeShape.square,
+                    ),
+                    dataModuleStyle: const QrDataModuleStyle(
+                      color: SplatikColors.ink,
+                      dataModuleShape: QrDataModuleShape.square,
+                    ),
+                  )
+                : Center(
+                    child: Text(
+                      status == NetStatus.error ? 'OFFLINE' : 'OPENING…',
+                      style: splatikDisplay(
+                        fontSize: 14,
+                        color: SplatikColors.ink.withValues(alpha: 0.7),
+                        fontStyle: FontStyle.normal,
+                      ),
+                    ),
+                  ),
           ),
           SizedBox(height: scale.s(12)),
           GestureDetector(
@@ -548,6 +596,10 @@ class _JoinCard extends StatelessWidget {
                 borderRadius: BorderRadius.circular(16),
                 border: Border.all(color: SplatikColors.ink, width: 3),
                 boxShadow: const [
+                  BoxShadow(
+                    color: Color(0xFFE8C48A),
+                    offset: Offset(0, -4),
+                  ),
                   BoxShadow(color: SplatikColors.ink, offset: Offset(0, 4)),
                 ],
               ),
@@ -555,7 +607,7 @@ class _JoinCard extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Text(
-                    code,
+                    code.isEmpty ? '·····' : code,
                     style: splatikDisplay(
                       fontSize: scale.isShort ? 28 : 36,
                       color: SplatikColors.ink,
@@ -580,15 +632,36 @@ class _JoinCard extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 8),
-          Text(
-            'Scan with a phone camera, or type the code on Join LAN.',
-            textAlign: TextAlign.center,
-            style: splatikBody(
-              fontSize: 11,
-              fontWeight: FontWeight.w800,
-              color: SplatikColors.cream.withValues(alpha: 0.75),
+          if (status == NetStatus.error)
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+              decoration: BoxDecoration(
+                color: const Color(0xFFE23D4A).withValues(alpha: 0.9),
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(color: SplatikColors.ink, width: 3),
+              ),
+              child: Text(
+                error.isEmpty ? 'Room offline' : error,
+                textAlign: TextAlign.center,
+                style: splatikBody(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w900,
+                  color: Colors.white,
+                ),
+              ),
+            )
+          else
+            Text(
+              ready
+                  ? 'Scan with a phone camera, or tap JOIN LAN on another device and type the code.'
+                  : 'Opening your room on this network…',
+              textAlign: TextAlign.center,
+              style: splatikBody(
+                fontSize: 11,
+                fontWeight: FontWeight.w800,
+                color: SplatikColors.cream.withValues(alpha: 0.75),
+              ),
             ),
-          ),
         ],
       ),
     );
@@ -599,12 +672,10 @@ class _GuestCard extends StatelessWidget {
   const _GuestCard({
     required this.code,
     required this.hostName,
-    required this.pingMs,
   });
 
   final String code;
   final String hostName;
-  final int pingMs;
 
   @override
   Widget build(BuildContext context) {
@@ -639,26 +710,29 @@ class _GuestCard extends StatelessWidget {
               fontStyle: FontStyle.normal,
             ),
           ),
-          if (pingMs > 0) ...[
-            const SizedBox(height: 4),
-            Text(
-              '${pingMs}ms to host',
+          const SizedBox(height: 8),
+          Text.rich(
+            TextSpan(
               style: splatikBody(
                 fontSize: 12,
                 fontWeight: FontWeight.w800,
-                color: SplatikColors.mint,
+                color: SplatikColors.cream.withValues(alpha: 0.75),
               ),
+              children: [
+                TextSpan(text: "Joined $hostName's room "),
+                TextSpan(
+                  text: code,
+                  style: splatikDisplay(
+                    fontSize: 14,
+                    color: SplatikColors.gold,
+                    letterSpacing: 3,
+                    fontStyle: FontStyle.normal,
+                  ),
+                ),
+                const TextSpan(text: '. Pick your splatter while you wait.'),
+              ],
             ),
-          ],
-          const SizedBox(height: 8),
-          Text(
-            'Joined $hostName\'s room $code. Pick your splatter while you wait.',
             textAlign: TextAlign.center,
-            style: splatikBody(
-              fontSize: 12,
-              fontWeight: FontWeight.w800,
-              color: SplatikColors.cream.withValues(alpha: 0.75),
-            ),
           ),
         ],
       ),
@@ -761,36 +835,59 @@ class _SlotCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scale = DesignScale.of(context);
-    return Container(
-      padding: const EdgeInsets.all(12),
-      constraints: BoxConstraints(minHeight: scale.s(empty ? 64 : 92)),
-      decoration: BoxDecoration(
-        color: empty
-            ? SplatikColors.ink.withValues(alpha: 0.45)
-            : SplatikColors.ink2.withValues(alpha: 0.95),
-        borderRadius: BorderRadius.circular(24),
-        border: Border.all(
-          color: SplatikColors.ink,
-          width: 3,
-          style: empty ? BorderStyle.none : BorderStyle.solid,
+    return CustomPaint(
+      painter: empty ? const _DashedRRectPainter() : null,
+      child: Container(
+        padding: const EdgeInsets.all(12),
+        constraints: BoxConstraints(minHeight: scale.s(empty ? 64 : 92)),
+        decoration: BoxDecoration(
+          color: empty
+              ? SplatikColors.ink.withValues(alpha: 0.35)
+              : SplatikColors.ink2.withValues(alpha: 0.95),
+          borderRadius: BorderRadius.circular(24),
+          border: empty
+              ? null
+              : Border.all(color: SplatikColors.ink, width: 3),
+          boxShadow: empty
+              ? null
+              : const [
+                  BoxShadow(color: SplatikColors.ink, offset: Offset(0, 5)),
+                ],
         ),
-        boxShadow: empty
-            ? null
-            : const [BoxShadow(color: SplatikColors.ink, offset: Offset(0, 5))],
+        child: child,
       ),
-      foregroundDecoration: empty
-          ? BoxDecoration(
-              borderRadius: BorderRadius.circular(24),
-              border: Border.all(
-                color: SplatikColors.ink,
-                width: 3,
-                style: BorderStyle.solid,
-              ),
-            )
-          : null,
-      child: child,
     );
   }
+}
+
+class _DashedRRectPainter extends CustomPainter {
+  const _DashedRRectPainter();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final rrect = RRect.fromRectAndRadius(
+      Offset.zero & size,
+      const Radius.circular(24),
+    );
+    final paint = Paint()
+      ..color = SplatikColors.ink.withValues(alpha: 0.85)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 3;
+    final path = Path()..addRRect(rrect);
+    for (final metric in path.computeMetrics()) {
+      var dist = 0.0;
+      const dash = 8.0;
+      const gap = 6.0;
+      while (dist < metric.length) {
+        final next = (dist + dash).clamp(0.0, metric.length);
+        canvas.drawPath(metric.extractPath(dist, next), paint);
+        dist = next + gap;
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }
 
 class _BotsToggle extends StatelessWidget {

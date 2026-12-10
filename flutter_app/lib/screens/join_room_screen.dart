@@ -8,6 +8,7 @@ import '../data/game_content.dart';
 import '../networking/lan_constants.dart';
 import '../networking/room_types.dart';
 import '../services/app_services.dart';
+import '../services/screen_music.dart';
 import '../ui/ui.dart';
 
 class JoinRoomScreen extends StatefulWidget {
@@ -28,7 +29,7 @@ class JoinRoomScreen extends StatefulWidget {
   State<JoinRoomScreen> createState() => _JoinRoomScreenState();
 }
 
-class _JoinRoomScreenState extends State<JoinRoomScreen> {
+class _JoinRoomScreenState extends State<JoinRoomScreen> with ScreenMusic {
   late final TextEditingController _controller = TextEditingController(
     text: widget.initialCode.toUpperCase(),
   );

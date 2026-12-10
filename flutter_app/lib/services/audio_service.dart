@@ -39,9 +39,14 @@ class AudioService {
 
   Future<void> unlock() async {
     if (_ready) return;
-    // Skip platform channels when no Flutter binding (plain unit tests).
+    // Skip platform channels when no Flutter binding (plain unit tests)
+    // or under TestWidgetsFlutterBinding (widget/integration hosts).
     try {
-      WidgetsBinding.instance;
+      final binding = WidgetsBinding.instance;
+      if (binding.runtimeType.toString().contains('Test')) {
+        _ready = true;
+        return;
+      }
     } catch (_) {
       _ready = true;
       return;

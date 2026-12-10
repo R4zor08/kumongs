@@ -491,11 +491,14 @@ class _ResultsWinSfxState extends State<_ResultsWinSfx> {
   @override
   void initState() {
     super.initState();
-    if (widget.playerWon) {
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        AppServices.instance.audio.win();
-      });
-    }
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final audio = AppServices.instance.audio;
+      // Gameplay stops BGM; restore menu loop on results.
+      audio.startMusic();
+      if (widget.playerWon) {
+        audio.win();
+      }
+    });
   }
 
   @override

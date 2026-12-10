@@ -29,7 +29,10 @@ class _MapSelectScreenState extends State<MapSelectScreen> with ScreenMusic {
         final picked = _picked ?? session.mapId;
         final map = mapById(picked);
         final scale = DesignScale.of(context);
-        final wide = scale.size.width >= 768;
+        // Keep featured + grid side-by-side on short landscape phones.
+        final wide =
+            scale.contentWidth >= 768 ||
+            (scale.isLandscape && scale.contentWidth >= 640);
 
         return TropicalBackground(
           image: map.artAsset,

@@ -38,7 +38,10 @@ class _MatchSetupScreenState extends State<MatchSetupScreen> with ScreenMusic {
             ? 'START CUP'
             : 'START MATCH';
         final scale = DesignScale.of(context);
-        final wide = scale.size.width >= 1024;
+        // Prefer side-by-side on landscape phones so ROOM SETUP is not clipped.
+        final wide =
+            scale.contentWidth >= 900 ||
+            (scale.isLandscape && scale.contentWidth >= 700);
 
         return TropicalBackground(
           image: AssetPaths.menuBg,
@@ -49,7 +52,9 @@ class _MatchSetupScreenState extends State<MatchSetupScreen> with ScreenMusic {
               children: [
                 ScreenHeader(
                   title: host ? 'ROOM SETUP' : 'MATCH SETUP',
-                  subtitle: host
+                  subtitle: scale.isShort
+                      ? null
+                      : host
                       ? 'Pick the rules your crew will play by.'
                       : 'You vs three bots. Set the rules, then splat.',
                   onBack: () {
@@ -61,29 +66,53 @@ class _MatchSetupScreenState extends State<MatchSetupScreen> with ScreenMusic {
                   },
                 ),
                 Expanded(
-                  child: SingleChildScrollView(
+                  child: Padding(
                     padding: scale.insets(
                       left: 12,
-                      top: 12,
+                      top: scale.isShort ? 4 : 12,
                       right: 12,
                       bottom: 12,
                     ),
                     child: wide
                         ? Row(
-                            crossAxisAlignment: CrossAxisAlignment.start,
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
                             children: [
                               Expanded(
-                                flex: 5,
-                                child: _MatchupPanel(
+                                flex: scale.isShort ? 4 : 5,
+                                child: SingleChildScrollView(
+                                  child: _MatchupPanel(
+                                    char: char,
+                                    map: map,
+                                    session: session,
+                                  ),
+                                ),
+                              ),
+                              SizedBox(width: scale.s(12)),
+                              Expanded(
+                                flex: scale.isShort ? 6 : 7,
+                                child: SingleChildScrollView(
+                                  child: _RulesPanel(
+                                    session: session,
+                                    modeInfo: modeInfo,
+                                    host: host,
+                                    startLabel: startLabel,
+                                    mapName: map.name,
+                                    diffName: diff.name,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          )
+                        : SingleChildScrollView(
+                            child: Column(
+                              children: [
+                                _MatchupPanel(
                                   char: char,
                                   map: map,
                                   session: session,
                                 ),
-                              ),
-                              SizedBox(width: scale.s(16)),
-                              Expanded(
-                                flex: 7,
-                                child: _RulesPanel(
+                                const SizedBox(height: 16),
+                                _RulesPanel(
                                   session: session,
                                   modeInfo: modeInfo,
                                   host: host,
@@ -91,26 +120,8 @@ class _MatchSetupScreenState extends State<MatchSetupScreen> with ScreenMusic {
                                   mapName: map.name,
                                   diffName: diff.name,
                                 ),
-                              ),
-                            ],
-                          )
-                        : Column(
-                            children: [
-                              _MatchupPanel(
-                                char: char,
-                                map: map,
-                                session: session,
-                              ),
-                              const SizedBox(height: 16),
-                              _RulesPanel(
-                                session: session,
-                                modeInfo: modeInfo,
-                                host: host,
-                                startLabel: startLabel,
-                                mapName: map.name,
-                                diffName: diff.name,
-                              ),
-                            ],
+                              ],
+                            ),
                           ),
                   ),
                 ),
@@ -354,17 +365,32 @@ class _RulesPanel extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Wrap(
-                spacing: 10,
-                runSpacing: 10,
-                children: [
-                  for (final m in modes)
-                    _ModeTile(
-                      mode: m,
-                      selected: m.id == session.mode,
-                      onTap: () => session.setMode(m.id),
-                    ),
-                ],
+              LayoutBuilder(
+                builder: (context, constraints) {
+                  final gap = 10.0;
+                  final cols = constraints.maxWidth >= 640
+                      ? 4
+                      : constraints.maxWidth >= 420
+                      ? 2
+                      : 1;
+                  final tileW =
+                      (constraints.maxWidth - gap * (cols - 1)) / cols;
+                  return Wrap(
+                    spacing: gap,
+                    runSpacing: gap,
+                    children: [
+                      for (final m in modes)
+                        SizedBox(
+                          width: tileW,
+                          child: _ModeTile(
+                            mode: m,
+                            selected: m.id == session.mode,
+                            onTap: () => session.setMode(m.id),
+                          ),
+                        ),
+                    ],
+                  );
+                },
               ),
               const SizedBox(height: 8),
               Text.rich(
@@ -406,17 +432,32 @@ class _RulesPanel extends StatelessWidget {
         const SizedBox(height: 16),
         _SetupGroup(
           label: 'Bot skill',
-          child: Wrap(
-            spacing: 10,
-            runSpacing: 10,
-            children: [
-              for (final d in difficulties)
-                _DifficultyTile(
-                  info: d,
-                  selected: d.id == session.difficulty,
-                  onTap: () => session.setDifficulty(d.id),
-                ),
-            ],
+          child: LayoutBuilder(
+            builder: (context, constraints) {
+              final gap = 10.0;
+              final cols = constraints.maxWidth >= 720
+                  ? 4
+                  : constraints.maxWidth >= 480
+                  ? 2
+                  : 1;
+              final tileW =
+                  (constraints.maxWidth - gap * (cols - 1)) / cols;
+              return Wrap(
+                spacing: gap,
+                runSpacing: gap,
+                children: [
+                  for (final d in difficulties)
+                    SizedBox(
+                      width: tileW,
+                      child: _DifficultyTile(
+                        info: d,
+                        selected: d.id == session.difficulty,
+                        onTap: () => session.setDifficulty(d.id),
+                      ),
+                    ),
+                ],
+              );
+            },
           ),
         ),
         if (!host) ...[
@@ -546,7 +587,6 @@ class _ModeTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final scale = DesignScale.of(context);
     return SizedBox(
-      width: scale.size.width >= 640 ? 140 : 150,
       height: scale.isShort ? 58 : 78,
       child: Material(
         color: selected ? mode.color : const Color(0xFF3D2C55),
@@ -631,59 +671,69 @@ class _DifficultyTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scale = DesignScale.of(context);
-    return SizedBox(
-      width: scale.size.width >= 900 ? 200 : double.infinity,
-      child: Material(
-        color: selected ? info.color : const Color(0xFF3D2C55),
+    return Material(
+      color: selected ? info.color : const Color(0xFF3D2C55),
+      borderRadius: BorderRadius.circular(16),
+      child: InkWell(
+        onTap: onTap,
         borderRadius: BorderRadius.circular(16),
-        child: InkWell(
-          onTap: onTap,
-          borderRadius: BorderRadius.circular(16),
-          child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: SplatikColors.ink, width: 3),
-              boxShadow: const [
-                BoxShadow(color: Color(0xFF2E2140), offset: Offset(0, -4)),
-                BoxShadow(color: SplatikColors.ink, offset: Offset(0, 4)),
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(color: SplatikColors.ink, width: 3),
+            boxShadow: [
+              BoxShadow(
+                color: selected
+                    ? Colors.black.withValues(alpha: 0.22)
+                    : const Color(0xFF2E2140),
+                offset: const Offset(0, -4),
+              ),
+              const BoxShadow(color: SplatikColors.ink, offset: Offset(0, 4)),
+            ],
+          ),
+          child: Row(
+            children: [
+              if (!scale.isShort) ...[
+                const IconBot(size: 26),
+                const SizedBox(width: 8),
               ],
-            ),
-            child: Row(
-              children: [
-                if (!scale.isShort) ...[
-                  const IconBot(size: 26),
-                  const SizedBox(width: 8),
-                ],
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    selected
+                        ? StrokeInkText(
+                            info.name.toUpperCase(),
+                            style: splatikDisplay(
+                              fontSize: 16,
+                              color: Colors.white,
+                            ),
+                          )
+                        : Text(
+                            info.name.toUpperCase(),
+                            style: splatikDisplay(
+                              fontSize: 16,
+                              color: SplatikColors.cream,
+                            ),
+                          ),
+                    if (!scale.isShort)
                       Text(
-                        info.name.toUpperCase(),
-                        style: splatikDisplay(
-                          fontSize: 16,
-                          color: selected ? Colors.white : SplatikColors.cream,
+                        info.blurb,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: splatikBody(
+                          fontSize: 11,
+                          fontWeight: FontWeight.w900,
+                          color: selected
+                              ? SplatikColors.ink
+                              : SplatikColors.cream.withValues(alpha: 0.7),
                         ),
                       ),
-                      if (!scale.isShort)
-                        Text(
-                          info.blurb,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: splatikBody(
-                            fontSize: 11,
-                            fontWeight: FontWeight.w900,
-                            color: selected
-                                ? SplatikColors.ink
-                                : SplatikColors.cream.withValues(alpha: 0.7),
-                          ),
-                        ),
-                    ],
-                  ),
+                  ],
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
       ),

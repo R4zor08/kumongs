@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import '../assets/asset_manager.dart';
 import '../core/errors/fault_banner.dart';
 import '../core/logging/app_logger.dart';
@@ -26,6 +28,7 @@ class AppServices {
   final RoomSession room;
 
   static AppServices? _instance;
+  static bool get isInitialized => _instance != null;
   static AppServices get instance {
     final value = _instance;
     if (value == null) {
@@ -58,6 +61,9 @@ class AppServices {
     }
     final session = SplatikSession(settingsStore: store);
     final audio = AudioService(store);
+    // Warm SFX/music players so first menu click is not hitching.
+    // Fire-and-forget: never block bootstrap on audio device quirks / tests.
+    unawaited(audio.unlock());
     final room = RoomSession();
     final services = AppServices(
       settingsStore: store,

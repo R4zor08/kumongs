@@ -73,7 +73,8 @@ class _MainMenuScreenState extends State<MainMenuScreen> {
                         ),
                         child: Row(
                           children: [
-                            if (wide && !short)
+                            // Web: compact profile only on narrow non-short screens.
+                            if (!wide && !short)
                               _ProfileChip(
                                 nickname: settings.nickname,
                                 char: char,
@@ -118,92 +119,102 @@ class _MainMenuScreenState extends State<MainMenuScreen> {
                         ),
                       ),
                       Expanded(
-                        child: Padding(
-                          padding: scale.insets(left: 16, right: 16),
-                          child: wide || short
-                              ? Row(
-                                  children: [
-                                    Expanded(
-                                      child: Align(
-                                        alignment: Alignment.bottomLeft,
-                                        child: _HeroPick(
-                                          visible: true,
-                                          nickname: settings.nickname,
-                                          char: char,
-                                          onTap: () => session.go(
-                                            SplatikRoutes.characterSelect,
-                                            back: SplatikRoutes.mainMenu,
+                        child: Transform.translate(
+                          // Web: md:-mt-14 / short:-mt-12 pulls logo + PLAY up.
+                          offset: Offset(0, wide || short ? -scale.s(short ? 48 : 56) : 0),
+                          child: Padding(
+                            padding: scale.insets(left: 16, right: 16),
+                            child: wide || short
+                                ? Row(
+                                    children: [
+                                      Expanded(
+                                        child: Align(
+                                          alignment: Alignment.bottomLeft,
+                                          child: _HeroPick(
+                                            visible: true,
+                                            nickname: settings.nickname,
+                                            char: char,
+                                            onTap: () => session.go(
+                                              SplatikRoutes.characterSelect,
+                                              back: SplatikRoutes.mainMenu,
+                                            ),
                                           ),
                                         ),
                                       ),
-                                    ),
-                                    Flexible(
-                                      flex: 0,
-                                      child: Column(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.center,
-                                        children: [
-                                          if (!short)
-                                            SplatikLogo(
-                                              size: wide && !short
-                                                  ? SplatikLogoSize.lg
-                                                  : SplatikLogoSize.md,
-                                              tagline: wide && !short,
-                                            )
-                                          else
-                                            const SplatikLogo(
-                                              size: SplatikLogoSize.md,
-                                              tagline: false,
+                                      Flexible(
+                                        flex: 0,
+                                        child: Column(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.center,
+                                          children: [
+                                            if (!short)
+                                              const SplatikLogo(
+                                                size: SplatikLogoSize.lg,
+                                                tagline: true,
+                                              )
+                                            else
+                                              const SplatikLogo(
+                                                size: SplatikLogoSize.md,
+                                                tagline: false,
+                                              ),
+                                            SizedBox(
+                                              height: scale.s(short ? 24 : 48),
                                             ),
-                                          SizedBox(
-                                            height: scale.s(short ? 24 : 48),
-                                          ),
-                                          GlossyPlayButton(
-                                            onPressed: () => session.go(
-                                              SplatikRoutes.chooseHowToPlay,
+                                            GlossyPlayButton(
+                                              onPressed: () => session.go(
+                                                SplatikRoutes.chooseHowToPlay,
+                                              ),
                                             ),
-                                          ),
-                                        ],
+                                          ],
+                                        ),
                                       ),
-                                    ),
-                                    const Expanded(child: SizedBox()),
-                                  ],
-                                )
-                              : Column(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  children: [
-                                    const SplatikLogo(
-                                      size: SplatikLogoSize.md,
-                                      tagline: false,
-                                    ),
-                                    SizedBox(height: scale.s(32)),
-                                    GlossyPlayButton(
-                                      onPressed: () => session.go(
-                                        SplatikRoutes.chooseHowToPlay,
+                                      const Expanded(child: SizedBox()),
+                                    ],
+                                  )
+                                : Column(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      const SplatikLogo(
+                                        size: SplatikLogoSize.md,
+                                        tagline: false,
                                       ),
-                                    ),
-                                  ],
-                                ),
+                                      SizedBox(height: scale.s(32)),
+                                      GlossyPlayButton(
+                                        onPressed: () => session.go(
+                                          SplatikRoutes.chooseHowToPlay,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                          ),
                         ),
                       ),
                       Padding(
-                        padding: scale.insets(
-                          left: 8,
-                          bottom: short ? 8 : 16,
-                          right: 8,
+                        padding: EdgeInsets.fromLTRB(
+                          8,
+                          0,
+                          8,
+                          short ? 8 : 16,
                         ),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            for (final tile in _navTiles)
-                              MenuTile(
-                                icon: tile.$1,
-                                label: tile.$2,
-                                face: tile.$3,
-                                rim: tile.$4,
-                                onPressed: () => _onNav(session, tile.$5),
-                              ),
-                          ],
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              for (var i = 0; i < _navTiles.length; i++) ...[
+                                if (i > 0)
+                                  SizedBox(width: short ? 10 : 16),
+                                MenuTile(
+                                  icon: _navTiles[i].$1,
+                                  label: _navTiles[i].$2,
+                                  face: _navTiles[i].$3,
+                                  rim: _navTiles[i].$4,
+                                  onPressed: () =>
+                                      _onNav(session, _navTiles[i].$5),
+                                ),
+                              ],
+                            ],
+                          ),
                         ),
                       ),
                     ],
@@ -470,8 +481,50 @@ class _HelpOverlay extends StatelessWidget {
                           ),
                         ),
                         const SizedBox(height: 16),
-                        for (final row in _rows)
-                          _HelpRow(keys: row.$1, action: row.$2),
+                        LayoutBuilder(
+                          builder: (context, constraints) {
+                            final twoCol = constraints.maxWidth >= 420;
+                            if (!twoCol) {
+                              return Column(
+                                children: [
+                                  for (final row in _rows)
+                                    _HelpRow(keys: row.$1, action: row.$2),
+                                ],
+                              );
+                            }
+                            final mid = (_rows.length / 2).ceil();
+                            final left = _rows.sublist(0, mid);
+                            final right = _rows.sublist(mid);
+                            return Row(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Expanded(
+                                  child: Column(
+                                    children: [
+                                      for (final row in left)
+                                        _HelpRow(
+                                          keys: row.$1,
+                                          action: row.$2,
+                                        ),
+                                    ],
+                                  ),
+                                ),
+                                const SizedBox(width: 16),
+                                Expanded(
+                                  child: Column(
+                                    children: [
+                                      for (final row in right)
+                                        _HelpRow(
+                                          keys: row.$1,
+                                          action: row.$2,
+                                        ),
+                                    ],
+                                  ),
+                                ),
+                              ],
+                            );
+                          },
+                        ),
                         const SizedBox(height: 12),
                         Text(
                           'On touch screens: left stick moves, right stick aims and sprays. Roll and Lob buttons sit beside the sticks.',
